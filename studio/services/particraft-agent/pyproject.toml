@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "particraft-agent"
+version = "0.1.0"
+description = "PartiCraft ACP agent runtime"
+requires-python = ">=3.11"
+dependencies = ["httpx==0.28.1", "websockets==15.0.1"]
+
+[project.scripts]
+particraft-agent = "particraft_agent.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

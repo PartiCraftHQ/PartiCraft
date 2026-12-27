@@ -1,0 +1,49 @@
+<!doctype html>
+<html class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="./src/images/particraft.ico" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob: particraft-media: https:; connect-src 'self' http://127.0.0.1:* https: ws: wss:; object-src 'none'; font-src 'self' data: https:; media-src 'self' data: blob: particraft-media: mediastream:; form-action 'none'; base-uri 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self' https: http:;"
+    />
+    <title>PartiCraft</title>
+    <script>
+      (function () {
+        const startupSystem = window.appConfig?.get('STARTUP_USE_SYSTEM_THEME');
+        const startupTheme = window.appConfig?.get('STARTUP_THEME');
+        const hasStartupTheme =
+          typeof startupSystem === 'boolean' || typeof startupTheme === 'string';
+        let useSystemTheme = startupSystem === true;
+        let savedTheme = startupTheme;
+        if (!hasStartupTheme) {
+          try {
+            const legacySystem = localStorage.getItem('use_system_theme');
+            if (legacySystem !== null) useSystemTheme = legacySystem === 'true';
+            savedTheme = localStorage.getItem('theme') ?? savedTheme;
+          } catch {
+            // The startup settings are available even when browser storage is blocked.
+          }
+        }
+        const dark = useSystemTheme
+          ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          : savedTheme !== 'light' && savedTheme !== 'paper';
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.classList.toggle('light', !dark);
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        const rawVersion = window.appConfig?.get('PARTICRAFT_VERSION');
+        const normalizedVersion =
+          typeof rawVersion === 'string' ? rawVersion.trim().replace(/^[vV]+/, '') : '';
+        if (normalizedVersion) {
+          const isPreview = window.appConfig?.get('PARTICRAFT_EDITION') === 'preprocessing';
+          document.title = `${isPreview ? 'PartiCraft Preview' : 'PartiCraft'} v${normalizedVersion}`;
+        }
+      })();
+    </script>
+    <link href="./src/styles/main.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/renderer.tsx"></script>
+  </body>
+</html>

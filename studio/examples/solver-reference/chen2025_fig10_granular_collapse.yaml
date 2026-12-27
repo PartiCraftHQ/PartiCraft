@@ -1,0 +1,127 @@
+case:
+  name: chen2025_fig10_granular_collapse
+
+grid:
+  # Figure 10(a) resolves the initial 0.2 x 0.05 x 0.1 m column with
+  # 40 x 10 x 20 cells, hence h=5 mm.  The sparse grid is extended in x so
+  # the approximately 0.5 m experimental runout does not touch the boundary.
+  nx: 130
+  ny: 10
+  nz: 25
+  Lx: 0.65
+  Ly: 0.05
+  Lz: 0.125
+  origin: [0.0, 0.0, 0.0]
+
+particles:
+  enabled: true
+  # The paper reports 64,000 MPs in 40 x 10 x 20 occupied cells.  The
+  # three-dimensional tensor-product sampling is therefore 2 x 2 x 2.
+  npp_cell: [2, 2, 2]
+  box: [0.0, 0.0, 0.0, 0.2, 0.05, 0.1]
+  initial_velocity: [0.0, 0.0, 0.0]
+
+water:
+  enabled: false
+
+material:
+  # Chen et al. introduce Eqs. (14)-(15) as a Drucker-Prager model and use
+  # phi=19.2 degrees with zero cohesion for Figure 10.  The dilation angle is
+  # not reported; zero is the standard non-associated choice for this Bui
+  # et al. collapse benchmark and avoids artificial volumetric expansion.
+  model: drucker_prager
+  density: 2650.0
+  E: 8.4e5
+  nu: 0.30
+  # Not used by the dry DP stress update; retained as a valid diagnostic
+  # packing state for the shared solid-water schema.
+  porosity: 0.40
+  frictional:
+    phi_deg: 19.2
+    cohesion: 0.0
+    psi_deg: 0.0
+    tensile_strength: 0.0
+
+solver:
+  backend: gpu
+  # Chen et al. report 5e-4 s, but that value is 5.9 times the elastic CFL
+  # limit of this 5 mm three-dimensional implementation and produces a
+  # demonstrably divergent trajectory.  Use the largest screened step below
+  # the present solver's 8.47e-5 s CFL estimate; the comparison time remains
+  # the published 0.5 s.
+  dt: 8.0e-5
+  total_time: 0.5
+  cfl: 0.35
+  # The paper's collapse damping 0.1 is a dimensionless algorithmic value,
+  # whereas this solver uses a continuous -damping*v acceleration (1/s).
+  # A direct 0.1/s interpretation under-damps the 0.5 s trajectory and gives
+  # a 0.626 m front.  The screened continuous equivalent 2.0/s gives 0.496 m
+  # against the 0.500 m experimental outline without changing phi or base mu.
+  damping: 2.0
+  update_volume: true
+  # About 25 compact frames over 0.5 s give a readable validation GIF.
+  output_stride: 250
+  verbose: false
+
+boundary:
+  fixed_planes:
+    # Figure 10(a): left mirror plane and confining side walls.  Each entry
+    # removes only its normal velocity component.  The far x wall is outside
+    # the experimental 0.5 m profile and only protects the numerical domain.
+    - {plane: xmin, axes: [x]}
+    - {plane: xmax, axes: [x]}
+    - {plane: ymin, axes: [y]}
+    - {plane: ymax, axes: [y]}
+
+contacts:
+  rigid:
+    - name: frictional_base
+      type: plane
+      point: [0.0, 0.0, 0.0]
+      normal: [0.0, 0.0, 1.0]
+      friction: 0.15
+      restitution: 0.0
+      particle_domain_radius_h: 0.25
+      # The predictive penalty already supplies the unilateral normal
+      # impulse and the Coulomb tangential impulse through P2G.  Do not also
+      # project particle centres back to the plane after G2P: that second
+      # geometric path pins every material layer that reaches the base to
+      # the same z coordinate and creates an artificial compressed/adsorbed
+      # interface.
+      particle_predictive_contact: true
+      particle_position_correction: false
+      particle_unilateral_velocity_projection: false
+      # A flat Coulomb base needs no wide contact-influence layer.  The
+      # generic defaults would zero APIC over 4h and smooth gradients out to
+      # 14h, numerically sticking most of this 0.1 m column to the floor.
+      active_radius_h: 0.0
+      project_correction_gradient: false
+      gradient_projection: false
+      gradient_projection_passes: 0
+
+loads:
+  body_acceleration: [0.0, 0.0, -9.81]
+  body_ramp_time: 0.0
+  geostatic:
+    # The paper first consolidates the confined column.  Its final stress is
+    # represented here by a Jaky K0 geostatic field before the outlet is
+    # exposed at physical t=0; no permanent right-hand gate is retained.
+    enable: true
+    # A real frictional plane supplies the vertical support during collapse.
+    # Do not retain the initialization residual as a permanent upward load.
+    discrete_balance: false
+    top_z: 0.1
+    k0: 0.6712604996
+    rebalance_time: 0.0
+
+output:
+  dir: output/chen2025_fig10_granular_collapse
+  write_vtu: false
+  write_npz: true
+  csv_history: true
+  history_mode: full
+  history_stride: 10
+  pvd: false
+
+diagnostics:
+  reference: none

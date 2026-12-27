@@ -1,0 +1,8 @@
+{
+  "protocol": "tianix-adapter/v1",
+  "native": [
+    {"module": "tianix_abaqus", "class": "AbaqusAdapter"},
+    {"module": "tianix_mapdl", "class": "MapdlAdapter"}
+  ],
+  "http": [{"id": "mpm.unified.implicit", "aliases": ["mpm.partitioned.solid-water"], "protocol": "tianix-solver-integration/1.0.0", "mount": "/solver/v1"}]
+}

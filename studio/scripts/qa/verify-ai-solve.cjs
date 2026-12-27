@@ -1,0 +1,28 @@
+const {chromium}=require('@playwright/test'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
+const out=path.resolve(__dirname,'../../artifacts/desktop');
+(async()=>{const b=await chromium.connectOverCDP('http://127.0.0.1:9222'),p=b.contexts()[0].pages()[0];p.setDefaultTimeout(30000);
+try {
+ await p.goto('http://localhost:5173/#/');await p.getByTestId('project-new-chat').waitFor();
+ await p.getByRole('button',{name:'新建项目',exact:true}).click();
+ await p.getByLabel('项目名称',{exact:true}).fill('PartiCraft 端到端验收');
+ await p.getByLabel('工作路径',{exact:true}).fill(path.resolve(__dirname,'../../.local/data/projects/Tianix-acceptance-v2'));
+ await p.getByRole('dialog').getByRole('button',{name:'新建项目',exact:true}).click();
+ await p.getByRole('dialog').waitFor({state:'hidden'});
+ const hub=p.getByTestId('project-new-chat');await hub.getByLabel('自动化模式').selectOption('automatic');
+ await hub.getByTestId('chat-input').fill('请在当前新对话完成一个纯水体溃坝仿真，自己生成新输入。水箱长 0.4 米、宽 0.08 米、高 0.3 米，左端初始水柱长 0.12 米、宽 0.06 米、高 0.10 米；顶部开放，四周侧壁与底部不透水。细化粒子以便观看，计算 0.05 秒物理时间，单任务实际运行上限一小时。材料、网格和其他必要信息请合理假设，提交真实求解并返回作业管理器入口，无需等待计算完成。交付所有参数表和假设。');
+ await hub.getByRole('button',{name:'发送',exact:true}).click();await p.waitForURL(/resumeSessionId=/);
+ const url=p.url();let info;
+ await p.waitForFunction(async()=>{const {acpGetSessionListItem}=await import('/src/acp/sessions.ts');const session=await acpGetSessionListItem(new URLSearchParams(location.hash.split('?')[1]).get('resumeSessionId'));const state=await window.electron.projects.readState(session.workingDir);return !!state.job_id;},null,{timeout:180000,polling:2000});
+ await p.getByRole('button',{name:'停止',exact:true}).waitFor({state:'hidden',timeout:90000});
+ info=await p.evaluate(async()=>{const s=await import('/src/acp/sessions.ts');const id=new URLSearchParams(location.hash.split('?')[1]).get('resumeSessionId');const session=await s.acpGetSessionListItem(id);return{directory:session.workingDir,state:await window.electron.projects.readState(session.workingDir),workflow:await window.electron.workflow.read(session.workingDir),conversation:JSON.parse(await s.acpExportSession(id))};});
+ assert.equal(info.workflow.mode,'automatic');assert.ok(!info.workflow.pending);assert.ok(fs.existsSync(path.join(info.directory,'reports/模型参数表.md')));
+ const content=await p.locator('body').innerText();assert.ok(content.includes('假设'));assert.ok(await p.locator('table').count());
+ const tools=info.conversation.conversation.flatMap(m=>m.content).filter(c=>c.type==='toolRequest').map(c=>c.toolCall.value.name);
+ assert.ok(tools.some(name=>name.endsWith('submit_job')||name.endsWith('run_simulation')));assert.ok(!tools.some(name=>name.startsWith('developer__')));
+ assert.ok(!tools.some(name=>/__(get_job_status|get_job_events|get_results|get_particle_frame)$/.test(name)),'submit must finish without polling or loading results');
+ const links=await p.locator('a[href^="tianix-job:"]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+ assert.ok(links.includes(`tianix-job:mpm:${info.state.job_id}`),'visible entry must match the authoritative receipt');
+ const job=await p.evaluate(ref=>window.electron.jobs.detail(ref),{backend:'mpm',job_id:info.state.job_id});
+ await p.screenshot({path:path.join(out,'04-automatic-submitted.png')});
+ fs.writeFileSync(path.join(out,'automatic-report.json'),JSON.stringify({...info,url,tools,links,job},null,2));console.log(JSON.stringify({passed:true,url,directory:info.directory,tools,submission_status:job.status}));
+} catch(e){await p.screenshot({path:path.join(out,'automatic-failure.png')});fs.writeFileSync(path.join(out,'automatic-failure.txt'),await p.locator('body').innerText());console.error(e);process.exitCode=1;}finally{await b.close();}})();

@@ -1,0 +1,11 @@
+{
+  "source": "Public CPU reader wheel",
+  "source_sha256": "c76512ecb1ed8178192a33000ee839c691b08be70876c1139359617e2c344464",
+  "delivery_manifest_sha256": "7981931189fb85bdfd521b8ea625f7a92f235915019a4b6a7fbb6b8a1ad8514d",
+  "members": {
+    "mpm_integration/vtu_reader.py": "21756bf8de02426f1fae5df8aae36198e06d06121a05d5fc627c5ac3b16578cd",
+    "mpm_integration/result_reader.py": "dd6ac2ed42ebc92beb2c021ffa530b07ff317d2fd7690840d6f93dbaea5f191a",
+    "mpm_integration/common.py": "b0b6d832e6b437c29865f63185ceaaf82d7e0521d11fa11531c656b4e8bf5a23"
+  },
+  "modifications": "None. Namespace __init__.py is test-owned; no upstream package initializer is imported."
+}

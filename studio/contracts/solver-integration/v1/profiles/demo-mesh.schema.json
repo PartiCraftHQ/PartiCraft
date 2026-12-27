@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "parameters",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "analysis": {
+          "const": "harmonic",
+          "description": "分析类型标识，无物理单位；本样例仅 harmonic，必须显式提供，无默认值。"
+        },
+        "discretization": {
+          "type": "string",
+          "minLength": 1,
+          "description": "离散方式标识，无物理单位；显式提供，无默认值。实际引擎另行验证注册项及适用条件。"
+        },
+        "frequencies": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 1,
+          "description": "采样频率列表，单位 Hz；至少一个正数，显式提供，无默认值。"
+        }
+      },
+      "required": [
+        "analysis",
+        "discretization",
+        "frequencies"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "description": "仅用于协议结构检查的 profile，不定义可运行物理模型，不用于替代用户的新任务。"
+}

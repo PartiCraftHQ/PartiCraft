@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tianix-solver-api"
+version = "0.1.0"
+description = "Read-only compatibility reader for previously saved PartiCraft simulation results"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.2,<3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "particraft-cad"
+version = "0.1.0"
+description = "PartiCraft exact geometry and document runtime"
+requires-python = ">=3.11,<3.15"
+dependencies = ["cadquery-ocp-novtk==8.0.1.1.0"]
+
+[project.optional-dependencies]
+constraints = ["numpy==2.2.6", "scipy==1.16.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

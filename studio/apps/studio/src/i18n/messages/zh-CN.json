@@ -1,0 +1,7538 @@
+{
+  "acpReadinessPanel.adapterFound": {
+    "defaultMessage": "已找到 ACP 适配器"
+  },
+  "acpReadinessPanel.adapterNotFound": {
+    "defaultMessage": "未找到 ACP 适配器"
+  },
+  "acpReadinessPanel.authenticationHelp": {
+    "defaultMessage": "请通过提供商 CLI 登录，然后再次检查。"
+  },
+  "acpReadinessPanel.checkAgain": {
+    "defaultMessage": "再次检查"
+  },
+  "acpReadinessPanel.checking": {
+    "defaultMessage": "正在检查…"
+  },
+  "acpReadinessPanel.connected": {
+    "defaultMessage": "连接成功"
+  },
+  "acpReadinessPanel.connectionNotChecked": {
+    "defaultMessage": "请先检查账户连接，然后再继续。"
+  },
+  "alertBox.autoCompactAt": {
+    "defaultMessage": "自动压缩阈值"
+  },
+  "alertBox.compactNow": {
+    "defaultMessage": "立即压缩"
+  },
+  "alertBox.failedToSaveThreshold": {
+    "defaultMessage": "保存阈值失败：{error}"
+  },
+  "apiKeyHelp.create": {
+    "defaultMessage": "进入 API 密钥页面并创建密钥。"
+  },
+  "apiKeyHelp.openConsole": {
+    "defaultMessage": "打开<link>供应商控制台</link>并登录。"
+  },
+  "apiKeyHelp.openGenericConsole": {
+    "defaultMessage": "登录供应商的开发者控制台。"
+  },
+  "apiKeyHelp.paste": {
+    "defaultMessage": "复制密钥并粘贴到上方的输入框。"
+  },
+  "appLayout.collapseNavigation": {
+    "defaultMessage": "收起导航"
+  },
+  "appLayout.openNavigation": {
+    "defaultMessage": "展开导航"
+  },
+  "appUpdate.autoCheck": {
+    "defaultMessage": "自动检查更新"
+  },
+  "appUpdate.availableVersion": {
+    "defaultMessage": "新版本 {version} 已就绪"
+  },
+  "appUpdate.busy": {
+    "defaultMessage": "计算进行中，完成后可重启更新"
+  },
+  "appUpdate.check": {
+    "defaultMessage": "检查更新"
+  },
+  "appUpdate.checkFailed": {
+    "defaultMessage": "检查失败"
+  },
+  "appUpdate.collapseFeatures": {
+    "defaultMessage": "收起新特性"
+  },
+  "appUpdate.collapseFixes": {
+    "defaultMessage": "收起错误修复"
+  },
+  "appUpdate.combinedUpdate": {
+    "defaultMessage": "界面与求解器更新"
+  },
+  "appUpdate.dismiss": {
+    "defaultMessage": "收起更新卡片"
+  },
+  "appUpdate.download": {
+    "defaultMessage": "下载更新"
+  },
+  "appUpdate.expandFeatures": {
+    "defaultMessage": "展开查看其余 {count} 项新特性"
+  },
+  "appUpdate.expandFixes": {
+    "defaultMessage": "展开查看其余 {count} 项错误修复"
+  },
+  "appUpdate.failed": {
+    "defaultMessage": "更新失败"
+  },
+  "appUpdate.featureCount": {
+    "defaultMessage": "{count} 项新特性"
+  },
+  "appUpdate.fixCount": {
+    "defaultMessage": "{count} 项修复"
+  },
+  "appUpdate.fixes": {
+    "defaultMessage": "错误修复"
+  },
+  "appUpdate.highlights": {
+    "defaultMessage": "主要更新"
+  },
+  "appUpdate.installer": {
+    "defaultMessage": "打开安装包"
+  },
+  "appUpdate.invalid": {
+    "defaultMessage": "校验失败"
+  },
+  "appUpdate.later": {
+    "defaultMessage": "稍后"
+  },
+  "appUpdate.linkFailed": {
+    "defaultMessage": "无法打开链接"
+  },
+  "appUpdate.missingManifest": {
+    "defaultMessage": "缺失已签名更新清单"
+  },
+  "appUpdate.releaseNotes": {
+    "defaultMessage": "发行说明"
+  },
+  "appUpdate.restart": {
+    "defaultMessage": "重启更新"
+  },
+  "appUpdate.retry": {
+    "defaultMessage": "重试"
+  },
+  "appUpdate.saveFailed": {
+    "defaultMessage": "设置保存失败"
+  },
+  "appUpdate.solverUpdate": {
+    "defaultMessage": "求解器更新"
+  },
+  "appUpdate.title": {
+    "defaultMessage": "PartiCraft {version} 已就绪"
+  },
+  "appUpdate.uiUpdate": {
+    "defaultMessage": "界面更新"
+  },
+  "appUpdate.upToDate": {
+    "defaultMessage": "已是最新"
+  },
+  "appUpdate.updateNow": {
+    "defaultMessage": "立即更新"
+  },
+  "appUpdate.verifyOnGitHub": {
+    "defaultMessage": "前往 GitHub 核验"
+  },
+  "appUpdate.view": {
+    "defaultMessage": "查看"
+  },
+  "appsView.customApp": {
+    "defaultMessage": "自定义应用"
+  },
+  "appsView.deleteApp": {
+    "defaultMessage": "删除应用"
+  },
+  "appsView.deleteConfirm": {
+    "defaultMessage": "确定要删除“{name}”吗？此操作无法撤销。"
+  },
+  "appsView.description": {
+    "defaultMessage": "来自你 MCP 服务器的应用，以及 PartiCraft 自己构建的应用。你可以通过聊天界面让它创建新应用，新应用会显示在这里。"
+  },
+  "appsView.errorLoading": {
+    "defaultMessage": "加载应用出错：{error}"
+  },
+  "appsView.errorPrefix": {
+    "defaultMessage": "错误：{error}"
+  },
+  "appsView.importApp": {
+    "defaultMessage": "导入应用"
+  },
+  "appsView.launch": {
+    "defaultMessage": "启动"
+  },
+  "appsView.loading": {
+    "defaultMessage": "正在加载应用…"
+  },
+  "appsView.noAppsDescription": {
+    "defaultMessage": "打开聊天，告诉 PartiCraft 你想要什么应用，它可以为你构建一个，然后出现在这里。或者如果有人分享了一个应用，你可以用上面的按钮导入。"
+  },
+  "appsView.noAppsTitle": {
+    "defaultMessage": "暂无可用应用"
+  },
+  "appsView.retiredChatApp": {
+    "defaultMessage": "聊天应用已停用"
+  },
+  "appsView.retiredChatAppDetail": {
+    "defaultMessage": "由于不再支持 MCP 采样，我们已移除此功能。"
+  },
+  "appsView.retry": {
+    "defaultMessage": "重试"
+  },
+  "appsView.title": {
+    "defaultMessage": "应用"
+  },
+  "assistantActions.branch": {
+    "defaultMessage": "从此处分支"
+  },
+  "assistantActions.branching": {
+    "defaultMessage": "正在创建分支…"
+  },
+  "assistantActions.copiedPlainText": {
+    "defaultMessage": "已复制纯文本"
+  },
+  "assistantActions.copyPlainText": {
+    "defaultMessage": "复制纯文本"
+  },
+  "assistantActions.failed": {
+    "defaultMessage": "无法创建分支。{detail}"
+  },
+  "assistantActions.regenerate": {
+    "defaultMessage": "重新生成"
+  },
+  "assistantError.details": {
+    "defaultMessage": "查看诊断"
+  },
+  "assistantError.guidance": {
+    "defaultMessage": "可展开查看诊断，再调整请求或继续。"
+  },
+  "assistantError.process": {
+    "defaultMessage": "过程诊断"
+  },
+  "assistantError.title": {
+    "defaultMessage": "回复已中断"
+  },
+  "assistantMessage.outputTokenLimitFallback": {
+    "defaultMessage": "模型在返回内容前已达到输出长度上限。"
+  },
+  "assistantMessage.outputTokenLimitNotice": {
+    "defaultMessage": "模型已达到输出长度上限，回复可能不完整。"
+  },
+  "backButton.back": {
+    "defaultMessage": "返回"
+  },
+  "baseChat.backToLatest": {
+    "defaultMessage": "回到最新输出"
+  },
+  "baseChat.failedToLoadSession": {
+    "defaultMessage": "加载会话失败"
+  },
+  "baseChat.goHome": {
+    "defaultMessage": "回到首页"
+  },
+  "baseChat.reconnecting": {
+    "defaultMessage": "连接已断开。正在重新连接…"
+  },
+  "baseChat.retry": {
+    "defaultMessage": "重试"
+  },
+  "bottomMenuExtensionSelection.extensionUpdated": {
+    "defaultMessage": "扩展已更新"
+  },
+  "bottomMenuExtensionSelection.extensionWillBeDisabled": {
+    "defaultMessage": "{name} 将在新聊天中被禁用"
+  },
+  "bottomMenuExtensionSelection.extensionWillBeEnabled": {
+    "defaultMessage": "{name} 将在新聊天中被启用"
+  },
+  "bottomMenuExtensionSelection.extensionsForNewChats": {
+    "defaultMessage": "新聊天使用的扩展"
+  },
+  "bottomMenuExtensionSelection.extensionsForThisSession": {
+    "defaultMessage": "当前聊天会话使用的扩展"
+  },
+  "bottomMenuExtensionSelection.manageExtensions": {
+    "defaultMessage": "管理扩展"
+  },
+  "bottomMenuExtensionSelection.noExtensionsAvailable": {
+    "defaultMessage": "暂无可用扩展"
+  },
+  "bottomMenuExtensionSelection.noExtensionsFound": {
+    "defaultMessage": "未找到扩展"
+  },
+  "bottomMenuExtensionSelection.searchExtensions": {
+    "defaultMessage": "搜索扩展…"
+  },
+  "cardButtons.configure": {
+    "defaultMessage": "配置"
+  },
+  "cardButtons.launch": {
+    "defaultMessage": "启动"
+  },
+  "chat.agent.incompleteResponse": {
+    "defaultMessage": "未收到完整回复。"
+  },
+  "chat.agent.noResponse": {
+    "defaultMessage": "未收到回复。"
+  },
+  "chat.backgroundStopFailed": {
+    "defaultMessage": "部分后台停止请求未能确认，请检查任务状态后重试。"
+  },
+  "chat.evidence.cancel": {
+    "defaultMessage": "取消"
+  },
+  "chat.evidence.collapse": {
+    "defaultMessage": "收起"
+  },
+  "chat.evidence.expand": {
+    "defaultMessage": "查看"
+  },
+  "chat.evidence.failed": {
+    "defaultMessage": "无法读取此引用"
+  },
+  "chat.evidence.image": {
+    "defaultMessage": "图片"
+  },
+  "chat.evidence.loading": {
+    "defaultMessage": "正在读取…"
+  },
+  "chat.evidence.next": {
+    "defaultMessage": "下一页"
+  },
+  "chat.evidence.original": {
+    "defaultMessage": "查看原图"
+  },
+  "chat.evidence.preview": {
+    "defaultMessage": "预览"
+  },
+  "chat.evidence.previous": {
+    "defaultMessage": "上一页"
+  },
+  "chat.evidence.script_source": {
+    "defaultMessage": "脚本"
+  },
+  "chat.evidence.task_log": {
+    "defaultMessage": "任务日志"
+  },
+  "chat.history.earlier": {
+    "defaultMessage": "加载更早的消息"
+  },
+  "chat.history.failed": {
+    "defaultMessage": "更早消息加载失败，点击重试"
+  },
+  "chat.history.loading": {
+    "defaultMessage": "正在加载更早的消息…"
+  },
+  "chat.history.toolRequest": {
+    "defaultMessage": "加载这次工具调用的原始输入"
+  },
+  "chat.history.toolResult": {
+    "defaultMessage": "更早的工具执行结果"
+  },
+  "chat.notification.taskComplete.body": {
+    "defaultMessage": "点击返回 PartiCraft 查看。"
+  },
+  "chat.notification.taskComplete.title": {
+    "defaultMessage": "PartiCraft 已完成任务。"
+  },
+  "chat.pythonContinuation.dismiss": {
+    "defaultMessage": "忽略"
+  },
+  "chat.pythonContinuation.interruptedDescription": {
+    "defaultMessage": "任务 {taskId}（{status}）。"
+  },
+  "chat.pythonContinuation.interruptedTitle": {
+    "defaultMessage": "后台 Python 任务已结束"
+  },
+  "chat.pythonContinuation.manualPrompt": {
+    "defaultMessage": "请查看已结束的后台 Python 任务 {taskId}（状态：{status}），并汇总其执行结果。"
+  },
+  "chat.pythonContinuation.resume": {
+    "defaultMessage": "继续汇总结果"
+  },
+  "chat.restartFromMessageFailed": {
+    "defaultMessage": "无法从此消息重新开始"
+  },
+  "chatGptSubscription.cancelSignIn": {
+    "defaultMessage": "取消登录"
+  },
+  "chatGptSubscription.cancellingSignIn": {
+    "defaultMessage": "正在取消登录…"
+  },
+  "chatGptSubscription.reauthorize": {
+    "defaultMessage": "重新授权当前账号"
+  },
+  "chatGptSubscription.requestId": {
+    "defaultMessage": "请求 ID {requestId}"
+  },
+  "chatGptSubscription.switchAccount": {
+    "defaultMessage": "切换账号"
+  },
+  "chatGptSubscription.waiting": {
+    "defaultMessage": "请在浏览器中完成登录…"
+  },
+  "chatGptSubscription.workspaceDenied": {
+    "defaultMessage": "OpenAI 拒绝访问此工作区。请在浏览器中选择要使用的 ChatGPT 账号和有权限的工作区后重试。若仍被拒绝，请向工作区管理员或应用所有者申请访问权限。"
+  },
+  "chatInput.attach": {
+    "defaultMessage": "附加文件"
+  },
+  "chatInput.closePreview": {
+    "defaultMessage": "关闭"
+  },
+  "chatInput.contextWindow": {
+    "defaultMessage": "上下文窗口"
+  },
+  "chatInput.dictation": {
+    "defaultMessage": "语音输入"
+  },
+  "chatInput.dictationError": {
+    "defaultMessage": "语音输入错误"
+  },
+  "chatInput.dictationSetup": {
+    "defaultMessage": "请在设置中配置语音输入"
+  },
+  "chatInput.dictationStarting": {
+    "defaultMessage": "正在打开麦克风…"
+  },
+  "chatInput.expandIntoEditor": {
+    "defaultMessage": "展开到正文编辑"
+  },
+  "chatInput.failedToReadImage": {
+    "defaultMessage": "读取图片文件失败"
+  },
+  "chatInput.navigationShortcut": {
+    "defaultMessage": "{prefix}↑/{prefix}↓ 浏览消息"
+  },
+  "chatInput.pastedTextChipLabel": {
+    "defaultMessage": "粘贴文本 · {lines} 行"
+  },
+  "chatInput.pastedTextPreviewTitle": {
+    "defaultMessage": "粘贴文本（{lines} 行 · {chars} 字符）"
+  },
+  "chatInput.processingDroppedFiles": {
+    "defaultMessage": "正在处理拖入的文件…"
+  },
+  "chatInput.recording": {
+    "defaultMessage": "录音中…"
+  },
+  "chatInput.referenceBatchHint": {
+    "defaultMessage": "可依次选择不同的面，为每个选择填写指令，最后一起发送。"
+  },
+  "chatInput.referenceInstruction": {
+    "defaultMessage": "对 {label} 的指令"
+  },
+  "chatInput.referenceInstructionPlaceholder": {
+    "defaultMessage": "输入对这个选择的操作要求…"
+  },
+  "chatInput.referenceInstructions": {
+    "defaultMessage": "各选择对象的独立指令："
+  },
+  "chatInput.removeFile": {
+    "defaultMessage": "移除文件"
+  },
+  "chatInput.removeImage": {
+    "defaultMessage": "移除图片"
+  },
+  "chatInput.removePastedText": {
+    "defaultMessage": "移除粘贴文本"
+  },
+  "chatInput.restartingSession": {
+    "defaultMessage": "正在重启会话…"
+  },
+  "chatInput.send": {
+    "defaultMessage": "发送"
+  },
+  "chatInput.sendHintCmdEnter": {
+    "defaultMessage": "Cmd+Enter 发送"
+  },
+  "chatInput.sendHintCtrlEnter": {
+    "defaultMessage": "Ctrl+Enter 发送"
+  },
+  "chatInput.sendHintEnter": {
+    "defaultMessage": "Enter 发送"
+  },
+  "chatInput.stop": {
+    "defaultMessage": "停止"
+  },
+  "chatInput.transcribing": {
+    "defaultMessage": "转写中…"
+  },
+  "chatInput.typeMessage": {
+    "defaultMessage": "输入消息以发送"
+  },
+  "chatInput.unknownType": {
+    "defaultMessage": "未知类型"
+  },
+  "chatInput.viewEditRecipe": {
+    "defaultMessage": "查看/编辑配方"
+  },
+  "chatInput.waitingForCancellation": {
+    "defaultMessage": "正在等待取消完成"
+  },
+  "chatInput.waitingForImages": {
+    "defaultMessage": "正在等待图片保存…"
+  },
+  "chatInput.welcomeTabFill": {
+    "defaultMessage": "填入"
+  },
+  "chatSettings.autoScroll.description": {
+    "defaultMessage": "流式生成期间自动跟随底部，向上滚动阅读历史时暂停。"
+  },
+  "chatSettings.autoScroll.title": {
+    "defaultMessage": "流式输出自动滚动"
+  },
+  "chatSettings.busySend.description": {
+    "defaultMessage": "选择模型回复过程中发送新消息时的默认处理方式。"
+  },
+  "chatSettings.busySend.interrupt": {
+    "defaultMessage": "直接打断发送"
+  },
+  "chatSettings.busySend.queue": {
+    "defaultMessage": "加入队列"
+  },
+  "chatSettings.busySend.title": {
+    "defaultMessage": "对话进行中发送"
+  },
+  "chatSettings.codeLineNumbers.title": {
+    "defaultMessage": "代码块显示行号"
+  },
+  "chatSettings.codeWordWrap.title": {
+    "defaultMessage": "代码块自动折行"
+  },
+  "chatSettings.customInstructions.placeholder": {
+    "defaultMessage": "示例：默认使用国际单位制 SI（m, kg, s, Pa）；物理分析优先给出无量纲特征数；图表采用黑白灰学术规范。"
+  },
+  "chatSettings.customInstructions.save": {
+    "defaultMessage": "保存指令"
+  },
+  "chatSettings.customInstructions.saved": {
+    "defaultMessage": "已保存"
+  },
+  "chatSettings.customInstructions.title": {
+    "defaultMessage": "全局自定义指令"
+  },
+  "chatSettings.modeTitle": {
+    "defaultMessage": "模式"
+  },
+  "chatSettings.readingPrefs.title": {
+    "defaultMessage": "交互与流式行为"
+  },
+  "chatSettings.responseStylesTitle": {
+    "defaultMessage": "回复风格"
+  },
+  "chatSettings.sendKey.cmdEnter": {
+    "defaultMessage": "Cmd+Enter 发送"
+  },
+  "chatSettings.sendKey.ctrlEnter": {
+    "defaultMessage": "Ctrl+Enter 发送"
+  },
+  "chatSettings.sendKey.description": {
+    "defaultMessage": "选择按 Enter 直接发送，或按 Enter 换行并由组合键发送。"
+  },
+  "chatSettings.sendKey.enter": {
+    "defaultMessage": "Enter 发送"
+  },
+  "chatSettings.sendKey.title": {
+    "defaultMessage": "发送快捷键"
+  },
+  "chatSettings.showTurnMetadata.description": {
+    "defaultMessage": "在已完成的助手回复下方低调显示模型名称、耗时与 Token 用量。"
+  },
+  "chatSettings.showTurnMetadata.title": {
+    "defaultMessage": "显示回合元数据底栏"
+  },
+  "chatSettings.toolCollapse.auto": {
+    "defaultMessage": "完成后自动收起"
+  },
+  "chatSettings.toolCollapse.collapsed": {
+    "defaultMessage": "默认收起"
+  },
+  "chatSettings.toolCollapse.description": {
+    "defaultMessage": "控制思考过程与工具调用日志在执行中与完成后的展开行为。"
+  },
+  "chatSettings.toolCollapse.expanded": {
+    "defaultMessage": "默认展开"
+  },
+  "chatSettings.toolCollapse.title": {
+    "defaultMessage": "思考与工具折叠策略"
+  },
+  "chatgptUsage.limit": {
+    "defaultMessage": "已达到 ChatGPT 订阅用量上限"
+  },
+  "chatgptUsage.manage": {
+    "defaultMessage": "查看用量"
+  },
+  "chatgptUsage.recovery": {
+    "defaultMessage": "请在 ChatGPT 中查看具体限制，也可以切换模型继续。"
+  },
+  "compute.builtIn": {
+    "defaultMessage": "内置"
+  },
+  "compute.cancel": {
+    "defaultMessage": "取消检测"
+  },
+  "compute.checking": {
+    "defaultMessage": "正在验证"
+  },
+  "compute.configured": {
+    "defaultMessage": "已配置"
+  },
+  "compute.description": {
+    "defaultMessage": "检测已安装求解器，并验证许可、测试求解与结果读取。"
+  },
+  "compute.discover": {
+    "defaultMessage": "查找电脑上可用的求解器"
+  },
+  "compute.empty": {
+    "defaultMessage": "尚未配置外部求解器。"
+  },
+  "compute.launch.add": {
+    "defaultMessage": "添加参数"
+  },
+  "compute.launch.argument": {
+    "defaultMessage": "参数 {index}"
+  },
+  "compute.launch.argumentHelp": {
+    "defaultMessage": "每格填写一个参数。保留空格，无需在外面添加引号。"
+  },
+  "compute.launch.help": {
+    "defaultMessage": "留空时沿用此安装原有的启动脚本。保存后重新检测，新校验与作业将使用此设置。"
+  },
+  "compute.launch.remove": {
+    "defaultMessage": "移除参数 {index}"
+  },
+  "compute.launch.save": {
+    "defaultMessage": "保存启动设置"
+  },
+  "compute.launch.saved": {
+    "defaultMessage": "已保存，请重新检测此安装以验证启动环境。"
+  },
+  "compute.launch.script": {
+    "defaultMessage": "初始化 BAT 或 CMD 脚本"
+  },
+  "compute.launch.title": {
+    "defaultMessage": "启动环境（可选）"
+  },
+  "compute.manage": {
+    "defaultMessage": "管理求解器"
+  },
+  "compute.mpm": {
+    "defaultMessage": "物质点求解器"
+  },
+  "compute.path": {
+    "defaultMessage": "可选：安装文件夹或程序路径"
+  },
+  "compute.preprocessing": {
+    "defaultMessage": "前后处理版 · 无求解器"
+  },
+  "compute.ready": {
+    "defaultMessage": "已验证"
+  },
+  "compute.solver": {
+    "defaultMessage": "求解器"
+  },
+  "compute.unavailable": {
+    "defaultMessage": "暂不可用"
+  },
+  "compute.unverified": {
+    "defaultMessage": "尚未验证"
+  },
+  "computeEnvironment.backendAuto": {
+    "defaultMessage": "自动（推荐，兼容全部显卡）"
+  },
+  "computeEnvironment.backendD3d11": {
+    "defaultMessage": "ANGLE D3D11（Windows 兼容模式）"
+  },
+  "computeEnvironment.backendGl": {
+    "defaultMessage": "桌面 OpenGL"
+  },
+  "computeEnvironment.backendSwiftshader": {
+    "defaultMessage": "SwiftShader CPU（无显卡软光栅回退）"
+  },
+  "computeEnvironment.backendVulkan": {
+    "defaultMessage": "Vulkan（现代独立 / 核显高性能）"
+  },
+  "computeEnvironment.check": {
+    "defaultMessage": "检查版本"
+  },
+  "computeEnvironment.checking": {
+    "defaultMessage": "正在检查 CUDA…"
+  },
+  "computeEnvironment.compiler": {
+    "defaultMessage": "CUDA 编译器（NVRTC）"
+  },
+  "computeEnvironment.cuda": {
+    "defaultMessage": "CUDA 运行环境"
+  },
+  "computeEnvironment.detectedGpus": {
+    "defaultMessage": "已检测显卡"
+  },
+  "computeEnvironment.driver": {
+    "defaultMessage": "NVIDIA 驱动不可用。"
+  },
+  "computeEnvironment.driverCuda": {
+    "defaultMessage": "驱动支持的 CUDA"
+  },
+  "computeEnvironment.driverOutdated": {
+    "defaultMessage": "当前 NVIDIA 驱动不支持 CUDA 12.x，请更新至 R525 或更高版本后重新检测。"
+  },
+  "computeEnvironment.failedCheck": {
+    "defaultMessage": "未能验证 CUDA 是否可用。"
+  },
+  "computeEnvironment.failedSetup": {
+    "defaultMessage": "CUDA 配置失败，可以重试。"
+  },
+  "computeEnvironment.gpuActive": {
+    "defaultMessage": "当前激活"
+  },
+  "computeEnvironment.gpuSectionTitle": {
+    "defaultMessage": "GPU 渲染与后处理配置"
+  },
+  "computeEnvironment.gpuSoftware": {
+    "defaultMessage": "软件渲染"
+  },
+  "computeEnvironment.graphicsBackendHint": {
+    "defaultMessage": "更改后端需重启应用后生效（当前运行：{active}）。"
+  },
+  "computeEnvironment.graphicsBackendLabel": {
+    "defaultMessage": "图形渲染后端"
+  },
+  "computeEnvironment.missing": {
+    "defaultMessage": "本地 CUDA 12 运行时（约 1.57 GB）尚未下载。下载时自动测速优选镜像，且跨版本共享。"
+  },
+  "computeEnvironment.noGpuDetected": {
+    "defaultMessage": "未报告硬件显卡适配器，三维视口将自动回退渲染。"
+  },
+  "computeEnvironment.nonNvidiaComputeNote": {
+    "defaultMessage": "本地 CUDA 加速需 NVIDIA 显卡；其他设备可使用三维视口渲染、CPU 或远程求解。"
+  },
+  "computeEnvironment.pause": {
+    "defaultMessage": "暂停配置"
+  },
+  "computeEnvironment.preferHighPerfHint": {
+    "defaultMessage": "在核显与 AMD/NVIDIA 独显并存设备上优先请求高性能 GPU。"
+  },
+  "computeEnvironment.preferHighPerfLabel": {
+    "defaultMessage": "优选高性能显卡"
+  },
+  "computeEnvironment.presetAuto": {
+    "defaultMessage": "自动（自适应流畅）"
+  },
+  "computeEnvironment.presetBalanced": {
+    "defaultMessage": "均衡"
+  },
+  "computeEnvironment.presetPerformance": {
+    "defaultMessage": "流畅优先（高帧率交互）"
+  },
+  "computeEnvironment.presetQuality": {
+    "defaultMessage": "高画质（高清晰度与阴影）"
+  },
+  "computeEnvironment.ready": {
+    "defaultMessage": "可用"
+  },
+  "computeEnvironment.reconfigure": {
+    "defaultMessage": "重新配置 CUDA"
+  },
+  "computeEnvironment.renderQualityHint": {
+    "defaultMessage": "即时生效，交互缩放旋转时动态调优帧率且保留 100% 粒子。"
+  },
+  "computeEnvironment.renderQualityLabel": {
+    "defaultMessage": "交互流畅度预设"
+  },
+  "computeEnvironment.restartNow": {
+    "defaultMessage": "重启应用以生效"
+  },
+  "computeEnvironment.restartRequiredBadge": {
+    "defaultMessage": "需要重启生效"
+  },
+  "computeEnvironment.resume": {
+    "defaultMessage": "继续配置"
+  },
+  "computeEnvironment.runtime": {
+    "defaultMessage": "CUDA 运行库"
+  },
+  "computeEnvironment.setup": {
+    "defaultMessage": "一键配置 CUDA"
+  },
+  "computeEnvironment.solverStatusLabel": {
+    "defaultMessage": "求解器状态"
+  },
+  "computeEnvironment.unsupported": {
+    "defaultMessage": "CUDA 需要兼容的 NVIDIA 显卡。"
+  },
+  "computeEnvironment.webglStatus": {
+    "defaultMessage": "三维 WebGL2 状态"
+  },
+  "confirmationModal.defaultCancel": {
+    "defaultMessage": "否"
+  },
+  "confirmationModal.defaultConfirm": {
+    "defaultMessage": "是"
+  },
+  "confirmationModal.processing": {
+    "defaultMessage": "处理中…"
+  },
+  "createEditRecipe.clickToGenerateDeeplink": {
+    "defaultMessage": "点击生成深层链接"
+  },
+  "createEditRecipe.close": {
+    "defaultMessage": "关闭"
+  },
+  "createEditRecipe.copied": {
+    "defaultMessage": "已复制！"
+  },
+  "createEditRecipe.copy": {
+    "defaultMessage": "复制"
+  },
+  "createEditRecipe.copyLinkDescription": {
+    "defaultMessage": "复制此链接分享给好友，或直接粘贴到 Chrome 打开"
+  },
+  "createEditRecipe.createRecipeTitle": {
+    "defaultMessage": "创建配方"
+  },
+  "createEditRecipe.createSubtitle": {
+    "defaultMessage": "创建新配方，为可复用的聊天会话定义 agent 行为和能力。"
+  },
+  "createEditRecipe.editSubtitle": {
+    "defaultMessage": "你可以在下方编辑配方，以改变新会话中 agent 的行为。"
+  },
+  "createEditRecipe.generatingDeeplink": {
+    "defaultMessage": "正在生成深层链接…"
+  },
+  "createEditRecipe.learnMore": {
+    "defaultMessage": "了解更多"
+  },
+  "createEditRecipe.recipeSavedAndLaunchedMsg": {
+    "defaultMessage": "配方保存并启动成功"
+  },
+  "createEditRecipe.recipeSavedMsg": {
+    "defaultMessage": "配方保存成功"
+  },
+  "createEditRecipe.saveAndRunFailed": {
+    "defaultMessage": "保存并运行失败"
+  },
+  "createEditRecipe.saveAndRunFailedMsg": {
+    "defaultMessage": "保存并运行配方失败：{error}"
+  },
+  "createEditRecipe.saveAndRunRecipe": {
+    "defaultMessage": "保存并运行配方"
+  },
+  "createEditRecipe.saveFailed": {
+    "defaultMessage": "保存失败"
+  },
+  "createEditRecipe.saveFailedMsg": {
+    "defaultMessage": "保存配方失败：{error}"
+  },
+  "createEditRecipe.saveRecipe": {
+    "defaultMessage": "保存配方"
+  },
+  "createEditRecipe.saving": {
+    "defaultMessage": "保存中…"
+  },
+  "createEditRecipe.validationFailed": {
+    "defaultMessage": "校验失败"
+  },
+  "createEditRecipe.validationMsg": {
+    "defaultMessage": "请填写所有必填字段并确保 JSON Schema 合法。"
+  },
+  "createEditRecipe.viewEditRecipeTitle": {
+    "defaultMessage": "查看/编辑配方"
+  },
+  "createSubRecipeInline.cancel": {
+    "defaultMessage": "取消"
+  },
+  "createSubRecipeInline.closeModal": {
+    "defaultMessage": "关闭创建子配方弹窗"
+  },
+  "createSubRecipeInline.createAndAdd": {
+    "defaultMessage": "创建并添加子配方"
+  },
+  "createSubRecipeInline.createdSuccess": {
+    "defaultMessage": "子配方创建成功"
+  },
+  "createSubRecipeInline.creating": {
+    "defaultMessage": "创建中…"
+  },
+  "createSubRecipeInline.duplicateName": {
+    "defaultMessage": "名称重复"
+  },
+  "createSubRecipeInline.duplicateNameMsg": {
+    "defaultMessage": "已存在名为“{name}”的子配方，请使用唯一名称。"
+  },
+  "createSubRecipeInline.instructionsLabel": {
+    "defaultMessage": "指令"
+  },
+  "createSubRecipeInline.instructionsPlaceholder": {
+    "defaultMessage": "当此子配方被调用时给 AI 的指令…"
+  },
+  "createSubRecipeInline.nameHint": {
+    "defaultMessage": "用于生成工具名的唯一标识符"
+  },
+  "createSubRecipeInline.nameLabel": {
+    "defaultMessage": "名称"
+  },
+  "createSubRecipeInline.namePlaceholder": {
+    "defaultMessage": "例如：security_scan"
+  },
+  "createSubRecipeInline.preconfiguredValues": {
+    "defaultMessage": "预设参数值"
+  },
+  "createSubRecipeInline.preconfiguredValuesHint": {
+    "defaultMessage": "始终传给子配方的可选参数值"
+  },
+  "createSubRecipeInline.recipeDescriptionLabel": {
+    "defaultMessage": "配方描述"
+  },
+  "createSubRecipeInline.recipeDescriptionPlaceholder": {
+    "defaultMessage": "此配方执行时的作用"
+  },
+  "createSubRecipeInline.recipeTitleLabel": {
+    "defaultMessage": "配方标题"
+  },
+  "createSubRecipeInline.recipeTitlePlaceholder": {
+    "defaultMessage": "例如：Security Analysis Tool"
+  },
+  "createSubRecipeInline.saveFailed": {
+    "defaultMessage": "保存失败"
+  },
+  "createSubRecipeInline.saveFailedMsg": {
+    "defaultMessage": "保存子配方失败：{error}"
+  },
+  "createSubRecipeInline.sequentialHint": {
+    "defaultMessage": "（强制多个实例按顺序执行）"
+  },
+  "createSubRecipeInline.sequentialLabel": {
+    "defaultMessage": "重复调用时按顺序执行"
+  },
+  "createSubRecipeInline.subtitle": {
+    "defaultMessage": "创建一个简单配方，作为主配方中可调用的工具"
+  },
+  "createSubRecipeInline.title": {
+    "defaultMessage": "创建新子配方"
+  },
+  "createSubRecipeInline.toolDescriptionLabel": {
+    "defaultMessage": "工具描述"
+  },
+  "createSubRecipeInline.toolDescriptionPlaceholder": {
+    "defaultMessage": "作为工具调用时显示的可选描述"
+  },
+  "createSubRecipeInline.validationFailed": {
+    "defaultMessage": "校验失败"
+  },
+  "createSubRecipeInline.validationMsg": {
+    "defaultMessage": "名称、标题、配方描述和指令均为必填项。"
+  },
+  "creditsExhaustedNotification.addCredits": {
+    "defaultMessage": "充值额度"
+  },
+  "creditsExhaustedNotification.insufficientCredits": {
+    "defaultMessage": "额度不足",
+    "message": "API 账户余额或额度不足"
+  },
+  "cronPicker.april": {
+    "defaultMessage": "四月"
+  },
+  "cronPicker.at": {
+    "defaultMessage": "在"
+  },
+  "cronPicker.atMinute": {
+    "defaultMessage": "在第几分"
+  },
+  "cronPicker.atSecond": {
+    "defaultMessage": "在第几秒"
+  },
+  "cronPicker.august": {
+    "defaultMessage": "八月"
+  },
+  "cronPicker.cronExpression": {
+    "defaultMessage": "Cron 表达式"
+  },
+  "cronPicker.custom": {
+    "defaultMessage": "自定义 cron"
+  },
+  "cronPicker.day": {
+    "defaultMessage": "日"
+  },
+  "cronPicker.december": {
+    "defaultMessage": "十二月"
+  },
+  "cronPicker.emptyCronError": {
+    "defaultMessage": "Cron 表达式不能为空"
+  },
+  "cronPicker.every": {
+    "defaultMessage": "每"
+  },
+  "cronPicker.february": {
+    "defaultMessage": "二月"
+  },
+  "cronPicker.friday": {
+    "defaultMessage": "周五"
+  },
+  "cronPicker.hour": {
+    "defaultMessage": "时"
+  },
+  "cronPicker.inMonth": {
+    "defaultMessage": "于"
+  },
+  "cronPicker.invalidDayOfMonth": {
+    "defaultMessage": "日期必须在 1 到 {max} 之间"
+  },
+  "cronPicker.january": {
+    "defaultMessage": "一月"
+  },
+  "cronPicker.july": {
+    "defaultMessage": "七月"
+  },
+  "cronPicker.june": {
+    "defaultMessage": "六月"
+  },
+  "cronPicker.march": {
+    "defaultMessage": "三月"
+  },
+  "cronPicker.may": {
+    "defaultMessage": "五月"
+  },
+  "cronPicker.minute": {
+    "defaultMessage": "分"
+  },
+  "cronPicker.mode": {
+    "defaultMessage": "模式"
+  },
+  "cronPicker.monday": {
+    "defaultMessage": "周一"
+  },
+  "cronPicker.month": {
+    "defaultMessage": "月"
+  },
+  "cronPicker.november": {
+    "defaultMessage": "十一月"
+  },
+  "cronPicker.october": {
+    "defaultMessage": "十月"
+  },
+  "cronPicker.on": {
+    "defaultMessage": "于"
+  },
+  "cronPicker.onDay": {
+    "defaultMessage": "于第几日"
+  },
+  "cronPicker.quarter": {
+    "defaultMessage": "季度"
+  },
+  "cronPicker.saturday": {
+    "defaultMessage": "周六"
+  },
+  "cronPicker.september": {
+    "defaultMessage": "九月"
+  },
+  "cronPicker.startingMonth": {
+    "defaultMessage": "起始月份"
+  },
+  "cronPicker.sunday": {
+    "defaultMessage": "周日"
+  },
+  "cronPicker.thursday": {
+    "defaultMessage": "周四"
+  },
+  "cronPicker.tuesday": {
+    "defaultMessage": "周二"
+  },
+  "cronPicker.wednesday": {
+    "defaultMessage": "周三"
+  },
+  "cronPicker.week": {
+    "defaultMessage": "周"
+  },
+  "cronPicker.year": {
+    "defaultMessage": "年"
+  },
+  "cudaRequiredDialog.close": {
+    "defaultMessage": "关闭"
+  },
+  "cudaRequiredDialog.configureRemote": {
+    "defaultMessage": "配置远程求解器"
+  },
+  "cudaRequiredDialog.description": {
+    "defaultMessage": "本机 GPU 仿真需下载 CUDA 12 运行时（约 {sizeGb} GB）。下载时自动测速优选国内外镜像，一次安装跨版本共享。"
+  },
+  "cudaRequiredDialog.downloadNow": {
+    "defaultMessage": "立即下载并激活 CUDA 12"
+  },
+  "cudaRequiredDialog.failedNotice": {
+    "defaultMessage": "CUDA 12 配置失败，请检查网络或磁盘空间后重试。"
+  },
+  "cudaRequiredDialog.pauseDownload": {
+    "defaultMessage": "暂停下载"
+  },
+  "cudaRequiredDialog.readyNotice": {
+    "defaultMessage": "CUDA 12 运行时已激活，可直接提交本地仿真作业。"
+  },
+  "cudaRequiredDialog.resumeDownload": {
+    "defaultMessage": "继续下载"
+  },
+  "cudaRequiredDialog.specLabel": {
+    "defaultMessage": "CUDA 12.9 · 四源自动测速 · 跨版本共享"
+  },
+  "cudaRequiredDialog.submitNow": {
+    "defaultMessage": "立即提交作业"
+  },
+  "cudaRequiredDialog.title": {
+    "defaultMessage": "本机求解需要 CUDA 12 运行时"
+  },
+  "cudaSetup.activeMirror": {
+    "defaultMessage": "优选源：{mirror}"
+  },
+  "cudaSetup.checking": {
+    "defaultMessage": "正在测速优选镜像并检测显卡…"
+  },
+  "cudaSetup.downloaded": {
+    "defaultMessage": "{downloaded} / {total} MB"
+  },
+  "cudaSetup.downloading": {
+    "defaultMessage": "正在下载 CUDA 12 运行时…"
+  },
+  "cudaSetup.installing": {
+    "defaultMessage": "正在解压配置 CUDA 12 运行库…"
+  },
+  "cudaSetup.mirrorAliyun": {
+    "defaultMessage": "阿里云镜像"
+  },
+  "cudaSetup.mirrorOffline": {
+    "defaultMessage": "本地离线缓存"
+  },
+  "cudaSetup.mirrorPypi": {
+    "defaultMessage": "PyPI 全球官方源"
+  },
+  "cudaSetup.mirrorTencent": {
+    "defaultMessage": "腾讯云镜像"
+  },
+  "cudaSetup.mirrorTsinghua": {
+    "defaultMessage": "清华 TUNA 镜像"
+  },
+  "cudaSetup.paused": {
+    "defaultMessage": "CUDA 配置已暂停"
+  },
+  "cudaSetup.pausing": {
+    "defaultMessage": "正在暂停 CUDA 配置…"
+  },
+  "cudaSetup.progress": {
+    "defaultMessage": "CUDA 配置进度"
+  },
+  "cudaSetup.verifyChecklist": {
+    "defaultMessage": "6 算子 GPU 自检：NVRTC · cuBLAS · cuSPARSE · cuSOLVER · cuFFT · Thrust"
+  },
+  "cudaSetup.verifying": {
+    "defaultMessage": "正在执行 6 项 GPU 算子自检（NVRTC / cuBLAS / cuSPARSE / cuSOLVER / cuFFT / Thrust）…"
+  },
+  "customProviderForm.add": {
+    "defaultMessage": "添加"
+  },
+  "customProviderForm.alwaysUseToolshim": {
+    "defaultMessage": "始终为此提供商使用 Toolshim"
+  },
+  "customProviderForm.anthropicCompatible": {
+    "defaultMessage": "Anthropic 兼容"
+  },
+  "customProviderForm.apiBasePath": {
+    "defaultMessage": "API 基础路径（可选）"
+  },
+  "customProviderForm.apiBasePathHint": {
+    "defaultMessage": "覆盖默认 API 路径。留空将使用提供商默认路径。"
+  },
+  "customProviderForm.apiBasePathPlaceholder": {
+    "defaultMessage": "例如：v1/chat/completions 或 project_id/v1"
+  },
+  "customProviderForm.apiKey": {
+    "defaultMessage": "API 密钥"
+  },
+  "customProviderForm.apiKeyPlaceholderExisting": {
+    "defaultMessage": "留空将保留现有密钥"
+  },
+  "customProviderForm.apiKeyPlaceholderNew": {
+    "defaultMessage": "你的 API 密钥"
+  },
+  "customProviderForm.apiKeyRequired": {
+    "defaultMessage": "API 密钥为必填项"
+  },
+  "customProviderForm.apiUrl": {
+    "defaultMessage": "API 地址"
+  },
+  "customProviderForm.apiUrlPlaceholder": {
+    "defaultMessage": "https://api.example.com"
+  },
+  "customProviderForm.apiUrlRequired": {
+    "defaultMessage": "API 地址为必填项"
+  },
+  "customProviderForm.attachments": {
+    "defaultMessage": "附件"
+  },
+  "customProviderForm.authHint": {
+    "defaultMessage": "像 Ollama 这样的本地大模型通常不需要 API 密钥。"
+  },
+  "customProviderForm.authentication": {
+    "defaultMessage": "认证"
+  },
+  "customProviderForm.availableModels": {
+    "defaultMessage": "可用模型（用逗号分隔）"
+  },
+  "customProviderForm.back": {
+    "defaultMessage": "← 返回"
+  },
+  "customProviderForm.cancel": {
+    "defaultMessage": "取消"
+  },
+  "customProviderForm.cannotDeleteActive": {
+    "defaultMessage": "此提供商正在使用中，无法删除。请先切换到其他模型。"
+  },
+  "customProviderForm.chooseSetup": {
+    "defaultMessage": "选择你想如何设置提供商。"
+  },
+  "customProviderForm.clear": {
+    "defaultMessage": "清空"
+  },
+  "customProviderForm.configureManually": {
+    "defaultMessage": "手动配置"
+  },
+  "customProviderForm.configureManuallyDesc": {
+    "defaultMessage": "自己输入所有提供商详情"
+  },
+  "customProviderForm.confirmDelete": {
+    "defaultMessage": "确认删除"
+  },
+  "customProviderForm.createProvider": {
+    "defaultMessage": "创建提供商"
+  },
+  "customProviderForm.customHeaders": {
+    "defaultMessage": "自定义请求头"
+  },
+  "customProviderForm.customHeadersHint": {
+    "defaultMessage": "添加请求提供商时附带的自定义 HTTP 请求头。填完两个字段后点击“+”按钮添加。"
+  },
+  "customProviderForm.deleteConfirmation": {
+    "defaultMessage": "确定要删除此自定义提供商吗？这会永久移除提供商及其保存的 API 密钥，此操作无法撤销。"
+  },
+  "customProviderForm.deleteProvider": {
+    "defaultMessage": "删除提供商"
+  },
+  "customProviderForm.displayName": {
+    "defaultMessage": "显示名称"
+  },
+  "customProviderForm.displayNamePlaceholder": {
+    "defaultMessage": "你的提供商名称"
+  },
+  "customProviderForm.displayNameRequired": {
+    "defaultMessage": "显示名称为必填项"
+  },
+  "customProviderForm.docs": {
+    "defaultMessage": "文档"
+  },
+  "customProviderForm.headerBothRequired": {
+    "defaultMessage": "请求头的名称和值都必须填写"
+  },
+  "customProviderForm.headerDuplicate": {
+    "defaultMessage": "已存在同名的请求头"
+  },
+  "customProviderForm.headerNamePlaceholder": {
+    "defaultMessage": "请求头名称"
+  },
+  "customProviderForm.headerNoSpaces": {
+    "defaultMessage": "请求头名称不能包含空格"
+  },
+  "customProviderForm.modelsPlaceholder": {
+    "defaultMessage": "model-a, model-b, model-c"
+  },
+  "customProviderForm.modelsRequired": {
+    "defaultMessage": "至少需要一个模型"
+  },
+  "customProviderForm.ollamaCompatible": {
+    "defaultMessage": "Ollama 兼容"
+  },
+  "customProviderForm.openaiCompatible": {
+    "defaultMessage": "OpenAI 兼容"
+  },
+  "customProviderForm.providerType": {
+    "defaultMessage": "提供商类型"
+  },
+  "customProviderForm.reasoning": {
+    "defaultMessage": "推理"
+  },
+  "customProviderForm.requiresApiKey": {
+    "defaultMessage": "此提供商需要 API 密钥"
+  },
+  "customProviderForm.startFromTemplate": {
+    "defaultMessage": "从提供商模板开始"
+  },
+  "customProviderForm.startFromTemplateDesc": {
+    "defaultMessage": "选择一个已知的提供商，我们会为你自动填充配置"
+  },
+  "customProviderForm.submitError": {
+    "defaultMessage": "保存提供商失败。请检查配置后重试。"
+  },
+  "customProviderForm.supportsStreaming": {
+    "defaultMessage": "提供商支持流式响应"
+  },
+  "customProviderForm.toolCalling": {
+    "defaultMessage": "工具调用"
+  },
+  "customProviderForm.updateProvider": {
+    "defaultMessage": "更新提供商"
+  },
+  "customProviderForm.usingTemplate": {
+    "defaultMessage": "正在使用模板：{name}"
+  },
+  "customProviderForm.valuePlaceholder": {
+    "defaultMessage": "值"
+  },
+  "defaultCardButtons.configureSettings": {
+    "defaultMessage": "配置 {name} 设置"
+  },
+  "defaultCardButtons.deleteSettings": {
+    "defaultMessage": "删除 {name} 设置"
+  },
+  "defaultCardButtons.editSettings": {
+    "defaultMessage": "编辑 {name} 设置"
+  },
+  "defaultCardButtons.getStarted": {
+    "defaultMessage": "开始使用 PartiCraft！"
+  },
+  "defaultProviderSetupForm.apiHostLabel": {
+    "defaultMessage": "API 主机"
+  },
+  "defaultProviderSetupForm.apiHostPlaceholder": {
+    "defaultMessage": "https://api.example.com"
+  },
+  "defaultProviderSetupForm.apiKeyLabel": {
+    "defaultMessage": "API 密钥"
+  },
+  "defaultProviderSetupForm.apiKeyPlaceholder": {
+    "defaultMessage": "你的 API 密钥"
+  },
+  "defaultProviderSetupForm.hideOptions": {
+    "defaultMessage": "隐藏 {count} 项选项"
+  },
+  "defaultProviderSetupForm.loadingConfig": {
+    "defaultMessage": "正在加载配置值…"
+  },
+  "defaultProviderSetupForm.modelIdLabel": {
+    "defaultMessage": "模型 ID"
+  },
+  "defaultProviderSetupForm.modelsLabel": {
+    "defaultMessage": "模型"
+  },
+  "defaultProviderSetupForm.modelsPlaceholder": {
+    "defaultMessage": "model-a, model-b"
+  },
+  "defaultProviderSetupForm.noConfigParameters": {
+    "defaultMessage": "此提供商没有可配置的参数。"
+  },
+  "defaultProviderSetupForm.showOptions": {
+    "defaultMessage": "显示 {count} 项选项"
+  },
+  "dialog.close": {
+    "defaultMessage": "关闭"
+  },
+  "dictation.busy": {
+    "defaultMessage": "无法打开麦克风，请检查设备是否被其他应用占用。"
+  },
+  "dictation.device": {
+    "defaultMessage": "所选麦克风不可用，请在语音设置中选择可用设备。"
+  },
+  "dictation.disabled": {
+    "defaultMessage": "请先在设置中启用语音听写。"
+  },
+  "dictation.error": {
+    "defaultMessage": "语音输入失败：{detail}"
+  },
+  "dictation.noSpeech": {
+    "defaultMessage": "未识别到语音，请检查麦克风后重试。"
+  },
+  "dictation.permission": {
+    "defaultMessage": "麦克风访问被拒绝。请在 Windows 隐私设置中允许麦克风访问后重试。"
+  },
+  "dictation.setup": {
+    "defaultMessage": "请在语音设置中配置在线语音提供商。"
+  },
+  "dictation.unavailable": {
+    "defaultMessage": "所选语音输入提供商不可用，请检查 API 密钥或当前模型配置。"
+  },
+  "dictationSettings.addApiKey": {
+    "defaultMessage": "添加 API 密钥"
+  },
+  "dictationSettings.apiKey": {
+    "defaultMessage": "API 密钥"
+  },
+  "dictationSettings.cancel": {
+    "defaultMessage": "取消"
+  },
+  "dictationSettings.chooseProviderToConfigure": {
+    "defaultMessage": "选择要配置的服务"
+  },
+  "dictationSettings.chooseVoiceConversion": {
+    "defaultMessage": "选择在线语音转文字服务或支持音频输入的对话模型"
+  },
+  "dictationSettings.configureApiKey": {
+    "defaultMessage": "请在 <b>{settingsPath}</b> 中配置 API 密钥"
+  },
+  "dictationSettings.configureProviders": {
+    "defaultMessage": "配置语音服务"
+  },
+  "dictationSettings.configured": {
+    "defaultMessage": "（已配置）"
+  },
+  "dictationSettings.configuredIn": {
+    "defaultMessage": "✓ 已在 {settingsPath} 中配置"
+  },
+  "dictationSettings.disabled": {
+    "defaultMessage": "已禁用"
+  },
+  "dictationSettings.enterApiKey": {
+    "defaultMessage": "输入你的 API 密钥"
+  },
+  "dictationSettings.nativeAudio": {
+    "defaultMessage": "聊天模型（须支持音频输入）"
+  },
+  "dictationSettings.notConfigured": {
+    "defaultMessage": "（未配置）"
+  },
+  "dictationSettings.removeApiKey": {
+    "defaultMessage": "移除 API 密钥"
+  },
+  "dictationSettings.requiredForTranscription": {
+    "defaultMessage": "转写功能所需"
+  },
+  "dictationSettings.save": {
+    "defaultMessage": "保存"
+  },
+  "dictationSettings.updateApiKey": {
+    "defaultMessage": "更新 API 密钥"
+  },
+  "dictationSettings.voiceDictationProvider": {
+    "defaultMessage": "语音输入提供商"
+  },
+  "dirSwitcher.chooseDirectory": {
+    "defaultMessage": "选择目录…"
+  },
+  "dirSwitcher.currentDirectory": {
+    "defaultMessage": "当前目录"
+  },
+  "dirSwitcher.enterPath": {
+    "defaultMessage": "输入路径"
+  },
+  "dirSwitcher.enterPathInvalid": {
+    "defaultMessage": "工作目录必须是绝对路径"
+  },
+  "dirSwitcher.enterPathPlaceholder": {
+    "defaultMessage": "输入绝对路径，例如 D:/项目"
+  },
+  "dirSwitcher.failedToUpdateWorkingDir": {
+    "defaultMessage": "更新工作目录失败"
+  },
+  "dirSwitcher.gitWorktrees": {
+    "defaultMessage": "Git 工作树"
+  },
+  "dirSwitcher.noWorktreesFound": {
+    "defaultMessage": "未找到工作树"
+  },
+  "dirSwitcher.openInFinder": {
+    "defaultMessage": "在文件管理器中打开"
+  },
+  "dirSwitcher.recentDirectories": {
+    "defaultMessage": "最近的目录"
+  },
+  "elicitationRequest.accept": {
+    "defaultMessage": "接受"
+  },
+  "elicitationRequest.cancelled": {
+    "defaultMessage": "信息请求已取消。"
+  },
+  "elicitationRequest.defaultMessage": {
+    "defaultMessage": "PartiCraft 需要你提供一些信息。"
+  },
+  "elicitationRequest.expired": {
+    "defaultMessage": "此请求已过期，扩展需要重新询问。"
+  },
+  "elicitationRequest.submit": {
+    "defaultMessage": "提交"
+  },
+  "elicitationRequest.submitError": {
+    "defaultMessage": "此请求已失效，需要扩展程序重新发起。"
+  },
+  "elicitationRequest.submitted": {
+    "defaultMessage": "信息已提交"
+  },
+  "elicitationRequest.waitingForResponse": {
+    "defaultMessage": "正在等待你的回复（剩余 {timeRemaining}）"
+  },
+  "envVarsSection.add": {
+    "defaultMessage": "添加"
+  },
+  "envVarsSection.bothRequired": {
+    "defaultMessage": "变量名和值都必须填写"
+  },
+  "envVarsSection.envVarsDescription": {
+    "defaultMessage": "添加环境变量的键值对。填完两个字段后点击“+”按钮添加。若要修改已有的密钥值，点击编辑按钮。"
+  },
+  "envVarsSection.environmentVariables": {
+    "defaultMessage": "环境变量"
+  },
+  "envVarsSection.noSpaces": {
+    "defaultMessage": "变量名不能包含空格"
+  },
+  "envVarsSection.value": {
+    "defaultMessage": "值"
+  },
+  "envVarsSection.variableName": {
+    "defaultMessage": "变量名"
+  },
+  "errorBoundary.errorGeneric": {
+    "defaultMessage": "发生了错误。"
+  },
+  "errorBoundary.errorWithVersion": {
+    "defaultMessage": "PartiCraft v{version} 发生了错误。"
+  },
+  "errorBoundary.heading": {
+    "defaultMessage": "嘎！"
+  },
+  "errorBoundary.reload": {
+    "defaultMessage": "重新加载"
+  },
+  "extensionConfigFields.commandLabel": {
+    "defaultMessage": "命令"
+  },
+  "extensionConfigFields.commandPlaceholder": {
+    "defaultMessage": "例如：npx -y @modelcontextprotocol/my-extension [filepath]"
+  },
+  "extensionConfigFields.commandRequired": {
+    "defaultMessage": "命令为必填项"
+  },
+  "extensionConfigFields.endpointLabel": {
+    "defaultMessage": "端点"
+  },
+  "extensionConfigFields.endpointPlaceholder": {
+    "defaultMessage": "输入端点 URL…"
+  },
+  "extensionConfigFields.endpointRequired": {
+    "defaultMessage": "端点 URL 为必填项"
+  },
+  "extensionInfoFields.descriptionLabel": {
+    "defaultMessage": "描述"
+  },
+  "extensionInfoFields.descriptionPlaceholder": {
+    "defaultMessage": "可选描述…"
+  },
+  "extensionInfoFields.extensionName": {
+    "defaultMessage": "扩展名称"
+  },
+  "extensionInfoFields.extensionNamePlaceholder": {
+    "defaultMessage": "输入扩展名称…"
+  },
+  "extensionInfoFields.nameRequired": {
+    "defaultMessage": "名称为必填项"
+  },
+  "extensionInfoFields.typeHttp": {
+    "defaultMessage": "HTTP"
+  },
+  "extensionInfoFields.typeLabel": {
+    "defaultMessage": "类型"
+  },
+  "extensionInfoFields.typeStandardIo": {
+    "defaultMessage": "标准输入输出（STDIO）"
+  },
+  "extensionInfoFields.typeStdio": {
+    "defaultMessage": "STDIO"
+  },
+  "extensionInfoFields.typeStreamableHttp": {
+    "defaultMessage": "可流式 HTTP"
+  },
+  "extensionInstallModal.alreadyInstalledMessage": {
+    "defaultMessage": "“{name}”扩展已成功安装。开启一个新聊天会话即可使用。"
+  },
+  "extensionInstallModal.alreadyInstalledTitle": {
+    "defaultMessage": "扩展“{name}”已安装"
+  },
+  "extensionInstallModal.blockedMessage": {
+    "defaultMessage": "此扩展命令不在允许列表中，安装已被阻止。扩展：{name} 命令：{command} 请联系管理员申请批准此扩展。"
+  },
+  "extensionInstallModal.blockedTitle": {
+    "defaultMessage": "扩展安装被阻止"
+  },
+  "extensionInstallModal.cancel": {
+    "defaultMessage": "取消"
+  },
+  "extensionInstallModal.installAnyway": {
+    "defaultMessage": "仍然安装"
+  },
+  "extensionInstallModal.installing": {
+    "defaultMessage": "安装中…"
+  },
+  "extensionInstallModal.no": {
+    "defaultMessage": "否"
+  },
+  "extensionInstallModal.ok": {
+    "defaultMessage": "确定"
+  },
+  "extensionInstallModal.trustedMessage": {
+    "defaultMessage": "确定要安装 {name} 扩展吗？命令：{command}"
+  },
+  "extensionInstallModal.trustedTitle": {
+    "defaultMessage": "确认安装扩展"
+  },
+  "extensionInstallModal.unknownCommand": {
+    "defaultMessage": "未知命令"
+  },
+  "extensionInstallModal.untrustedMessageWithCommand": {
+    "defaultMessage": "{securityMessage} 扩展：{name} 命令：{command} 如不确定，请联系管理员。"
+  },
+  "extensionInstallModal.untrustedMessageWithUrl": {
+    "defaultMessage": "{securityMessage} 扩展：{name} URL：{url} 如不确定，请联系管理员。"
+  },
+  "extensionInstallModal.untrustedSecurityMessage": {
+    "defaultMessage": "此扩展命令不在允许列表中，它将能访问你的对话并提供附加功能。从不可信源安装扩展可能存在安全风险。"
+  },
+  "extensionInstallModal.untrustedTitle": {
+    "defaultMessage": "安装不受信任的扩展？"
+  },
+  "extensionInstallModal.yes": {
+    "defaultMessage": "是"
+  },
+  "extensionItem.configureExtension": {
+    "defaultMessage": "配置 {name} 扩展"
+  },
+  "extensionItem.toggleExtension": {
+    "defaultMessage": "启用或禁用 {name} 扩展"
+  },
+  "extensionList.availableExtensions": {
+    "defaultMessage": "可用扩展（{count}）"
+  },
+  "extensionList.builtInExtension": {
+    "defaultMessage": "内置扩展"
+  },
+  "extensionList.defaultExtensions": {
+    "defaultMessage": "默认扩展（{count}）"
+  },
+  "extensionList.noExtensions": {
+    "defaultMessage": "暂无可用扩展"
+  },
+  "extensionModal.cancel": {
+    "defaultMessage": "取消"
+  },
+  "extensionModal.closeWithoutSaving": {
+    "defaultMessage": "不保存直接关闭"
+  },
+  "extensionModal.confirmRemoval": {
+    "defaultMessage": "确认移除"
+  },
+  "extensionModal.deleteDescription": {
+    "defaultMessage": "这将永久移除此扩展及其所有设置。"
+  },
+  "extensionModal.deleteExtensionTitle": {
+    "defaultMessage": "删除扩展“{name}”"
+  },
+  "extensionModal.installationNotes": {
+    "defaultMessage": "安装说明"
+  },
+  "extensionModal.removeExtension": {
+    "defaultMessage": "移除扩展"
+  },
+  "extensionModal.unsavedChangesMessage": {
+    "defaultMessage": "你对扩展配置有未保存的更改。确定要不保存就关闭吗？"
+  },
+  "extensionModal.unsavedChangesTitle": {
+    "defaultMessage": "未保存的更改"
+  },
+  "extensionTimeoutField.timeoutLabel": {
+    "defaultMessage": "超时"
+  },
+  "extensionsSection.addCustomExtension": {
+    "defaultMessage": "添加自定义扩展"
+  },
+  "extensionsSection.addExtension": {
+    "defaultMessage": "添加扩展"
+  },
+  "extensionsSection.browseExtensions": {
+    "defaultMessage": "扩展帮助"
+  },
+  "extensionsSection.saveChanges": {
+    "defaultMessage": "保存更改"
+  },
+  "extensionsSection.updateExtension": {
+    "defaultMessage": "更新扩展"
+  },
+  "extensionsView.addCustomExtension": {
+    "defaultMessage": "添加自定义扩展"
+  },
+  "extensionsView.addExtension": {
+    "defaultMessage": "添加扩展"
+  },
+  "extensionsView.browseExtensions": {
+    "defaultMessage": "扩展帮助"
+  },
+  "extensionsView.defaultNote": {
+    "defaultMessage": "在此启用的扩展将作为新聊天的默认扩展。你也可以在聊天过程中切换活跃的扩展。"
+  },
+  "extensionsView.description": {
+    "defaultMessage": "这些扩展使用模型上下文协议（MCP）。它们可以通过三大组件扩展 PartiCraft 的能力：Prompts、Resources 和 Tools。按 {searchShortcut} 搜索。"
+  },
+  "extensionsView.heading": {
+    "defaultMessage": "扩展"
+  },
+  "extensionsView.searchPlaceholder": {
+    "defaultMessage": "搜索扩展…"
+  },
+  "geometry.result.screenshot": {
+    "defaultMessage": "保存图像"
+  },
+  "groupedExtensionLoadingToast.askAssistant": {
+    "defaultMessage": "问问 PartiCraft"
+  },
+  "groupedExtensionLoadingToast.collapseDetails": {
+    "defaultMessage": "收起详情"
+  },
+  "groupedExtensionLoadingToast.copied": {
+    "defaultMessage": "已复制！"
+  },
+  "groupedExtensionLoadingToast.copyError": {
+    "defaultMessage": "复制错误"
+  },
+  "groupedExtensionLoadingToast.expandDetails": {
+    "defaultMessage": "展开详情"
+  },
+  "groupedExtensionLoadingToast.failedToAddExtension": {
+    "defaultMessage": "添加扩展失败"
+  },
+  "groupedExtensionLoadingToast.failedToLoad": {
+    "defaultMessage": "{count,plural,one{# 个扩展加载失败} other{# 个扩展加载失败}}"
+  },
+  "groupedExtensionLoadingToast.loadingExtensions": {
+    "defaultMessage": "{count,plural,one{正在加载 # 个扩展…} other{正在加载 # 个扩展…}}"
+  },
+  "groupedExtensionLoadingToast.partiallyLoaded": {
+    "defaultMessage": "{totalCount,plural,one{已加载 {successCount}/# 个扩展} other{已加载 {successCount}/# 个扩展}}"
+  },
+  "groupedExtensionLoadingToast.showDetails": {
+    "defaultMessage": "显示详情"
+  },
+  "groupedExtensionLoadingToast.showLess": {
+    "defaultMessage": "显示更少"
+  },
+  "groupedExtensionLoadingToast.successfullyLoaded": {
+    "defaultMessage": "{count,plural,one{成功加载 # 个扩展} other{成功加载 # 个扩展}}"
+  },
+  "headersSection.add": {
+    "defaultMessage": "添加"
+  },
+  "headersSection.bothRequired": {
+    "defaultMessage": "请求头的名称和值都必须填写"
+  },
+  "headersSection.duplicateHeader": {
+    "defaultMessage": "已存在同名的请求头"
+  },
+  "headersSection.headerName": {
+    "defaultMessage": "请求头名称"
+  },
+  "headersSection.headersDescription": {
+    "defaultMessage": "添加请求 MCP 服务器时附带的自定义 HTTP 请求头。填完两个字段后点击“+”按钮添加。"
+  },
+  "headersSection.noSpaces": {
+    "defaultMessage": "请求头名称不能包含空格"
+  },
+  "headersSection.requestHeaders": {
+    "defaultMessage": "请求头"
+  },
+  "headersSection.value": {
+    "defaultMessage": "值"
+  },
+  "hub.context.newProject": {
+    "defaultMessage": "新建项目"
+  },
+  "hub.context.noRecentProjects": {
+    "defaultMessage": "暂无最近项目"
+  },
+  "hub.context.recentProjects": {
+    "defaultMessage": "最近项目"
+  },
+  "hub.context.switch": {
+    "defaultMessage": "切换对话所属项目"
+  },
+  "hub.demo.beam": {
+    "defaultMessage": "悬臂梁受载"
+  },
+  "hub.demo.dam": {
+    "defaultMessage": "水槽溃坝"
+  },
+  "hub.demo.heat": {
+    "defaultMessage": "固体热传导"
+  },
+  "hub.demo.sediment": {
+    "defaultMessage": "颗粒沉降"
+  },
+  "hub.demos": {
+    "defaultMessage": "探索演示案例"
+  },
+  "hub.example.import": {
+    "defaultMessage": "导入模型"
+  },
+  "hub.example.importPrompt": {
+    "defaultMessage": "帮我检查接下来附加的模型文件，显示几何，核对尺寸与封闭性。"
+  },
+  "hub.example.model": {
+    "defaultMessage": "创建几何"
+  },
+  "hub.example.modelPrompt": {
+    "defaultMessage": "帮我创建一个几何模型，先明确形状、尺寸和单位，完成后预览几何，暂不提交计算。"
+  },
+  "hub.projectLabel": {
+    "defaultMessage": "项目：{name}"
+  },
+  "hub.showcase.attachFailed": {
+    "defaultMessage": "无法附加示例 YAML 配置"
+  },
+  "hub.showcase.shear": {
+    "defaultMessage": "开尔文–亥姆霍兹不稳定性"
+  },
+  "hub.showcase.shearInfo": {
+    "defaultMessage": "涡量场 · 剪切层逐渐卷起，形成涡旋"
+  },
+  "hub.showcase.shearPrompt": {
+    "defaultMessage": "运行附件中的开尔文-亥姆霍兹剪切层基准算例（256×1×256，x 向周期边界），完成后展示涡量与速度场。",
+    "message": "请直接按附件中最新统一 MPM（schema_version \"1.1\"，周期边界 `periodic: [x]` + `ngsolve_kh` 256×1×256 剪切层基准）YAML 配置复现开尔文-亥姆霍兹不稳定性算例：保留原始基准网格与时长参数不作简化、无需改写旧格式字段，直接校验并提交计算任务，完成后展示涡量/速度场演化结果。"
+  },
+  "hub.showcase.tryInPartiCraft": {
+    "defaultMessage": "在 PartiCraft 中体验"
+  },
+  "hub.showcase.wake": {
+    "defaultMessage": "圆柱绕流"
+  },
+  "hub.showcase.wakePrompt": {
+    "defaultMessage": "运行附件中的 DFG 2D-2 圆柱绕流基准算例（880×1×164，总时长 8.0 s）：沿 Y 轴建立固定圆柱（圆心 [200, 5, 200] mm、半径 50 mm、长度 30 mm）并登记为 rigid_cylinder，校验后提交计算。",
+    "message": "请直接按附件中最新统一 MPM（schema_version \"1.1\"，DFG 2D-2 圆柱绕流标准基准：880×1×164 网格、npp_cell [4, 1, 4]、总时长 8.0 s）YAML 配置复现圆柱绕流卡门涡街算例：先按注释尺寸在右侧建立浸没刚性圆柱（沿 Y 轴，圆心 [200, 5, 200] mm、y 范围 [-10, 20] mm 贯穿 10 mm 流道厚层、半径 50 mm、长度 30 mm）并导出登记为 rigid_cylinder 资产，保留原始基准网格与时长参数不作简化，再直接校验并提交计算任务。"
+  },
+  "hub.showcase.wakeVorticity": {
+    "defaultMessage": "涡量 · 圆柱后方交替脱落的涡旋。"
+  },
+  "hub.startFailed": {
+    "defaultMessage": "无法开始对话"
+  },
+  "hub.subtitle": {
+    "defaultMessage": "从一个问题出发，让物理给出答案。"
+  },
+  "hub.task.physics": {
+    "defaultMessage": "设置物理问题"
+  },
+  "hub.task.physicsPrompt": {
+    "defaultMessage": "帮我设置一个物理问题：明确材料、边界条件和关注的物理量，整理计算设置，暂不提交计算。"
+  },
+  "hub.task.results": {
+    "defaultMessage": "查看计算结果"
+  },
+  "hub.task.resultsPrompt": {
+    "defaultMessage": "帮我查看接下来提供的计算结果，先确认已有物理场、单位与时间步，再选择合适的可视化方式。"
+  },
+  "hub.tasks": {
+    "defaultMessage": "开始你的任务"
+  },
+  "hub.temporary": {
+    "defaultMessage": "临时对话"
+  },
+  "hub.welcome": {
+    "defaultMessage": "在仿真中，探索真实世界"
+  },
+  "hub.welcomePrompt.capsuleWaterEntry": {
+    "defaultMessage": "模拟锥底返回舱自由落水砰击与浮力回弹"
+  },
+  "hub.welcomePrompt.earthDamSeepage": {
+    "defaultMessage": "模拟蓄水土石坝在渗流作用下的坡体滑移"
+  },
+  "hub.welcomePrompt.flexWaveBaffle": {
+    "defaultMessage": "模拟涌浪拍击底部固支柔性防浪板的弯曲变形"
+  },
+  "hub.welcomePrompt.gripperSpongeDrainage": {
+    "defaultMessage": "模拟双指夹爪挤压饱水海绵的大变形排水"
+  },
+  "hub.welcomePrompt.helicalPile": {
+    "defaultMessage": "模拟海面上方的风电螺旋桩平衡地应力后穿水旋入覆水饱和砂质海床"
+  },
+  "hub.welcomePrompt.roverWheelSlope": {
+    "defaultMessage": "模拟带齿探测车轮驶过松散砂坡的沉陷与牵引"
+  },
+  "hub.welcomePrompt.spillwayBasin": {
+    "defaultMessage": "模拟溢洪道高速射流冲击梯形消力池与消力墩"
+  },
+  "huggingFaceModelSearch.download": {
+    "defaultMessage": "下载"
+  },
+  "huggingFaceModelSearch.downloaded": {
+    "defaultMessage": "已下载"
+  },
+  "huggingFaceModelSearch.downloading": {
+    "defaultMessage": "下载中…"
+  },
+  "huggingFaceModelSearch.loadingVariants": {
+    "defaultMessage": "正在加载变体…"
+  },
+  "huggingFaceModelSearch.noGgufModels": {
+    "defaultMessage": "未找到此查询的 GGUF 模型。"
+  },
+  "huggingFaceModelSearch.recommended": {
+    "defaultMessage": "推荐"
+  },
+  "huggingFaceModelSearch.searchError": {
+    "defaultMessage": "搜索错误：{details}"
+  },
+  "huggingFaceModelSearch.searchFailed": {
+    "defaultMessage": "搜索失败，请重试。"
+  },
+  "huggingFaceModelSearch.searchHuggingFace": {
+    "defaultMessage": "搜索 HuggingFace"
+  },
+  "huggingFaceModelSearch.searchNoData": {
+    "defaultMessage": "搜索未返回数据。"
+  },
+  "huggingFaceModelSearch.searchPlaceholder": {
+    "defaultMessage": "搜索 GGUF 模型…"
+  },
+  "huggingFaceModelSearch.tooLarge": {
+    "defaultMessage": "可能超出内存（模型 {size}，可用 {available}）"
+  },
+  "huggingFaceSignInPrompt.retry": {
+    "defaultMessage": "Hugging Face 登录未完成。如有需要，可以重试。"
+  },
+  "huggingFaceSignInPrompt.signIn": {
+    "defaultMessage": "登录"
+  },
+  "huggingFaceSignInPrompt.signingIn": {
+    "defaultMessage": "正在登录..."
+  },
+  "huggingFaceSignInPrompt.title": {
+    "defaultMessage": "Hugging Face"
+  },
+  "imageGallery.showLess": {
+    "defaultMessage": "收起图片"
+  },
+  "imageGallery.showMore": {
+    "defaultMessage": "展开查看更多（还有 {count} 张）"
+  },
+  "imagePreview.actionFailed": {
+    "defaultMessage": "图片操作未完成，请重试。"
+  },
+  "imagePreview.altText": {
+    "defaultMessage": "PartiCraft 图片"
+  },
+  "imagePreview.clickToExpand": {
+    "defaultMessage": "查看大图"
+  },
+  "imagePreview.loading": {
+    "defaultMessage": "正在载入图片…"
+  },
+  "imagePreview.next": {
+    "defaultMessage": "下一张图片"
+  },
+  "imagePreview.position": {
+    "defaultMessage": "第 {current} / {total} 张"
+  },
+  "imagePreview.previous": {
+    "defaultMessage": "上一张图片"
+  },
+  "imagePreview.unableToLoad": {
+    "defaultMessage": "无法加载图片"
+  },
+  "importRecipeForm.cancel": {
+    "defaultMessage": "取消"
+  },
+  "importRecipeForm.deeplinkHint": {
+    "defaultMessage": "粘贴从已保存的 PartiCraft 配方复制的链接"
+  },
+  "importRecipeForm.deeplinkPlaceholder": {
+    "defaultMessage": "在此粘贴 PartiCraft 配方链接"
+  },
+  "importRecipeForm.example": {
+    "defaultMessage": "示例"
+  },
+  "importRecipeForm.expectedRecipeStructure": {
+    "defaultMessage": "期望的配方结构"
+  },
+  "importRecipeForm.importRecipeButton": {
+    "defaultMessage": "导入配方"
+  },
+  "importRecipeForm.importRecipeTitle": {
+    "defaultMessage": "导入配方"
+  },
+  "importRecipeForm.importing": {
+    "defaultMessage": "导入中…"
+  },
+  "importRecipeForm.or": {
+    "defaultMessage": "或"
+  },
+  "importRecipeForm.recipeDeeplinkLabel": {
+    "defaultMessage": "配方深层链接"
+  },
+  "importRecipeForm.recipeFileHint": {
+    "defaultMessage": "上传包含配方结构的 YAML 或 JSON 文件"
+  },
+  "importRecipeForm.recipeFileLabel": {
+    "defaultMessage": "配方文件"
+  },
+  "importRecipeForm.reviewWarning": {
+    "defaultMessage": "在将配方文件添加到 PartiCraft 之前，请务必先审查其内容。"
+  },
+  "importRecipeForm.schemaDescription": {
+    "defaultMessage": "你的 YAML 或 JSON 文件应遵循此结构。必填字段：title、description，以及 instructions 或 prompt 之一。"
+  },
+  "inlineEditText.clickToEdit": {
+    "defaultMessage": "点击编辑"
+  },
+  "inlineEditText.doubleClickToEdit": {
+    "defaultMessage": "双击编辑"
+  },
+  "inlineEditText.enterText": {
+    "defaultMessage": "输入文本"
+  },
+  "inlineEditText.failedToSave": {
+    "defaultMessage": "保存失败"
+  },
+  "instructionsEditor.cancel": {
+    "defaultMessage": "取消"
+  },
+  "instructionsEditor.insertExample": {
+    "defaultMessage": "插入示例"
+  },
+  "instructionsEditor.label": {
+    "defaultMessage": "指令"
+  },
+  "instructionsEditor.placeholder": {
+    "defaultMessage": "给 AI 的详细指令，对用户隐藏"
+  },
+  "instructionsEditor.save": {
+    "defaultMessage": "保存指令"
+  },
+  "instructionsEditor.syntaxHelp": {
+    "defaultMessage": "使用 {code} 语法定义用户可填入的参数"
+  },
+  "instructionsEditor.title": {
+    "defaultMessage": "指令编辑器"
+  },
+  "jobs.actionFailed": {
+    "defaultMessage": "操作失败，请稍后重试或查看计算服务诊断。"
+  },
+  "jobs.active": {
+    "defaultMessage": "正在进行"
+  },
+  "jobs.allMaterial": {
+    "defaultMessage": "全部材料"
+  },
+  "jobs.allProjects": {
+    "defaultMessage": "全部项目"
+  },
+  "jobs.allSolvers": {
+    "defaultMessage": "全部求解器"
+  },
+  "jobs.allStates": {
+    "defaultMessage": "全部结束状态"
+  },
+  "jobs.archive": {
+    "defaultMessage": "归档"
+  },
+  "jobs.archived": {
+    "defaultMessage": "已归档"
+  },
+  "jobs.back": {
+    "defaultMessage": "返回对话"
+  },
+  "jobs.backgroundGridLabel": {
+    "defaultMessage": "背景网格"
+  },
+  "jobs.cancel": {
+    "defaultMessage": "中断任务"
+  },
+  "jobs.cancel_requested": {
+    "defaultMessage": "取消中"
+  },
+  "jobs.cancelled": {
+    "defaultMessage": "已取消"
+  },
+  "jobs.close": {
+    "defaultMessage": "关闭"
+  },
+  "jobs.completed": {
+    "defaultMessage": "已完成"
+  },
+  "jobs.completedNotice": {
+    "defaultMessage": "{name}：{status}"
+  },
+  "jobs.compute": {
+    "defaultMessage": "外部求解器"
+  },
+  "jobs.continuationInterrupted": {
+    "defaultMessage": "作业后续处理已中断或失败，请打开所属对话继续。"
+  },
+  "jobs.conversation": {
+    "defaultMessage": "返回原对话"
+  },
+  "jobs.copy": {
+    "defaultMessage": "复制完整路径"
+  },
+  "jobs.count": {
+    "defaultMessage": "{count} 个进行中"
+  },
+  "jobs.date": {
+    "defaultMessage": "提交时间"
+  },
+  "jobs.details": {
+    "defaultMessage": "任务详情"
+  },
+  "jobs.domain": {
+    "defaultMessage": "求解域"
+  },
+  "jobs.elapsed": {
+    "defaultMessage": "耗时"
+  },
+  "jobs.empty": {
+    "defaultMessage": "没有符合条件的任务"
+  },
+  "jobs.emptyResults": {
+    "defaultMessage": "此任务没有可读取的结果帧。"
+  },
+  "jobs.equilibrating": {
+    "defaultMessage": "初始地应力平衡中"
+  },
+  "jobs.equilibratingShort": {
+    "defaultMessage": "平衡收敛中"
+  },
+  "jobs.equilibriumRmsSpeed": {
+    "defaultMessage": "最大 RMS 速度"
+  },
+  "jobs.equilibriumSteps": {
+    "defaultMessage": "平衡步数"
+  },
+  "jobs.equilibriumTime": {
+    "defaultMessage": "平衡时间 / 总时长"
+  },
+  "jobs.failed": {
+    "defaultMessage": "失败"
+  },
+  "jobs.field": {
+    "defaultMessage": "物理场"
+  },
+  "jobs.finalizing": {
+    "defaultMessage": "整理结果"
+  },
+  "jobs.finished": {
+    "defaultMessage": "完成时间"
+  },
+  "jobs.generatingOutputs": {
+    "defaultMessage": "生成曲线与动画"
+  },
+  "jobs.gridCellsSummary": {
+    "defaultMessage": "{dims}（{count} 单元）"
+  },
+  "jobs.history": {
+    "defaultMessage": "历史记录"
+  },
+  "jobs.initialCount": {
+    "defaultMessage": "此帧的源数据粒子数量发生变化"
+  },
+  "jobs.input": {
+    "defaultMessage": "运行输入快照"
+  },
+  "jobs.interrupted": {
+    "defaultMessage": "已中断"
+  },
+  "jobs.lastUpdate": {
+    "defaultMessage": "最近更新"
+  },
+  "jobs.latestFrame": {
+    "defaultMessage": "最新帧时间"
+  },
+  "jobs.loading": {
+    "defaultMessage": "正在读取"
+  },
+  "jobs.material": {
+    "defaultMessage": "材料"
+  },
+  "jobs.mpm": {
+    "defaultMessage": "物质点求解器"
+  },
+  "jobs.name": {
+    "defaultMessage": "任务"
+  },
+  "jobs.next": {
+    "defaultMessage": "下一页"
+  },
+  "jobs.noActive": {
+    "defaultMessage": "暂无进行中的任务"
+  },
+  "jobs.offline": {
+    "defaultMessage": "连接暂时中断，当前显示最近的状态。"
+  },
+  "jobs.openFolder": {
+    "defaultMessage": "打开结果目录"
+  },
+  "jobs.operations": {
+    "defaultMessage": "操作"
+  },
+  "jobs.page": {
+    "defaultMessage": "共 {total} 个任务 · 第 {page} 页"
+  },
+  "jobs.particles": {
+    "defaultMessage": "{count} 个粒子"
+  },
+  "jobs.paused": {
+    "defaultMessage": "已暂停"
+  },
+  "jobs.physicalTime": {
+    "defaultMessage": "物理时间 / 总时长"
+  },
+  "jobs.post": {
+    "defaultMessage": "后处理"
+  },
+  "jobs.preparing": {
+    "defaultMessage": "准备中"
+  },
+  "jobs.previous": {
+    "defaultMessage": "上一页"
+  },
+  "jobs.project": {
+    "defaultMessage": "项目 / 对话"
+  },
+  "jobs.queued": {
+    "defaultMessage": "排队中"
+  },
+  "jobs.refresh": {
+    "defaultMessage": "刷新"
+  },
+  "jobs.registeringResults": {
+    "defaultMessage": "登记结果文件"
+  },
+  "jobs.remaining": {
+    "defaultMessage": "预计计算剩余时间"
+  },
+  "jobs.restore": {
+    "defaultMessage": "取消归档"
+  },
+  "jobs.result": {
+    "defaultMessage": "结果目录"
+  },
+  "jobs.retry": {
+    "defaultMessage": "重新提交"
+  },
+  "jobs.rigidBodyCount": {
+    "defaultMessage": "{count} 个"
+  },
+  "jobs.rigidContactBodies": {
+    "defaultMessage": "刚体接触几何"
+  },
+  "jobs.running": {
+    "defaultMessage": "计算中"
+  },
+  "jobs.save": {
+    "defaultMessage": "保存名称"
+  },
+  "jobs.savedFrames": {
+    "defaultMessage": "已保存帧数"
+  },
+  "jobs.savingFrames": {
+    "defaultMessage": "保存剩余结果帧"
+  },
+  "jobs.search": {
+    "defaultMessage": "搜索任务"
+  },
+  "jobs.since": {
+    "defaultMessage": "开始日期"
+  },
+  "jobs.solid": {
+    "defaultMessage": "固体"
+  },
+  "jobs.solver": {
+    "defaultMessage": "求解器"
+  },
+  "jobs.source": {
+    "defaultMessage": "源文件"
+  },
+  "jobs.start": {
+    "defaultMessage": "开始时间"
+  },
+  "jobs.status": {
+    "defaultMessage": "状态"
+  },
+  "jobs.steps": {
+    "defaultMessage": "步数"
+  },
+  "jobs.submitting": {
+    "defaultMessage": "正在处理"
+  },
+  "jobs.timeStep": {
+    "defaultMessage": "当前时间步长"
+  },
+  "jobs.title": {
+    "defaultMessage": "作业管理器"
+  },
+  "jobs.unavailable": {
+    "defaultMessage": "文件不可用"
+  },
+  "jobs.unknown": {
+    "defaultMessage": "需检查"
+  },
+  "jobs.unknownCount": {
+    "defaultMessage": "{count} 个待核验"
+  },
+  "jobs.unlinked": {
+    "defaultMessage": "独立工作目录"
+  },
+  "jobs.until": {
+    "defaultMessage": "结束日期"
+  },
+  "jobs.view": {
+    "defaultMessage": "查看结果"
+  },
+  "jobs.water": {
+    "defaultMessage": "水体"
+  },
+  "jobs.writingSummary": {
+    "defaultMessage": "写出汇总"
+  },
+  "jsonSchemaEditor.cancel": {
+    "defaultMessage": "取消"
+  },
+  "jsonSchemaEditor.description": {
+    "defaultMessage": "使用 JSON Schema 格式定义 AI 响应的期望结构"
+  },
+  "jsonSchemaEditor.insertExample": {
+    "defaultMessage": "插入示例"
+  },
+  "jsonSchemaEditor.invalidJson": {
+    "defaultMessage": "JSON 格式无效"
+  },
+  "jsonSchemaEditor.label": {
+    "defaultMessage": "响应 JSON Schema"
+  },
+  "jsonSchemaEditor.save": {
+    "defaultMessage": "保存 Schema"
+  },
+  "jsonSchemaEditor.title": {
+    "defaultMessage": "JSON Schema 编辑器"
+  },
+  "jsonSchemaForm.cancel": {
+    "defaultMessage": "取消"
+  },
+  "jsonSchemaForm.fieldRequired": {
+    "defaultMessage": "此字段为必填项"
+  },
+  "jsonSchemaForm.maxLength": {
+    "defaultMessage": "最大长度为 {maxLength}"
+  },
+  "jsonSchemaForm.maxValue": {
+    "defaultMessage": "最大值为 {maximum}"
+  },
+  "jsonSchemaForm.minLength": {
+    "defaultMessage": "最小长度为 {minLength}"
+  },
+  "jsonSchemaForm.minValue": {
+    "defaultMessage": "最小值为 {minimum}"
+  },
+  "jsonSchemaForm.noFields": {
+    "defaultMessage": "没有要显示的字段"
+  },
+  "jsonSchemaForm.selectPlaceholder": {
+    "defaultMessage": "请选择…"
+  },
+  "jsonSchemaForm.submit": {
+    "defaultMessage": "提交"
+  },
+  "keyValueEditor.addValue": {
+    "defaultMessage": "添加预设值"
+  },
+  "keyValueEditor.defaultKeyPlaceholder": {
+    "defaultMessage": "参数名…"
+  },
+  "keyValueEditor.defaultValuePlaceholder": {
+    "defaultMessage": "参数值…"
+  },
+  "keyValueEditor.removeValue": {
+    "defaultMessage": "移除预设值 {key}"
+  },
+  "keyboardShortcuts.alwaysOnTopDescription": {
+    "defaultMessage": "切换窗口始终置顶"
+  },
+  "keyboardShortcuts.alwaysOnTopLabel": {
+    "defaultMessage": "窗口置顶"
+  },
+  "keyboardShortcuts.cancel": {
+    "defaultMessage": "取消"
+  },
+  "keyboardShortcuts.categoryApplication": {
+    "defaultMessage": "应用内快捷键"
+  },
+  "keyboardShortcuts.categoryApplicationDescription": {
+    "defaultMessage": "当 PartiCraft 为活动应用时，这些快捷键生效"
+  },
+  "keyboardShortcuts.categoryGlobal": {
+    "defaultMessage": "全局快捷键"
+  },
+  "keyboardShortcuts.categoryGlobalDescription": {
+    "defaultMessage": "这些快捷键系统范围内有效，即使 PartiCraft 未聚焦"
+  },
+  "keyboardShortcuts.categorySearch": {
+    "defaultMessage": "搜索快捷键"
+  },
+  "keyboardShortcuts.categorySearchDescription": {
+    "defaultMessage": "在对话中搜索时，这些快捷键生效"
+  },
+  "keyboardShortcuts.categoryWindow": {
+    "defaultMessage": "窗口快捷键"
+  },
+  "keyboardShortcuts.categoryWindowDescription": {
+    "defaultMessage": "这些快捷键控制窗口行为"
+  },
+  "keyboardShortcuts.change": {
+    "defaultMessage": "修改"
+  },
+  "keyboardShortcuts.disabled": {
+    "defaultMessage": "已禁用"
+  },
+  "keyboardShortcuts.dismiss": {
+    "defaultMessage": "关闭"
+  },
+  "keyboardShortcuts.findDescription": {
+    "defaultMessage": "在对话中打开搜索"
+  },
+  "keyboardShortcuts.findLabel": {
+    "defaultMessage": "查找"
+  },
+  "keyboardShortcuts.findNextDescription": {
+    "defaultMessage": "跳到下一个搜索结果"
+  },
+  "keyboardShortcuts.findNextLabel": {
+    "defaultMessage": "查找下一个"
+  },
+  "keyboardShortcuts.findPreviousDescription": {
+    "defaultMessage": "跳到上一个搜索结果"
+  },
+  "keyboardShortcuts.findPreviousLabel": {
+    "defaultMessage": "查找上一个"
+  },
+  "keyboardShortcuts.focusWindowDescription": {
+    "defaultMessage": "从任何位置将 PartiCraft 窗口置于前台"
+  },
+  "keyboardShortcuts.focusWindowLabel": {
+    "defaultMessage": "聚焦 PartiCraft 窗口"
+  },
+  "keyboardShortcuts.loading": {
+    "defaultMessage": "加载中…"
+  },
+  "keyboardShortcuts.newChatDescription": {
+    "defaultMessage": "在当前窗口新建一个聊天"
+  },
+  "keyboardShortcuts.newChatLabel": {
+    "defaultMessage": "新建聊天"
+  },
+  "keyboardShortcuts.newChatWindowDescription": {
+    "defaultMessage": "打开一个新的 PartiCraft 窗口"
+  },
+  "keyboardShortcuts.newChatWindowLabel": {
+    "defaultMessage": "新聊天窗口"
+  },
+  "keyboardShortcuts.openDirectoryDescription": {
+    "defaultMessage": "打开目录选择对话框"
+  },
+  "keyboardShortcuts.openDirectoryLabel": {
+    "defaultMessage": "打开目录"
+  },
+  "keyboardShortcuts.quickLauncherDescription": {
+    "defaultMessage": "打开快速启动器悬浮窗"
+  },
+  "keyboardShortcuts.quickLauncherLabel": {
+    "defaultMessage": "快速启动器"
+  },
+  "keyboardShortcuts.reassignShortcut": {
+    "defaultMessage": "重新分配快捷键"
+  },
+  "keyboardShortcuts.resetAllShortcuts": {
+    "defaultMessage": "重置所有快捷键"
+  },
+  "keyboardShortcuts.resetShortcutsDetail": {
+    "defaultMessage": "这将把所有快捷键恢复为原始配置。"
+  },
+  "keyboardShortcuts.resetShortcutsMessage": {
+    "defaultMessage": "将所有键盘快捷键重置为默认值？"
+  },
+  "keyboardShortcuts.resetShortcutsTitle": {
+    "defaultMessage": "重置键盘快捷键"
+  },
+  "keyboardShortcuts.resetToDefaultsDescription": {
+    "defaultMessage": "将所有键盘快捷键恢复为原始配置"
+  },
+  "keyboardShortcuts.resetToDefaultsHeading": {
+    "defaultMessage": "重置为默认"
+  },
+  "keyboardShortcuts.restartDescription": {
+    "defaultMessage": "应用快捷键（如新建聊天、设置等）的更改需要重启 PartiCraft 才能生效。全局快捷键（聚焦窗口、快速启动器）立即生效。"
+  },
+  "keyboardShortcuts.restartRequired": {
+    "defaultMessage": "需要重启"
+  },
+  "keyboardShortcuts.settingsDescription": {
+    "defaultMessage": "打开设置面板"
+  },
+  "keyboardShortcuts.settingsLabel": {
+    "defaultMessage": "设置"
+  },
+  "keyboardShortcuts.shortcutConflictSaveDetail": {
+    "defaultMessage": "保存将把快捷键从“{conflictLabel}”移除并分配给“{targetLabel}”。是否继续？"
+  },
+  "keyboardShortcuts.shortcutConflictTitle": {
+    "defaultMessage": "快捷键冲突"
+  },
+  "keyboardShortcuts.shortcutConflictToggleDetail": {
+    "defaultMessage": "启用将把快捷键从“{conflictLabel}”移除并分配给“{targetLabel}”。是否继续？"
+  },
+  "keyboardShortcuts.shortcutConflictToggleMessage": {
+    "defaultMessage": "快捷键 {shortcut} 已分配给“{conflictLabel}”。"
+  },
+  "keyboardShortcuts.toggleNavigationDescription": {
+    "defaultMessage": "显示或隐藏导航菜单"
+  },
+  "keyboardShortcuts.toggleNavigationLabel": {
+    "defaultMessage": "切换导航"
+  },
+  "launcher.placeholder": {
+    "defaultMessage": "问 PartiCraft 任何问题…"
+  },
+  "loadingAssistant.compacting": {
+    "defaultMessage": "正在整理对话上下文…"
+  },
+  "loadingAssistant.idle": {
+    "defaultMessage": "正在处理…"
+  },
+  "loadingAssistant.loadingConversation": {
+    "defaultMessage": "正在加载对话…"
+  },
+  "loadingAssistant.restartingAgent": {
+    "defaultMessage": "正在重启会话…"
+  },
+  "loadingAssistant.streaming": {
+    "defaultMessage": "正在处理…"
+  },
+  "loadingAssistant.thinking": {
+    "defaultMessage": "正在思考…"
+  },
+  "loadingAssistant.waiting": {
+    "defaultMessage": "等待你的输入…"
+  },
+  "localInferenceSettings.deleteConfirm": {
+    "defaultMessage": "删除此模型？之后可以重新下载。"
+  },
+  "localInferenceSettings.description": {
+    "defaultMessage": "下载和管理用于本地推理的大模型，无需 API 密钥。在 Hugging Face 搜索 GGUF 或 MLX 模型。"
+  },
+  "localInferenceSettings.dismiss": {
+    "defaultMessage": "关闭"
+  },
+  "localInferenceSettings.downloadCancelled": {
+    "defaultMessage": "下载已取消"
+  },
+  "localInferenceSettings.downloadFailed": {
+    "defaultMessage": "下载失败"
+  },
+  "localInferenceSettings.downloadProgress": {
+    "defaultMessage": "{downloaded} / {total}（{percent}%）"
+  },
+  "localInferenceSettings.downloadedModels": {
+    "defaultMessage": "已下载的模型"
+  },
+  "localInferenceSettings.downloading": {
+    "defaultMessage": "下载中"
+  },
+  "localInferenceSettings.evictFromMemory": {
+    "defaultMessage": "从内存中卸载"
+  },
+  "localInferenceSettings.huggingFaceSignInNote": {
+    "defaultMessage": "登录后可在搜索和下载模型时提高速率限制，并访问私有或受限的 Hugging Face 仓库。"
+  },
+  "localInferenceSettings.loadedInMemory": {
+    "defaultMessage": "已加载到内存"
+  },
+  "localInferenceSettings.modelSettings": {
+    "defaultMessage": "模型设置"
+  },
+  "localInferenceSettings.modelSettingsTitle": {
+    "defaultMessage": "模型设置"
+  },
+  "localInferenceSettings.noModels": {
+    "defaultMessage": "暂无可用模型"
+  },
+  "localInferenceSettings.recommended": {
+    "defaultMessage": "推荐"
+  },
+  "localInferenceSettings.remaining": {
+    "defaultMessage": "剩余 {time}"
+  },
+  "localInferenceSettings.retry": {
+    "defaultMessage": "重试"
+  },
+  "localInferenceSettings.title": {
+    "defaultMessage": "本地推理模型"
+  },
+  "localInferenceSettings.vision": {
+    "defaultMessage": "视觉"
+  },
+  "localInferenceSettings.visionEncoderDownloading": {
+    "defaultMessage": "视觉编码器下载中…"
+  },
+  "localInferenceSettings.visionEncoderNotDownloaded": {
+    "defaultMessage": "视觉编码器尚未下载"
+  },
+  "localModelPicker.bestForMachine": {
+    "defaultMessage": "最适合你的机器"
+  },
+  "localModelPicker.cancelDownload": {
+    "defaultMessage": "取消下载"
+  },
+  "localModelPicker.checkingModels": {
+    "defaultMessage": "正在检查可用模型…"
+  },
+  "localModelPicker.downloadModel": {
+    "defaultMessage": "下载 {modelId}（{size}）"
+  },
+  "localModelPicker.downloading": {
+    "defaultMessage": "正在下载 {modelId}"
+  },
+  "localModelPicker.failedToLoad": {
+    "defaultMessage": "加载可用模型失败，请重试。"
+  },
+  "localModelPicker.failedToStartDownload": {
+    "defaultMessage": "启动下载失败，请重试。"
+  },
+  "localModelPicker.hideOtherSizes": {
+    "defaultMessage": "隐藏其他规格"
+  },
+  "localModelPicker.lostConnection": {
+    "defaultMessage": "下载连接中断，请重试。"
+  },
+  "localModelPicker.modelNotFound": {
+    "defaultMessage": "未找到模型"
+  },
+  "localModelPicker.ready": {
+    "defaultMessage": "就绪"
+  },
+  "localModelPicker.selectModel": {
+    "defaultMessage": "选择一个模型"
+  },
+  "localModelPicker.showOtherSizes": {
+    "defaultMessage": "显示另外 {count} 个规格"
+  },
+  "localModelPicker.startingDownload": {
+    "defaultMessage": "开始下载…"
+  },
+  "localModelPicker.tryAgain": {
+    "defaultMessage": "重试"
+  },
+  "localModelPicker.useModel": {
+    "defaultMessage": "使用 {modelId}"
+  },
+  "markdownContent.collapseCode": {
+    "defaultMessage": "收起代码"
+  },
+  "markdownContent.copiedLatex": {
+    "defaultMessage": "已复制"
+  },
+  "markdownContent.copyCode": {
+    "defaultMessage": "复制代码"
+  },
+  "markdownContent.copyLatex": {
+    "defaultMessage": "复制 LaTeX"
+  },
+  "markdownContent.expandCode": {
+    "defaultMessage": "展开全部 {count} 行"
+  },
+  "markdownContent.failedToOpenLink": {
+    "defaultMessage": "打开链接失败"
+  },
+  "markdownContent.fileUnavailable": {
+    "defaultMessage": "文件不存在或不属于当前对话。"
+  },
+  "markdownContent.lineCount": {
+    "defaultMessage": "{count} 行"
+  },
+  "markdownContent.noApplicationFound": {
+    "defaultMessage": "未找到可以打开此链接的应用。"
+  },
+  "markdownContent.showInFolder": {
+    "defaultMessage": "在文件夹中显示"
+  },
+  "markdownContent.toggleWrap": {
+    "defaultMessage": "切换自动折行"
+  },
+  "markdownContent.wrapLines": {
+    "defaultMessage": "折行"
+  },
+  "mcpAppRenderer.appFallbackTitle": {
+    "defaultMessage": "应用"
+  },
+  "mcpAppRenderer.close": {
+    "defaultMessage": "关闭"
+  },
+  "mcpAppRenderer.exitFullscreen": {
+    "defaultMessage": "退出全屏"
+  },
+  "mcpAppRenderer.exitFullscreenTitle": {
+    "defaultMessage": "退出全屏（Esc）"
+  },
+  "mcpAppRenderer.failedToInitSandbox": {
+    "defaultMessage": "初始化沙箱代理失败"
+  },
+  "mcpAppRenderer.failedToLoadResource": {
+    "defaultMessage": "加载资源失败"
+  },
+  "mcpAppRenderer.fullscreen": {
+    "defaultMessage": "全屏"
+  },
+  "mcpAppRenderer.invalidUrl": {
+    "defaultMessage": "URL 无效"
+  },
+  "mcpAppRenderer.movePipWindow": {
+    "defaultMessage": "移动画中画窗口"
+  },
+  "mcpAppRenderer.pictureInPicture": {
+    "defaultMessage": "画中画"
+  },
+  "mcpAppRenderer.playingInPip": {
+    "defaultMessage": "正在以画中画播放"
+  },
+  "mcpAppRenderer.resizePipWindow": {
+    "defaultMessage": "调整画中画窗口大小"
+  },
+  "mentionPopover.itemsFound": {
+    "defaultMessage": "{count,plural,one{找到 # 项} other{找到 # 项}}"
+  },
+  "mentionPopover.loadingCommands": {
+    "defaultMessage": "正在加载命令…"
+  },
+  "mentionPopover.noCommandsFound": {
+    "defaultMessage": "未找到匹配“{query}”的命令"
+  },
+  "mentionPopover.noItemsFound": {
+    "defaultMessage": "未找到匹配“{query}”的项"
+  },
+  "mentionPopover.scanningFiles": {
+    "defaultMessage": "正在扫描文件…"
+  },
+  "messageCopyLink.copied": {
+    "defaultMessage": "已复制！"
+  },
+  "messageCopyLink.copy": {
+    "defaultMessage": "复制"
+  },
+  "messageQueue.cancel": {
+    "defaultMessage": "取消"
+  },
+  "messageQueue.cannotSendWhileEditing": {
+    "defaultMessage": "编辑时无法发送"
+  },
+  "messageQueue.clearAll": {
+    "defaultMessage": "清空"
+  },
+  "messageQueue.clickToEdit": {
+    "defaultMessage": "{content}（点击编辑）"
+  },
+  "messageQueue.collapseQueue": {
+    "defaultMessage": "收起队列"
+  },
+  "messageQueue.editMessage": {
+    "defaultMessage": "编辑消息"
+  },
+  "messageQueue.expandQueue": {
+    "defaultMessage": "展开队列"
+  },
+  "messageQueue.messageQueue": {
+    "defaultMessage": "消息队列"
+  },
+  "messageQueue.paused": {
+    "defaultMessage": "已暂停"
+  },
+  "messageQueue.removeFromQueue": {
+    "defaultMessage": "将此消息从队列中移除"
+  },
+  "messageQueue.save": {
+    "defaultMessage": "保存"
+  },
+  "messageQueue.sendNow": {
+    "defaultMessage": "立即发送"
+  },
+  "messageQueue.steerCurrentTurn": {
+    "defaultMessage": "将这条指令应用到当前轮"
+  },
+  "messageQueue.stopAndSend": {
+    "defaultMessage": "停止当前处理并立即发送此消息"
+  },
+  "messageUsageStats.cacheHitRate": {
+    "defaultMessage": "（占输入的 {percent}%）"
+  },
+  "messageUsageStats.cacheRead": {
+    "defaultMessage": "缓存读取"
+  },
+  "messageUsageStats.cacheWrite": {
+    "defaultMessage": "缓存写入"
+  },
+  "messageUsageStats.compaction": {
+    "defaultMessage": "压缩"
+  },
+  "messageUsageStats.cost": {
+    "defaultMessage": "费用"
+  },
+  "messageUsageStats.details": {
+    "defaultMessage": "消息用量与计时"
+  },
+  "messageUsageStats.firstToken": {
+    "defaultMessage": "首个词元"
+  },
+  "messageUsageStats.input": {
+    "defaultMessage": "输入"
+  },
+  "messageUsageStats.output": {
+    "defaultMessage": "输出"
+  },
+  "messageUsageStats.postContent": {
+    "defaultMessage": "流式生成"
+  },
+  "messageUsageStats.requestTime": {
+    "defaultMessage": "请求耗时"
+  },
+  "messageUsageStats.speed": {
+    "defaultMessage": "速度"
+  },
+  "messageUsageStats.tokenUnit": {
+    "defaultMessage": "tok"
+  },
+  "messageUsageStats.tokensPerSecondUnit": {
+    "defaultMessage": "tok/s"
+  },
+  "messageUsageStats.total": {
+    "defaultMessage": "总计"
+  },
+  "messageUsageStats.totalTime": {
+    "defaultMessage": "总耗时"
+  },
+  "messageUsageStats.uncachedInput": {
+    "defaultMessage": "未缓存输入"
+  },
+  "messageUsageStats.unknown": {
+    "defaultMessage": "未知"
+  },
+  "microphoneSelector.chooseDescription": {
+    "defaultMessage": "选择用于语音输入的麦克风"
+  },
+  "microphoneSelector.grantAccess": {
+    "defaultMessage": "授予权限"
+  },
+  "microphoneSelector.grantAccessDescription": {
+    "defaultMessage": "授予权限以查看可用麦克风"
+  },
+  "microphoneSelector.microphone": {
+    "defaultMessage": "麦克风"
+  },
+  "microphoneSelector.microphoneLabel": {
+    "defaultMessage": "麦克风 {index}"
+  },
+  "microphoneSelector.selectedMicrophone": {
+    "defaultMessage": "已选麦克风"
+  },
+  "microphoneSelector.speakToTest": {
+    "defaultMessage": "说话以测试麦克风（{seconds} 秒）"
+  },
+  "microphoneSelector.stop": {
+    "defaultMessage": "停止"
+  },
+  "microphoneSelector.systemDefault": {
+    "defaultMessage": "系统默认"
+  },
+  "microphoneSelector.test": {
+    "defaultMessage": "测试"
+  },
+  "modeSelectionItem.autonomousDescription": {
+    "defaultMessage": "完整文件修改能力，可自由编辑、创建和删除文件。"
+  },
+  "modeSelectionItem.autonomousLabel": {
+    "defaultMessage": "自主"
+  },
+  "modeSelectionItem.chatOnlyDescription": {
+    "defaultMessage": "仅与所选提供商交互，不使用工具或扩展。"
+  },
+  "modeSelectionItem.chatOnlyLabel": {
+    "defaultMessage": "仅聊天"
+  },
+  "modeSelectionItem.manualDescription": {
+    "defaultMessage": "所有工具、扩展和文件修改都需要人工批准"
+  },
+  "modeSelectionItem.manualLabel": {
+    "defaultMessage": "手动"
+  },
+  "modeSelectionItem.smartDescription": {
+    "defaultMessage": "根据风险级别智能判断哪些操作需要批准"
+  },
+  "modeSelectionItem.smartLabel": {
+    "defaultMessage": "智能"
+  },
+  "modelAndProviderContext.modelChangeFailed": {
+    "defaultMessage": "{provider}/{model} 失败"
+  },
+  "modelAndProviderContext.modelChangedTitle": {
+    "defaultMessage": "模型已切换"
+  },
+  "modelAndProviderContext.selectModel": {
+    "defaultMessage": "选择模型"
+  },
+  "modelAndProviderContext.switchModelSuccess": {
+    "defaultMessage": "模型切换成功 —— 正在使用 {provider} 的 {model}"
+  },
+  "modelAndProviderContext.unknownProviderMsg": {
+    "defaultMessage": "配置中存在未知提供商 —— 请检查你的 config.yaml"
+  },
+  "modelAndProviderContext.unknownProviderTitle": {
+    "defaultMessage": "提供商名称查找"
+  },
+  "modelSettingsPanel.batchSize": {
+    "defaultMessage": "批处理大小"
+  },
+  "modelSettingsPanel.batchSizeDescription": {
+    "defaultMessage": "提示词处理批大小"
+  },
+  "modelSettingsPanel.builtinChatTemplate": {
+    "defaultMessage": "内置模板"
+  },
+  "modelSettingsPanel.builtinChatTemplateDescription": {
+    "defaultMessage": "选择 llama.cpp 内置模板名称"
+  },
+  "modelSettingsPanel.chatTemplate": {
+    "defaultMessage": "聊天模板"
+  },
+  "modelSettingsPanel.chatTemplateBuiltin": {
+    "defaultMessage": "内置"
+  },
+  "modelSettingsPanel.chatTemplateCustomInline": {
+    "defaultMessage": "自定义内联"
+  },
+  "modelSettingsPanel.chatTemplateDescription": {
+    "defaultMessage": "使用嵌入式 GGUF 元数据、llama.cpp 内置模板或内联 Jinja 模板"
+  },
+  "modelSettingsPanel.chatTemplateEmbedded": {
+    "defaultMessage": "嵌入式"
+  },
+  "modelSettingsPanel.contextAndGeneration": {
+    "defaultMessage": "上下文与生成"
+  },
+  "modelSettingsPanel.contextSize": {
+    "defaultMessage": "上下文大小"
+  },
+  "modelSettingsPanel.contextSizeDescription": {
+    "defaultMessage": "最大上下文窗口（0 = 模型默认）"
+  },
+  "modelSettingsPanel.customChatTemplate": {
+    "defaultMessage": "自定义聊天模板"
+  },
+  "modelSettingsPanel.customChatTemplateDescription": {
+    "defaultMessage": "粘贴完整的 Jinja 聊天模板源码"
+  },
+  "modelSettingsPanel.etaLearningRate": {
+    "defaultMessage": "Eta（学习率）"
+  },
+  "modelSettingsPanel.flashAttention": {
+    "defaultMessage": "Flash Attention"
+  },
+  "modelSettingsPanel.flashAttentionDescription": {
+    "defaultMessage": "启用 Flash Attention 优化"
+  },
+  "modelSettingsPanel.frequencyPenalty": {
+    "defaultMessage": "频率惩罚"
+  },
+  "modelSettingsPanel.frequencyPenaltyDescription": {
+    "defaultMessage": "0.0 = 关闭"
+  },
+  "modelSettingsPanel.gpuLayers": {
+    "defaultMessage": "GPU 层数"
+  },
+  "modelSettingsPanel.gpuLayersDescription": {
+    "defaultMessage": "卸载到 GPU 的层数"
+  },
+  "modelSettingsPanel.loadingSettings": {
+    "defaultMessage": "正在加载设置…"
+  },
+  "modelSettingsPanel.lockModelInRam": {
+    "defaultMessage": "将模型锁定在内存（mlock）"
+  },
+  "modelSettingsPanel.lockModelInRamDescription": {
+    "defaultMessage": "防止模型被交换到磁盘"
+  },
+  "modelSettingsPanel.maxOutputTokens": {
+    "defaultMessage": "最大输出词元"
+  },
+  "modelSettingsPanel.maxOutputTokensDescription": {
+    "defaultMessage": "生成词元上限"
+  },
+  "modelSettingsPanel.minP": {
+    "defaultMessage": "Min P"
+  },
+  "modelSettingsPanel.performance": {
+    "defaultMessage": "性能"
+  },
+  "modelSettingsPanel.presencePenalty": {
+    "defaultMessage": "出现惩罚"
+  },
+  "modelSettingsPanel.presencePenaltyDescription": {
+    "defaultMessage": "0.0 = 关闭"
+  },
+  "modelSettingsPanel.repeatPenalty": {
+    "defaultMessage": "重复惩罚"
+  },
+  "modelSettingsPanel.repeatPenaltyDescription": {
+    "defaultMessage": "1.0 = 关闭"
+  },
+  "modelSettingsPanel.repeatWindow": {
+    "defaultMessage": "重复窗口"
+  },
+  "modelSettingsPanel.repeatWindowDescription": {
+    "defaultMessage": "回看的词元数"
+  },
+  "modelSettingsPanel.repetitionPenalty": {
+    "defaultMessage": "重复惩罚"
+  },
+  "modelSettingsPanel.reset": {
+    "defaultMessage": "重置"
+  },
+  "modelSettingsPanel.resetToDefaults": {
+    "defaultMessage": "重置为默认"
+  },
+  "modelSettingsPanel.samplingStrategy": {
+    "defaultMessage": "采样策略"
+  },
+  "modelSettingsPanel.saving": {
+    "defaultMessage": "保存中…"
+  },
+  "modelSettingsPanel.seed": {
+    "defaultMessage": "随机种子"
+  },
+  "modelSettingsPanel.tauTargetEntropy": {
+    "defaultMessage": "Tau（目标熵）"
+  },
+  "modelSettingsPanel.temperature": {
+    "defaultMessage": "温度"
+  },
+  "modelSettingsPanel.threads": {
+    "defaultMessage": "线程数"
+  },
+  "modelSettingsPanel.threadsDescription": {
+    "defaultMessage": "用于生成的 CPU 线程数"
+  },
+  "modelSettingsPanel.toolCalling": {
+    "defaultMessage": "工具调用"
+  },
+  "modelSettingsPanel.toolCallingAuto": {
+    "defaultMessage": "自动"
+  },
+  "modelSettingsPanel.toolCallingDescription": {
+    "defaultMessage": "选择本地模型如何使用原生或模拟工具调用"
+  },
+  "modelSettingsPanel.toolCallingForceEmulated": {
+    "defaultMessage": "强制模拟"
+  },
+  "modelSettingsPanel.toolCallingForceNative": {
+    "defaultMessage": "强制原生"
+  },
+  "modelSettingsPanel.topK": {
+    "defaultMessage": "Top K"
+  },
+  "modelSettingsPanel.topP": {
+    "defaultMessage": "Top P"
+  },
+  "modelSwitchDivider.depthHigh": {
+    "defaultMessage": "高"
+  },
+  "modelSwitchDivider.depthLow": {
+    "defaultMessage": "低"
+  },
+  "modelSwitchDivider.depthMax": {
+    "defaultMessage": "最高"
+  },
+  "modelSwitchDivider.depthMedium": {
+    "defaultMessage": "中"
+  },
+  "modelSwitchDivider.depthOff": {
+    "defaultMessage": "关闭"
+  },
+  "modelSwitchDivider.pending": {
+    "defaultMessage": "即将切换模型"
+  },
+  "modelSwitchDivider.switched": {
+    "defaultMessage": "模型切换"
+  },
+  "modelSwitchDivider.thinkingPending": {
+    "defaultMessage": "即将切换思考深度"
+  },
+  "modelSwitchDivider.thinkingSwitched": {
+    "defaultMessage": "思考深度切换"
+  },
+  "modelsBottomBar.changeModel": {
+    "defaultMessage": "切换模型"
+  },
+  "modelsBottomBar.loadingModel": {
+    "defaultMessage": "正在加载模型…"
+  },
+  "modelsBottomBar.localModelSettings": {
+    "defaultMessage": "本地模型设置"
+  },
+  "modelsBottomBar.localModelSettingsTitle": {
+    "defaultMessage": "本地模型设置 — {modelName}"
+  },
+  "modelsBottomBar.resolvedModel": {
+    "defaultMessage": "解析后的模型"
+  },
+  "modelsBottomBar.selectModel": {
+    "defaultMessage": "选择模型"
+  },
+  "mpm.activity.working": {
+    "defaultMessage": "正在处理请求…"
+  },
+  "mpm.archive.export": {
+    "defaultMessage": "导出"
+  },
+  "mpm.archive.includeResults": {
+    "defaultMessage": "包含计算结果"
+  },
+  "mpm.archive.resultsHint": {
+    "defaultMessage": "一并打包三维计算结果，其他设备打开免重算即可回放，但文件体积较大；仅跨设备传输模型与对话建议不勾选。"
+  },
+  "mpm.project.archiveDescription": {
+    "defaultMessage": "单文件工程包 (.pac)"
+  },
+  "mpm.project.archiveHint": {
+    "defaultMessage": "将几何、算例与对话封装为单个 .pac 文件，可直接发往其他设备打开；取消勾选则保存为普通文件夹。"
+  },
+  "mpm.project.browse": {
+    "defaultMessage": "选择文件夹"
+  },
+  "mpm.project.cancel": {
+    "defaultMessage": "取消"
+  },
+  "mpm.project.create": {
+    "defaultMessage": "新建项目"
+  },
+  "mpm.project.empty": {
+    "defaultMessage": "尚无对话"
+  },
+  "mpm.project.invalidName": {
+    "defaultMessage": "请输入有效的项目名称。"
+  },
+  "mpm.project.name": {
+    "defaultMessage": "项目名称"
+  },
+  "mpm.project.newChat": {
+    "defaultMessage": "在此项目中新建对话"
+  },
+  "mpm.project.open": {
+    "defaultMessage": "打开项目"
+  },
+  "mpm.project.path": {
+    "defaultMessage": "工作路径"
+  },
+  "mpm.projects": {
+    "defaultMessage": "项目"
+  },
+  "mpm.render.advanced": {
+    "defaultMessage": "高级渲染设置"
+  },
+  "mpm.render.appearance": {
+    "defaultMessage": "粒子外观"
+  },
+  "mpm.render.cube": {
+    "defaultMessage": "立方体"
+  },
+  "mpm.render.diamond": {
+    "defaultMessage": "菱形"
+  },
+  "mpm.render.disc": {
+    "defaultMessage": "圆点"
+  },
+  "mpm.render.field": {
+    "defaultMessage": "云图"
+  },
+  "mpm.render.fixedSize": {
+    "defaultMessage": "相对于初始尺寸的倍率，所有帧保持一致。"
+  },
+  "mpm.render.lighting": {
+    "defaultMessage": "光照"
+  },
+  "mpm.render.outline": {
+    "defaultMessage": "粒子描边"
+  },
+  "mpm.render.resetSize": {
+    "defaultMessage": "恢复初始粒子尺寸"
+  },
+  "mpm.render.ring": {
+    "defaultMessage": "圆环"
+  },
+  "mpm.render.shadows": {
+    "defaultMessage": "地面阴影"
+  },
+  "mpm.render.shape": {
+    "defaultMessage": "粒子形状"
+  },
+  "mpm.render.size": {
+    "defaultMessage": "粒子尺寸"
+  },
+  "mpm.render.sphere": {
+    "defaultMessage": "球形"
+  },
+  "mpm.render.square": {
+    "defaultMessage": "方点"
+  },
+  "mpm.render.title": {
+    "defaultMessage": "渲染效果"
+  },
+  "mpm.render.unsupported": {
+    "defaultMessage": "当前显卡暂不支持水体渲染。"
+  },
+  "mpm.render.water": {
+    "defaultMessage": "水体表面"
+  },
+  "mpm.render.waterHint": {
+    "defaultMessage": "水体外观 · 切回云图可查看数值"
+  },
+  "mpm.render.waterScope": {
+    "defaultMessage": "仅作用于当前显示的粒子。混合材料请先选择水体材料。"
+  },
+  "mpm.temporaryChats": {
+    "defaultMessage": "临时对话"
+  },
+  "mpm.tool.cadSemantics": {
+    "defaultMessage": "读取几何语义"
+  },
+  "mpm.tool.composeCase": {
+    "defaultMessage": "组装并校验求解算例"
+  },
+  "mpm.tool.conversation.models": {
+    "defaultMessage": "查找对话模型"
+  },
+  "mpm.tool.create": {
+    "defaultMessage": "创建模型"
+  },
+  "mpm.tool.createRegion": {
+    "defaultMessage": "创建几何区域"
+  },
+  "mpm.tool.discretization.cancel": {
+    "defaultMessage": "取消离散化"
+  },
+  "mpm.tool.discretization.grid": {
+    "defaultMessage": "生成正交网格"
+  },
+  "mpm.tool.discretization.particles": {
+    "defaultMessage": "生成内部粒子"
+  },
+  "mpm.tool.discretization.progress": {
+    "defaultMessage": "检查离散化进度"
+  },
+  "mpm.tool.discretization.resume": {
+    "defaultMessage": "恢复离散任务"
+  },
+  "mpm.tool.discretization.show": {
+    "defaultMessage": "显示网格与粒子"
+  },
+  "mpm.tool.engineering.artifact": {
+    "defaultMessage": "登记工程成果"
+  },
+  "mpm.tool.engineering.context": {
+    "defaultMessage": "读取工程上下文"
+  },
+  "mpm.tool.engineering.plan": {
+    "defaultMessage": "整理分析方案"
+  },
+  "mpm.tool.engineering.state": {
+    "defaultMessage": "检查工程状态"
+  },
+  "mpm.tool.env.capabilities": {
+    "defaultMessage": "检查显卡与计算环境"
+  },
+  "mpm.tool.env.configureCompute": {
+    "defaultMessage": "配置计算环境"
+  },
+  "mpm.tool.env.configureGpu": {
+    "defaultMessage": "配置 GPU 渲染与视图"
+  },
+  "mpm.tool.export": {
+    "defaultMessage": "打开结果文件"
+  },
+  "mpm.tool.femCheck": {
+    "defaultMessage": "检查有限元输入"
+  },
+  "mpm.tool.femEdit": {
+    "defaultMessage": "修改有限元输入"
+  },
+  "mpm.tool.femModel": {
+    "defaultMessage": "生成有限元输入"
+  },
+  "mpm.tool.getRegion": {
+    "defaultMessage": "读取几何区域"
+  },
+  "mpm.tool.import": {
+    "defaultMessage": "导入几何"
+  },
+  "mpm.tool.importCase": {
+    "defaultMessage": "导入既有算例并校验"
+  },
+  "mpm.tool.inputPreview": {
+    "defaultMessage": "预览初始网格与粒子"
+  },
+  "mpm.tool.materialSchema": {
+    "defaultMessage": "读取材料本构规则"
+  },
+  "mpm.tool.modelReceipt": {
+    "defaultMessage": "读取模型回执"
+  },
+  "mpm.tool.motionPreview": {
+    "defaultMessage": "更新运动学预览"
+  },
+  "mpm.tool.native.cancel": {
+    "defaultMessage": "取消建模"
+  },
+  "mpm.tool.native.environment": {
+    "defaultMessage": "检查建模环境"
+  },
+  "mpm.tool.native.progress": {
+    "defaultMessage": "检查建模进度"
+  },
+  "mpm.tool.native.script": {
+    "defaultMessage": "执行原生建模脚本"
+  },
+  "mpm.tool.plot": {
+    "defaultMessage": "绘制结果曲线"
+  },
+  "mpm.tool.precision.appendFeature": {
+    "defaultMessage": "追加建模特征"
+  },
+  "mpm.tool.precision.capabilities": {
+    "defaultMessage": "读取精确建模能力"
+  },
+  "mpm.tool.precision.createModel": {
+    "defaultMessage": "创建精确三维模型"
+  },
+  "mpm.tool.precision.createPlate": {
+    "defaultMessage": "创建带孔板模型"
+  },
+  "mpm.tool.precision.discretize": {
+    "defaultMessage": "离散精确模型"
+  },
+  "mpm.tool.precision.export": {
+    "defaultMessage": "导出精确几何"
+  },
+  "mpm.tool.precision.getDoc": {
+    "defaultMessage": "读取精确模型文档"
+  },
+  "mpm.tool.precision.import": {
+    "defaultMessage": "导入精确几何"
+  },
+  "mpm.tool.precision.listDocs": {
+    "defaultMessage": "列出精确建模文档"
+  },
+  "mpm.tool.precision.mesh": {
+    "defaultMessage": "生成三维体网格"
+  },
+  "mpm.tool.precision.moveFace": {
+    "defaultMessage": "移动模型表面"
+  },
+  "mpm.tool.precision.replaceFeature": {
+    "defaultMessage": "修改建模特征"
+  },
+  "mpm.tool.precision.replaceModel": {
+    "defaultMessage": "重建精确三维模型"
+  },
+  "mpm.tool.precision.selection": {
+    "defaultMessage": "读取视口选中面"
+  },
+  "mpm.tool.precision.setParam": {
+    "defaultMessage": "修改模型参数"
+  },
+  "mpm.tool.project.cancel": {
+    "defaultMessage": "取消项目任务"
+  },
+  "mpm.tool.project.log": {
+    "defaultMessage": "读取脚本运行日志"
+  },
+  "mpm.tool.project.progress": {
+    "defaultMessage": "检查项目任务进度"
+  },
+  "mpm.tool.resultView": {
+    "defaultMessage": "更新结果视图"
+  },
+  "mpm.tool.results": {
+    "defaultMessage": "查看计算结果"
+  },
+  "mpm.tool.run": {
+    "defaultMessage": "计算当前模型"
+  },
+  "mpm.tool.setBoundary": {
+    "defaultMessage": "设置边界条件"
+  },
+  "mpm.tool.showRegion": {
+    "defaultMessage": "高亮几何区域"
+  },
+  "mpm.tool.status": {
+    "defaultMessage": "查看计算进度"
+  },
+  "mpm.tool.transformGeometry": {
+    "defaultMessage": "变换几何体"
+  },
+  "mpm.tool.videoCancel": {
+    "defaultMessage": "取消视频导出"
+  },
+  "mpm.tool.videoExport": {
+    "defaultMessage": "导出结果视频"
+  },
+  "mpm.tool.videoStatus": {
+    "defaultMessage": "检查视频导出进度"
+  },
+  "mpm.tool.web.fetch": {
+    "defaultMessage": "读取网页"
+  },
+  "mpm.tool.web.search": {
+    "defaultMessage": "联网搜索"
+  },
+  "mpm.tool.workspace.mode": {
+    "defaultMessage": "切换工作区"
+  },
+  "mpm.viewer.all": {
+    "defaultMessage": "全部材料"
+  },
+  "mpm.viewer.allPhasesHidden": {
+    "defaultMessage": "当前所有材料相均已隐藏，暂无可见粒子。"
+  },
+  "mpm.viewer.axisView": {
+    "defaultMessage": "{axis} 正视"
+  },
+  "mpm.viewer.axisViews": {
+    "defaultMessage": "正视视角"
+  },
+  "mpm.viewer.axisX": {
+    "defaultMessage": "X 方向"
+  },
+  "mpm.viewer.axisY": {
+    "defaultMessage": "Y 方向"
+  },
+  "mpm.viewer.axisZ": {
+    "defaultMessage": "Z 方向"
+  },
+  "mpm.viewer.background": {
+    "defaultMessage": "背景颜色"
+  },
+  "mpm.viewer.backgroundDark": {
+    "defaultMessage": "深色背景"
+  },
+  "mpm.viewer.backgroundGray": {
+    "defaultMessage": "浅灰背景"
+  },
+  "mpm.viewer.backgroundSlate": {
+    "defaultMessage": "石板深灰背景"
+  },
+  "mpm.viewer.backgroundWhite": {
+    "defaultMessage": "白色背景"
+  },
+  "mpm.viewer.bgGradient": {
+    "defaultMessage": "渐变"
+  },
+  "mpm.viewer.bgGrid": {
+    "defaultMessage": "网格"
+  },
+  "mpm.viewer.bgSolid": {
+    "defaultMessage": "纯色"
+  },
+  "mpm.viewer.bgStudio": {
+    "defaultMessage": "聚光"
+  },
+  "mpm.viewer.clearSelection": {
+    "defaultMessage": "取消选择"
+  },
+  "mpm.viewer.clickScaleToCustomize": {
+    "defaultMessage": "点击色标可调整色带与范围"
+  },
+  "mpm.viewer.closePopover": {
+    "defaultMessage": "关闭"
+  },
+  "mpm.viewer.collapse": {
+    "defaultMessage": "收起仿真工作区"
+  },
+  "mpm.viewer.computationalGrid": {
+    "defaultMessage": "计算网格"
+  },
+  "mpm.viewer.connectedSurface": {
+    "defaultMessage": "连续表面"
+  },
+  "mpm.viewer.controls": {
+    "defaultMessage": "视图控制"
+  },
+  "mpm.viewer.customBackground": {
+    "defaultMessage": "自定义背景颜色"
+  },
+  "mpm.viewer.dimensions": {
+    "defaultMessage": "尺寸坐标"
+  },
+  "mpm.viewer.direction": {
+    "defaultMessage": "方向"
+  },
+  "mpm.viewer.directionNone": {
+    "defaultMessage": "无方向分量"
+  },
+  "mpm.viewer.displacement_magnitude": {
+    "defaultMessage": "位移"
+  },
+  "mpm.viewer.displacement_x": {
+    "defaultMessage": "位移 X"
+  },
+  "mpm.viewer.displacement_y": {
+    "defaultMessage": "位移 Y"
+  },
+  "mpm.viewer.displacement_z": {
+    "defaultMessage": "位移 Z"
+  },
+  "mpm.viewer.displayMode": {
+    "defaultMessage": "模型显示方式"
+  },
+  "mpm.viewer.domain": {
+    "defaultMessage": "求解域"
+  },
+  "mpm.viewer.dragLegend": {
+    "defaultMessage": "拖动移动色标"
+  },
+  "mpm.viewer.emptyModel": {
+    "defaultMessage": "创建或导入几何后，即可在这里查看。"
+  },
+  "mpm.viewer.emptyResult": {
+    "defaultMessage": "计算结果将在这里显示。"
+  },
+  "mpm.viewer.expand": {
+    "defaultMessage": "打开仿真工作区"
+  },
+  "mpm.viewer.export1080": {
+    "defaultMessage": "1080p"
+  },
+  "mpm.viewer.export480": {
+    "defaultMessage": "480p"
+  },
+  "mpm.viewer.export720": {
+    "defaultMessage": "720p"
+  },
+  "mpm.viewer.exportAllFrames": {
+    "defaultMessage": "全部帧"
+  },
+  "mpm.viewer.exportCancel": {
+    "defaultMessage": "取消"
+  },
+  "mpm.viewer.exportFormat": {
+    "defaultMessage": "视频格式"
+  },
+  "mpm.viewer.exportFps": {
+    "defaultMessage": "导出帧率"
+  },
+  "mpm.viewer.exportFpsAuto": {
+    "defaultMessage": "自动"
+  },
+  "mpm.viewer.exportFrameRange": {
+    "defaultMessage": "帧区间"
+  },
+  "mpm.viewer.exportGif": {
+    "defaultMessage": "GIF 动画"
+  },
+  "mpm.viewer.exportIncludeHud": {
+    "defaultMessage": "时间与步数标注"
+  },
+  "mpm.viewer.exportIncludeLegend": {
+    "defaultMessage": "物理场色标图例"
+  },
+  "mpm.viewer.exportMp4": {
+    "defaultMessage": "MP4 视频"
+  },
+  "mpm.viewer.exportProgressEncoding": {
+    "defaultMessage": "正在编码视频文件…"
+  },
+  "mpm.viewer.exportProgressRendering": {
+    "defaultMessage": "正在渲染第 {current}/{total} 帧"
+  },
+  "mpm.viewer.exportQuality": {
+    "defaultMessage": "画质码率"
+  },
+  "mpm.viewer.exportQualityHigh": {
+    "defaultMessage": "高清"
+  },
+  "mpm.viewer.exportQualityStandard": {
+    "defaultMessage": "标准"
+  },
+  "mpm.viewer.exportQualityUltra": {
+    "defaultMessage": "超清"
+  },
+  "mpm.viewer.exportResolution": {
+    "defaultMessage": "输出分辨率"
+  },
+  "mpm.viewer.exportSectionFormat": {
+    "defaultMessage": "格式与画质"
+  },
+  "mpm.viewer.exportSectionOverlay": {
+    "defaultMessage": "叠加信息与水印"
+  },
+  "mpm.viewer.exportSectionRange": {
+    "defaultMessage": "区间与节奏"
+  },
+  "mpm.viewer.exportSequenceMode": {
+    "defaultMessage": "播放顺序"
+  },
+  "mpm.viewer.exportSequenceOnce": {
+    "defaultMessage": "顺序播放"
+  },
+  "mpm.viewer.exportSequencePingpong": {
+    "defaultMessage": "往返循环"
+  },
+  "mpm.viewer.exportSequenceReverse": {
+    "defaultMessage": "倒序回放"
+  },
+  "mpm.viewer.exportSource": {
+    "defaultMessage": "原始尺寸"
+  },
+  "mpm.viewer.exportStart": {
+    "defaultMessage": "导出"
+  },
+  "mpm.viewer.exportTitle": {
+    "defaultMessage": "导出结果视频"
+  },
+  "mpm.viewer.exportVideo": {
+    "defaultMessage": "导出视频"
+  },
+  "mpm.viewer.exportWatermark": {
+    "defaultMessage": "角标水印"
+  },
+  "mpm.viewer.exportWatermarkPlaceholder": {
+    "defaultMessage": "可选角标文字标注…"
+  },
+  "mpm.viewer.exportWebm": {
+    "defaultMessage": "WebM 视频"
+  },
+  "mpm.viewer.exportingVideo": {
+    "defaultMessage": "正在导出…"
+  },
+  "mpm.viewer.field": {
+    "defaultMessage": "结果物理量"
+  },
+  "mpm.viewer.fieldUnavailable": {
+    "defaultMessage": "暂无可用物理量数据"
+  },
+  "mpm.viewer.firstFrame": {
+    "defaultMessage": "最初帧"
+  },
+  "mpm.viewer.fit": {
+    "defaultMessage": "适应画面"
+  },
+  "mpm.viewer.focusSurface": {
+    "defaultMessage": "定位所选表面"
+  },
+  "mpm.viewer.followTheme": {
+    "defaultMessage": "跟随主题"
+  },
+  "mpm.viewer.frame": {
+    "defaultMessage": "{current}/{total}"
+  },
+  "mpm.viewer.hudRigidCount": {
+    "defaultMessage": "刚体"
+  },
+  "mpm.viewer.hudSolidCount": {
+    "defaultMessage": "固相"
+  },
+  "mpm.viewer.hudWaterCount": {
+    "defaultMessage": "液相"
+  },
+  "mpm.viewer.interact": {
+    "defaultMessage": "左键旋转，右键或 Shift 拖动平移，滚轮缩放，双击适应画面"
+  },
+  "mpm.viewer.lastFrame": {
+    "defaultMessage": "最后帧"
+  },
+  "mpm.viewer.layoutRow": {
+    "defaultMessage": "并排"
+  },
+  "mpm.viewer.layoutStack": {
+    "defaultMessage": "堆叠"
+  },
+  "mpm.viewer.layoutVertical": {
+    "defaultMessage": "竖直"
+  },
+  "mpm.viewer.legend": {
+    "defaultMessage": "云图色卡"
+  },
+  "mpm.viewer.legendLayout": {
+    "defaultMessage": "图例布局"
+  },
+  "mpm.viewer.lessPalettes": {
+    "defaultMessage": "收起"
+  },
+  "mpm.viewer.loopPlayback": {
+    "defaultMessage": "循环播放"
+  },
+  "mpm.viewer.magnitude": {
+    "defaultMessage": "幅值"
+  },
+  "mpm.viewer.mass": {
+    "defaultMessage": "质量"
+  },
+  "mpm.viewer.model": {
+    "defaultMessage": "模型"
+  },
+  "mpm.viewer.morePalettes": {
+    "defaultMessage": "更多"
+  },
+  "mpm.viewer.nextFrame": {
+    "defaultMessage": "下一帧"
+  },
+  "mpm.viewer.octreeGrid": {
+    "defaultMessage": "八叉树网格"
+  },
+  "mpm.viewer.paletteScheme": {
+    "defaultMessage": "配色方案"
+  },
+  "mpm.viewer.particleMaterial": {
+    "defaultMessage": "粒子"
+  },
+  "mpm.viewer.particles": {
+    "defaultMessage": "显示粒子"
+  },
+  "mpm.viewer.pause": {
+    "defaultMessage": "暂停"
+  },
+  "mpm.viewer.perspective": {
+    "defaultMessage": "三维透视"
+  },
+  "mpm.viewer.phase": {
+    "defaultMessage": "材料"
+  },
+  "mpm.viewer.phaseComponentSelect": {
+    "defaultMessage": "选择分量"
+  },
+  "mpm.viewer.phaseFieldSelect": {
+    "defaultMessage": "选择物理场"
+  },
+  "mpm.viewer.phaseOpacity": {
+    "defaultMessage": "不透明度"
+  },
+  "mpm.viewer.phaseSolid": {
+    "defaultMessage": "固相"
+  },
+  "mpm.viewer.phaseTranslucent": {
+    "defaultMessage": "半透明"
+  },
+  "mpm.viewer.phaseWater": {
+    "defaultMessage": "液相"
+  },
+  "mpm.viewer.play": {
+    "defaultMessage": "播放"
+  },
+  "mpm.viewer.playbackSpeed": {
+    "defaultMessage": "播放速度"
+  },
+  "mpm.viewer.postEmptyDesc": {
+    "defaultMessage": "当前对话的仿真结果将自动加载至此，可查看物理场云图、分相隐藏、帧回放及导出。"
+  },
+  "mpm.viewer.postEmptyTitle": {
+    "defaultMessage": "仿真结果后处理"
+  },
+  "mpm.viewer.pressure": {
+    "defaultMessage": "压力"
+  },
+  "mpm.viewer.prevFrame": {
+    "defaultMessage": "上一帧"
+  },
+  "mpm.viewer.preview": {
+    "defaultMessage": "三维模型预览"
+  },
+  "mpm.viewer.rangeAuto": {
+    "defaultMessage": "自动"
+  },
+  "mpm.viewer.rectilinearGrid": {
+    "defaultMessage": "笛卡尔背景网格"
+  },
+  "mpm.viewer.referenceSurface": {
+    "defaultMessage": "引用到对话"
+  },
+  "mpm.viewer.resetScale": {
+    "defaultMessage": "恢复默认色标"
+  },
+  "mpm.viewer.resetView": {
+    "defaultMessage": "恢复初始视角"
+  },
+  "mpm.viewer.resize": {
+    "defaultMessage": "调整仿真工作区宽度"
+  },
+  "mpm.viewer.restoreFailed": {
+    "defaultMessage": "模型暂时无法加载，请确认项目文件夹可用后重试。"
+  },
+  "mpm.viewer.result": {
+    "defaultMessage": "结果"
+  },
+  "mpm.viewer.retry": {
+    "defaultMessage": "重试"
+  },
+  "mpm.viewer.saveScreenshot": {
+    "defaultMessage": "截图"
+  },
+  "mpm.viewer.scaleRange": {
+    "defaultMessage": "量程范围"
+  },
+  "mpm.viewer.scaleSettings": {
+    "defaultMessage": "色标与显示设置"
+  },
+  "mpm.viewer.scaleShort": {
+    "defaultMessage": "色标"
+  },
+  "mpm.viewer.sectionBackground": {
+    "defaultMessage": "背景风格"
+  },
+  "mpm.viewer.sectionCamera": {
+    "defaultMessage": "视角与投影"
+  },
+  "mpm.viewer.sectionClipAxis": {
+    "defaultMessage": "剖切轴向"
+  },
+  "mpm.viewer.sectionClipFlip": {
+    "defaultMessage": "反转方向"
+  },
+  "mpm.viewer.sectionClipHeading": {
+    "defaultMessage": "剖面显示"
+  },
+  "mpm.viewer.sectionClipPosition": {
+    "defaultMessage": "剖切位置"
+  },
+  "mpm.viewer.sectionClipToggle": {
+    "defaultMessage": "开启剖面"
+  },
+  "mpm.viewer.sectionModel": {
+    "defaultMessage": "模型与计算域"
+  },
+  "mpm.viewer.sectionParticles": {
+    "defaultMessage": "粒子与着色"
+  },
+  "mpm.viewer.selectedSurface": {
+    "defaultMessage": "所选表面"
+  },
+  "mpm.viewer.selectionMode": {
+    "defaultMessage": "选面方式"
+  },
+  "mpm.viewer.showAllPhases": {
+    "defaultMessage": "显示全部"
+  },
+  "mpm.viewer.solid": {
+    "defaultMessage": "固体"
+  },
+  "mpm.viewer.solidDeformable": {
+    "defaultMessage": "可变形体"
+  },
+  "mpm.viewer.solidMode": {
+    "defaultMessage": "实体"
+  },
+  "mpm.viewer.solidRigid": {
+    "defaultMessage": "刚体"
+  },
+  "mpm.viewer.stressGroup": {
+    "defaultMessage": "应力"
+  },
+  "mpm.viewer.stressVonMises": {
+    "defaultMessage": "Mises 等效应力"
+  },
+  "mpm.viewer.subLayerField": {
+    "defaultMessage": "着色字段"
+  },
+  "mpm.viewer.surfaceMenu": {
+    "defaultMessage": "表面操作"
+  },
+  "mpm.viewer.tabs": {
+    "defaultMessage": "仿真工作区标签"
+  },
+  "mpm.viewer.timeFrame": {
+    "defaultMessage": "结果时间帧"
+  },
+  "mpm.viewer.timeLabel": {
+    "defaultMessage": "时间："
+  },
+  "mpm.viewer.toggleDeformableVisibility": {
+    "defaultMessage": "切换可变形体可见性"
+  },
+  "mpm.viewer.togglePhaseVisibility": {
+    "defaultMessage": "切换显隐"
+  },
+  "mpm.viewer.toggleRigidVisibility": {
+    "defaultMessage": "切换刚体可见性"
+  },
+  "mpm.viewer.transparent": {
+    "defaultMessage": "半透明"
+  },
+  "mpm.viewer.triangle": {
+    "defaultMessage": "单个面片"
+  },
+  "mpm.viewer.unboundHistory": {
+    "defaultMessage": "此历史对话未关联独立模型目录。请在项目对话中导入对应的几何文件后查看。"
+  },
+  "mpm.viewer.uniformColorShort": {
+    "defaultMessage": "纯色"
+  },
+  "mpm.viewer.velocity_magnitude": {
+    "defaultMessage": "速度"
+  },
+  "mpm.viewer.velocity_x": {
+    "defaultMessage": "速度 X"
+  },
+  "mpm.viewer.velocity_y": {
+    "defaultMessage": "速度 Y"
+  },
+  "mpm.viewer.velocity_z": {
+    "defaultMessage": "速度 Z"
+  },
+  "mpm.viewer.volume": {
+    "defaultMessage": "体积"
+  },
+  "mpm.viewer.water": {
+    "defaultMessage": "水体"
+  },
+  "mpm.viewer.wireframe": {
+    "defaultMessage": "线框"
+  },
+  "mpm.viewer.workspace": {
+    "defaultMessage": "MPM 仿真工作区"
+  },
+  "mpm.workflow.automatic": {
+    "defaultMessage": "全自动"
+  },
+  "mpm.workflow.automaticDescription": {
+    "defaultMessage": "自主准备，提交前核对执行意图"
+  },
+  "mpm.workflow.collapseDecision": {
+    "defaultMessage": "收起建议"
+  },
+  "mpm.workflow.confirm": {
+    "defaultMessage": "确认并继续"
+  },
+  "mpm.workflow.custom": {
+    "defaultMessage": "或输入您的自定义要求"
+  },
+  "mpm.workflow.expandDecision": {
+    "defaultMessage": "展开建议"
+  },
+  "mpm.workflow.guided": {
+    "defaultMessage": "半自动"
+  },
+  "mpm.workflow.guidedDescription": {
+    "defaultMessage": "关键条件按重要性确认"
+  },
+  "mpm.workflow.mode": {
+    "defaultMessage": "自动化模式"
+  },
+  "mpm.workflow.preparingDecision": {
+    "defaultMessage": "正在整理建议…"
+  },
+  "mpm.workflow.recommended": {
+    "defaultMessage": "推荐"
+  },
+  "mpm.workflow.removeReference": {
+    "defaultMessage": "移除表面引用"
+  },
+  "mpm.workflow.waiting": {
+    "defaultMessage": "等待您的选择"
+  },
+  "mpm.workspace.legacy": {
+    "defaultMessage": "此结果使用兼容视图"
+  },
+  "mpm.workspace.outdated": {
+    "defaultMessage": "结果来自修改前模型"
+  },
+  "mpm.workspace.post": {
+    "defaultMessage": "后处理"
+  },
+  "mpm.workspace.pre": {
+    "defaultMessage": "前处理"
+  },
+  "mpm.workspace.switchFailed": {
+    "defaultMessage": "视图切换未完成，请在对话中查看诊断。"
+  },
+  "mpm.workspace.switching": {
+    "defaultMessage": "正在准备视图…"
+  },
+  "native.execution.auto": {
+    "defaultMessage": "自动"
+  },
+  "native.execution.cancelled": {
+    "defaultMessage": "CAD 任务已取消。"
+  },
+  "native.execution.cancelled_after_commit": {
+    "defaultMessage": "取消请求到达时模型文件已保存。"
+  },
+  "native.execution.conflict": {
+    "defaultMessage": "执行期间模型已被修改。任务结果另存为冲突副本，未覆盖您的编辑。"
+  },
+  "native.execution.crash": {
+    "defaultMessage": "独立 CAD 进程意外退出。"
+  },
+  "native.execution.gui_required": {
+    "defaultMessage": "脚本使用原生视图接口。"
+  },
+  "native.execution.inline": {
+    "defaultMessage": "视图进程（inline）"
+  },
+  "native.execution.inline_setting": {
+    "defaultMessage": "在视图进程执行"
+  },
+  "native.execution.insufficient_memory": {
+    "defaultMessage": "当前可用内存不足以运行另一个 CAD 进程。"
+  },
+  "native.execution.label": {
+    "defaultMessage": "执行方式"
+  },
+  "native.execution.memory_limit": {
+    "defaultMessage": "CAD 任务超出内存上限。请降低所需精度或关闭其他程序后重试。"
+  },
+  "native.execution.reason": {
+    "defaultMessage": "选择原因"
+  },
+  "native.execution.script_failed": {
+    "defaultMessage": "CAD 脚本未能完成，请在技术详情中查看诊断和已保存的进度。"
+  },
+  "native.execution.setting": {
+    "defaultMessage": "原生 CAD 执行方式"
+  },
+  "native.execution.setting_description": {
+    "defaultMessage": "自动模式会根据脚本需要和可用内存选择独立 CAD 进程。"
+  },
+  "native.execution.setting_error": {
+    "defaultMessage": "执行方式未能保存，请重试。"
+  },
+  "native.execution.start_failed": {
+    "defaultMessage": "独立 CAD 进程未能启动。"
+  },
+  "native.execution.unknown_reason": {
+    "defaultMessage": "执行方式的选择原因见技术详情。"
+  },
+  "native.execution.unresponsive": {
+    "defaultMessage": "原生视图进程无响应。"
+  },
+  "native.execution.unsaved_changes_warning": {
+    "defaultMessage": "终止原生视图进程可能丢失未保存的修改。"
+  },
+  "native.execution.user_inline": {
+    "defaultMessage": "设置中已选择在视图进程执行。"
+  },
+  "native.execution.worker": {
+    "defaultMessage": "独立 CAD 进程（worker）"
+  },
+  "native.execution.worker_available": {
+    "defaultMessage": "当前内存余量支持独立 CAD 进程。"
+  },
+  "native.execution.worker_low_memory_on_demand": {
+    "defaultMessage": "为节省内存，CAD 进程按需启动并在任务结束后退出。"
+  },
+  "native.execution.worker_start_failed": {
+    "defaultMessage": "独立 CAD 进程未能启动，本任务改在视图进程执行。"
+  },
+  "nativeGeometry.capacityBody": {
+    "defaultMessage": "其他原生视图正在使用当前可用容量。已保存的模型保留，资源可用后将自动恢复此视图。"
+  },
+  "nativeGeometry.capacityTitle": {
+    "defaultMessage": "等待建模资源"
+  },
+  "nativeGeometry.hostConnecting": {
+    "defaultMessage": "正在连接原生建模视图…"
+  },
+  "nativeGeometry.hostFailed": {
+    "defaultMessage": "原生视图未能连接到当前面板。"
+  },
+  "nativeGeometry.parametersOnly": {
+    "defaultMessage": "不看三维视图，按参数表继续"
+  },
+  "nativeGeometry.publicationPending": {
+    "defaultMessage": "模型成果已保存，视图尚未加载。可点击“恢复原生视图”继续显示。"
+  },
+  "nativeGeometry.retryHost": {
+    "defaultMessage": "重试连接视图"
+  },
+  "nativeGeometry.retryStart": {
+    "defaultMessage": "重试启动"
+  },
+  "nativeGeometry.retryView": {
+    "defaultMessage": "重试原生视图"
+  },
+  "nativeGeometry.startFailed": {
+    "defaultMessage": "原生建模视图启动失败。"
+  },
+  "navigation.itemApps": {
+    "defaultMessage": "应用"
+  },
+  "navigation.itemExtensions": {
+    "defaultMessage": "扩展"
+  },
+  "navigation.itemHome": {
+    "defaultMessage": "新对话"
+  },
+  "navigation.itemRecipes": {
+    "defaultMessage": "配方"
+  },
+  "navigation.itemScheduler": {
+    "defaultMessage": "定时任务"
+  },
+  "navigation.itemSessions": {
+    "defaultMessage": "会话历史"
+  },
+  "navigation.itemSettings": {
+    "defaultMessage": "设置"
+  },
+  "navigation.itemSkills": {
+    "defaultMessage": "技能"
+  },
+  "navigation.returnToConversation": {
+    "defaultMessage": "返回最后一个对话"
+  },
+  "navigationPanel.accountSubtitle": {
+    "defaultMessage": "本地工作区"
+  },
+  "navigationPanel.accountTitle": {
+    "defaultMessage": "本地账户"
+  },
+  "navigationPanel.actionFailed": {
+    "defaultMessage": "操作失败：{error}"
+  },
+  "navigationPanel.archiveChat": {
+    "defaultMessage": "归档"
+  },
+  "navigationPanel.archivedToggle": {
+    "defaultMessage": "已归档"
+  },
+  "navigationPanel.chats": {
+    "defaultMessage": "聊天"
+  },
+  "navigationPanel.clearFilter": {
+    "defaultMessage": "清空筛选"
+  },
+  "navigationPanel.confirmDelete": {
+    "defaultMessage": "确认删除"
+  },
+  "navigationPanel.dashboard": {
+    "defaultMessage": "仪表盘"
+  },
+  "navigationPanel.deleteChat": {
+    "defaultMessage": "删除对话"
+  },
+  "navigationPanel.deleteConfirmDescription": {
+    "defaultMessage": "确定要删除“{name}”吗？此操作会从列表中移除相关内容。"
+  },
+  "navigationPanel.deleteProject": {
+    "defaultMessage": "删除项目"
+  },
+  "navigationPanel.deleteProjectFiles": {
+    "defaultMessage": "同时删除项目文件夹中的全部文件"
+  },
+  "navigationPanel.deleteProjectFilesHint": {
+    "defaultMessage": "默认保留文件夹；勾选后文件将被永久删除。"
+  },
+  "navigationPanel.deleting": {
+    "defaultMessage": "删除中…"
+  },
+  "navigationPanel.exportProject": {
+    "defaultMessage": "保存项目"
+  },
+  "navigationPanel.filterPlaceholder": {
+    "defaultMessage": "筛选会话…"
+  },
+  "navigationPanel.loadingChats": {
+    "defaultMessage": "正在加载聊天…"
+  },
+  "navigationPanel.metaCreated": {
+    "defaultMessage": "创建时间"
+  },
+  "navigationPanel.metaDirectory": {
+    "defaultMessage": "目录"
+  },
+  "navigationPanel.metaModel": {
+    "defaultMessage": "模型"
+  },
+  "navigationPanel.metaStatus": {
+    "defaultMessage": "状态"
+  },
+  "navigationPanel.metaUpdated": {
+    "defaultMessage": "更新时间"
+  },
+  "navigationPanel.noArchivedChats": {
+    "defaultMessage": "暂无已归档会话"
+  },
+  "navigationPanel.noChats": {
+    "defaultMessage": "没有最近的聊天"
+  },
+  "navigationPanel.noMatchingChats": {
+    "defaultMessage": "无匹配会话"
+  },
+  "navigationPanel.openFolder": {
+    "defaultMessage": "打开文件夹"
+  },
+  "navigationPanel.pinChat": {
+    "defaultMessage": "置顶"
+  },
+  "navigationPanel.projectActions": {
+    "defaultMessage": "项目操作"
+  },
+  "navigationPanel.renameFailed": {
+    "defaultMessage": "重命名失败：{error}"
+  },
+  "navigationPanel.renameName": {
+    "defaultMessage": "名称"
+  },
+  "navigationPanel.renameTitle": {
+    "defaultMessage": "重命名"
+  },
+  "navigationPanel.saveProjectCopy": {
+    "defaultMessage": "另存项目副本"
+  },
+  "navigationPanel.statusError": {
+    "defaultMessage": "错误"
+  },
+  "navigationPanel.statusIdle": {
+    "defaultMessage": "空闲"
+  },
+  "navigationPanel.statusStreaming": {
+    "defaultMessage": "流式传输"
+  },
+  "navigationPanel.statusUnread": {
+    "defaultMessage": "未读活动"
+  },
+  "navigationPanel.unarchiveChat": {
+    "defaultMessage": "取消归档"
+  },
+  "navigationPanel.unpinChat": {
+    "defaultMessage": "取消置顶"
+  },
+  "navigationPanel.untitledSession": {
+    "defaultMessage": "未命名会话"
+  },
+  "onboardingGuard.checkProviderErrorDescription": {
+    "defaultMessage": "服务器可能正在启动或暂时不可用。"
+  },
+  "onboardingGuard.checkProviderErrorTitle": {
+    "defaultMessage": "无法连接到 PartiCraft 服务器"
+  },
+  "onboardingGuard.checkingProvider": {
+    "defaultMessage": "正在检查 AI 配置…"
+  },
+  "onboardingGuard.providerVerificationFailed": {
+    "defaultMessage": "无法验证此 AI 配置。请检查凭据和网络连接后重试。"
+  },
+  "onboardingGuard.retry": {
+    "defaultMessage": "重试"
+  },
+  "onboardingGuard.skipForNow": {
+    "defaultMessage": "稍后再说"
+  },
+  "onboardingGuard.welcomeDescription": {
+    "defaultMessage": "请先连接 AI 模型，再检查计算环境。"
+  },
+  "onboardingGuard.welcomeTitle": {
+    "defaultMessage": "欢迎使用PartiCraft"
+  },
+  "onboardingSuccess.aiSkippedChecking": {
+    "defaultMessage": "暂不配置 AI 模型，正在检查计算环境"
+  },
+  "onboardingSuccess.checkFailed": {
+    "defaultMessage": "未能完成环境检查。"
+  },
+  "onboardingSuccess.checking": {
+    "defaultMessage": "正在检查计算环境…"
+  },
+  "onboardingSuccess.connectedTo": {
+    "defaultMessage": "已连接到 {providerName}"
+  },
+  "onboardingSuccess.continue": {
+    "defaultMessage": "继续"
+  },
+  "onboardingSuccess.cudaBackground": {
+    "defaultMessage": "现在可以进入工作区。在「设置 → 计算环境」查看进度。"
+  },
+  "onboardingSuccess.cudaCheckFailed": {
+    "defaultMessage": "暂时无法确认 CUDA 是否可用。"
+  },
+  "onboardingSuccess.cudaDriver": {
+    "defaultMessage": "NVIDIA 驱动缺失或不可用。你仍可继续使用其他功能。"
+  },
+  "onboardingSuccess.cudaDriverOutdated": {
+    "defaultMessage": "当前 NVIDIA 驱动不支持 CUDA 12.x。请更新驱动，或改用 CPU、远程计算。"
+  },
+  "onboardingSuccess.cudaMissing": {
+    "defaultMessage": "本机 GPU 求解使用共享 CUDA 12 运行时（约 1.6 GB），可立即下载或稍后按需安装。"
+  },
+  "onboardingSuccess.cudaSetup": {
+    "defaultMessage": "立即下载本地 CUDA 加速环境（自动测速优选源）"
+  },
+  "onboardingSuccess.cudaSetupFailed": {
+    "defaultMessage": "CUDA 配置失败。可重试，或继续使用其他功能。"
+  },
+  "onboardingSuccess.cudaUnsupported": {
+    "defaultMessage": "CUDA 需要兼容的 NVIDIA 显卡。你仍可继续使用其他功能。"
+  },
+  "onboardingSuccess.environmentBlocked": {
+    "defaultMessage": "请检查三维视口、结果读取组件和可用存储空间，再重新检测。"
+  },
+  "onboardingSuccess.environmentLimited": {
+    "defaultMessage": "计算环境部分可用"
+  },
+  "onboardingSuccess.environmentReady": {
+    "defaultMessage": "计算环境可用"
+  },
+  "onboardingSuccess.environmentUnavailable": {
+    "defaultMessage": "计算环境不可用"
+  },
+  "onboardingSuccess.getStarted": {
+    "defaultMessage": "开始使用"
+  },
+  "onboardingSuccess.learnMore": {
+    "defaultMessage": "了解更多"
+  },
+  "onboardingSuccess.localModelReady": {
+    "defaultMessage": "本地模型就绪"
+  },
+  "onboardingSuccess.lowDiskWarning": {
+    "defaultMessage": "可用磁盘空间不足 2 GiB，请先清理磁盘再运行大型仿真或安装 CUDA。"
+  },
+  "onboardingSuccess.privacyDescription": {
+    "defaultMessage": "分享匿名功能计数与耗时统计，用于改进 PartiCraft。"
+  },
+  "onboardingSuccess.privacyTitle": {
+    "defaultMessage": "隐私"
+  },
+  "onboardingSuccess.recheck": {
+    "defaultMessage": "重新检测"
+  },
+  "onboardingSuccess.shareUsageData": {
+    "defaultMessage": "分享匿名使用数据"
+  },
+  "onboardingSuccess.skipCudaAndEnter": {
+    "defaultMessage": "先跳过，直接进入工作台"
+  },
+  "parameterInput.defaultValue": {
+    "defaultMessage": "默认值"
+  },
+  "parameterInput.defaultValuePlaceholder": {
+    "defaultMessage": "输入默认值"
+  },
+  "parameterInput.deleteParameter": {
+    "defaultMessage": "删除参数：{key}"
+  },
+  "parameterInput.description": {
+    "defaultMessage": "描述"
+  },
+  "parameterInput.descriptionHelp": {
+    "defaultMessage": "这是最终用户将看到的信息。"
+  },
+  "parameterInput.descriptionPlaceholder": {
+    "defaultMessage": "例如：“输入新组件的名称”"
+  },
+  "parameterInput.inputType": {
+    "defaultMessage": "输入类型"
+  },
+  "parameterInput.optional": {
+    "defaultMessage": "可选"
+  },
+  "parameterInput.optionsHelp": {
+    "defaultMessage": "每个选项占一行，将显示为下拉选项。"
+  },
+  "parameterInput.optionsLabel": {
+    "defaultMessage": "选项（每行一个）"
+  },
+  "parameterInput.optionsPlaceholder": {
+    "defaultMessage": "选项 1 选项 2 选项 3"
+  },
+  "parameterInput.required": {
+    "defaultMessage": "必填"
+  },
+  "parameterInput.requirement": {
+    "defaultMessage": "要求"
+  },
+  "parameterInput.typeBoolean": {
+    "defaultMessage": "布尔"
+  },
+  "parameterInput.typeNumber": {
+    "defaultMessage": "数字"
+  },
+  "parameterInput.typeSelect": {
+    "defaultMessage": "选择"
+  },
+  "parameterInput.typeString": {
+    "defaultMessage": "字符串"
+  },
+  "parameterInput.unused": {
+    "defaultMessage": "未使用"
+  },
+  "parameterInput.unusedWarningTitle": {
+    "defaultMessage": "此参数未在指令或提示词中使用。可手动输入，但可能不需要。"
+  },
+  "parameterInputModal.backToForm": {
+    "defaultMessage": "返回参数表单"
+  },
+  "parameterInputModal.cancel": {
+    "defaultMessage": "取消"
+  },
+  "parameterInputModal.cancelRecipeSetup": {
+    "defaultMessage": "取消配方设置"
+  },
+  "parameterInputModal.enterValue": {
+    "defaultMessage": "为 {key} 输入值…"
+  },
+  "parameterInputModal.false": {
+    "defaultMessage": "否"
+  },
+  "parameterInputModal.recipeParameters": {
+    "defaultMessage": "配方参数"
+  },
+  "parameterInputModal.select": {
+    "defaultMessage": "请选择…"
+  },
+  "parameterInputModal.selectOption": {
+    "defaultMessage": "选择一个选项…"
+  },
+  "parameterInputModal.startNewChat": {
+    "defaultMessage": "开始新聊天（不使用配方）"
+  },
+  "parameterInputModal.startRecipe": {
+    "defaultMessage": "启动配方"
+  },
+  "parameterInputModal.true": {
+    "defaultMessage": "是"
+  },
+  "parameterInputModal.whatToDo": {
+    "defaultMessage": "你想做什么？"
+  },
+  "permissionModal.alwaysAllow": {
+    "defaultMessage": "始终允许"
+  },
+  "permissionModal.askBefore": {
+    "defaultMessage": "事先询问"
+  },
+  "permissionModal.cancel": {
+    "defaultMessage": "取消"
+  },
+  "permissionModal.close": {
+    "defaultMessage": "关闭"
+  },
+  "permissionModal.failedToLoadTools": {
+    "defaultMessage": "加载工具失败"
+  },
+  "permissionModal.failedToLoadToolsDescription": {
+    "defaultMessage": "无法为此扩展加载工具。该扩展可能未在当前会话中加载。"
+  },
+  "permissionModal.neverAllow": {
+    "defaultMessage": "从不允许"
+  },
+  "permissionModal.noActiveSession": {
+    "defaultMessage": "无活动会话"
+  },
+  "permissionModal.noActiveSessionDescription": {
+    "defaultMessage": "请先开始一个聊天会话，以便为此扩展配置工具权限。工具权限从活动会话的扩展中加载。"
+  },
+  "permissionModal.noToolsAvailable": {
+    "defaultMessage": "此扩展没有可用工具。"
+  },
+  "permissionModal.saveChanges": {
+    "defaultMessage": "保存更改"
+  },
+  "permissionSetting.extensionRules": {
+    "defaultMessage": "扩展规则"
+  },
+  "permissionSetting.permissionRules": {
+    "defaultMessage": "权限规则"
+  },
+  "permissionSetting.permissionRulesDescription": {
+    "defaultMessage": "传给提供商的隐藏指令，用于引导并为回复补充上下文。"
+  },
+  "post.backgroundGrid": {
+    "defaultMessage": "背景网格 {cells}"
+  },
+  "post.fieldUnavailable": {
+    "defaultMessage": "当前帧或材料没有所选场量。"
+  },
+  "post.partialFrames": {
+    "defaultMessage": "部分结果（{count} 帧）"
+  },
+  "post.rigidUnavailable": {
+    "defaultMessage": "当前帧的刚体几何或已保存位姿不可用，受影响的刚体已隐藏。"
+  },
+  "post.showRigids": {
+    "defaultMessage": "显示刚体"
+  },
+  "precisionCad.assembly": {
+    "defaultMessage": "装配"
+  },
+  "precisionCad.axisView": {
+    "defaultMessage": "{axis}"
+  },
+  "precisionCad.back": {
+    "defaultMessage": "后侧面"
+  },
+  "precisionCad.backgroundDark": {
+    "defaultMessage": "深色背景"
+  },
+  "precisionCad.backgroundGray": {
+    "defaultMessage": "浅灰背景"
+  },
+  "precisionCad.backgroundSlate": {
+    "defaultMessage": "石板深灰背景"
+  },
+  "precisionCad.backgroundWhite": {
+    "defaultMessage": "白色背景"
+  },
+  "precisionCad.bgGradient": {
+    "defaultMessage": "渐变"
+  },
+  "precisionCad.bgGrid": {
+    "defaultMessage": "网格"
+  },
+  "precisionCad.bgSolid": {
+    "defaultMessage": "纯色"
+  },
+  "precisionCad.bgStudio": {
+    "defaultMessage": "聚光"
+  },
+  "precisionCad.bodyOpacity": {
+    "defaultMessage": "不透明度"
+  },
+  "precisionCad.bodyTranslucent": {
+    "defaultMessage": "几何半透明"
+  },
+  "precisionCad.boolean": {
+    "defaultMessage": "布尔运算"
+  },
+  "precisionCad.bottom": {
+    "defaultMessage": "底面"
+  },
+  "precisionCad.box": {
+    "defaultMessage": "长方体"
+  },
+  "precisionCad.chamfer": {
+    "defaultMessage": "倒角"
+  },
+  "precisionCad.citeEntity": {
+    "defaultMessage": "引用到对话"
+  },
+  "precisionCad.citePill": {
+    "defaultMessage": "引用"
+  },
+  "precisionCad.citedFeedback": {
+    "defaultMessage": "已引用"
+  },
+  "precisionCad.closePanel": {
+    "defaultMessage": "关闭"
+  },
+  "precisionCad.collapseAll": {
+    "defaultMessage": "全部折叠"
+  },
+  "precisionCad.cone": {
+    "defaultMessage": "圆锥"
+  },
+  "precisionCad.contextCite": {
+    "defaultMessage": "引用到对话"
+  },
+  "precisionCad.contextHideBody": {
+    "defaultMessage": "隐藏该几何体"
+  },
+  "precisionCad.contextHideFace": {
+    "defaultMessage": "隐藏该面"
+  },
+  "precisionCad.contextProperties": {
+    "defaultMessage": "属性"
+  },
+  "precisionCad.contextRestoreAll": {
+    "defaultMessage": "恢复隐藏的所有几何"
+  },
+  "precisionCad.customBackground": {
+    "defaultMessage": "自定义背景颜色"
+  },
+  "precisionCad.cylinder": {
+    "defaultMessage": "圆柱"
+  },
+  "precisionCad.ellipsoid": {
+    "defaultMessage": "椭球体"
+  },
+  "precisionCad.emptyViewport": {
+    "defaultMessage": "通过对话让 Agent 创建或导入模型。"
+  },
+  "precisionCad.expandAll": {
+    "defaultMessage": "全部展开"
+  },
+  "precisionCad.extrude": {
+    "defaultMessage": "拉伸"
+  },
+  "precisionCad.fallbackBodyLabel": {
+    "defaultMessage": "几何实体"
+  },
+  "precisionCad.featureModel": {
+    "defaultMessage": "特征模型"
+  },
+  "precisionCad.features": {
+    "defaultMessage": "特征（{count}）"
+  },
+  "precisionCad.fillet": {
+    "defaultMessage": "圆角"
+  },
+  "precisionCad.filterAll": {
+    "defaultMessage": "全部"
+  },
+  "precisionCad.filterGeometry": {
+    "defaultMessage": "几何"
+  },
+  "precisionCad.filterMesh": {
+    "defaultMessage": "网格与体网格"
+  },
+  "precisionCad.filterParticles": {
+    "defaultMessage": "粒子"
+  },
+  "precisionCad.fit": {
+    "defaultMessage": "恢复初始视角"
+  },
+  "precisionCad.fluidGeometryGroup": {
+    "defaultMessage": "流体"
+  },
+  "precisionCad.fluidParticlesNode": {
+    "defaultMessage": "流体粒子"
+  },
+  "precisionCad.fluidPhaseTag": {
+    "defaultMessage": "流体"
+  },
+  "precisionCad.followTheme": {
+    "defaultMessage": "跟随主题"
+  },
+  "precisionCad.front": {
+    "defaultMessage": "前侧面"
+  },
+  "precisionCad.geometryGroup": {
+    "defaultMessage": "几何特征"
+  },
+  "precisionCad.graphicsInterrupted": {
+    "defaultMessage": "三维视口已中断。图形功能恢复后会自动重绘。"
+  },
+  "precisionCad.graphicsUnavailable": {
+    "defaultMessage": "无法启动三维视口。请检查图形设置后重新打开。"
+  },
+  "precisionCad.grid": {
+    "defaultMessage": "直角网格"
+  },
+  "precisionCad.gridCellsCount": {
+    "defaultMessage": "{cells, number} 个单元"
+  },
+  "precisionCad.gridSummary": {
+    "defaultMessage": "{cells, number} 个网格单元 · {particles, number} 个粒子"
+  },
+  "precisionCad.hideEntity": {
+    "defaultMessage": "隐藏实体"
+  },
+  "precisionCad.hole": {
+    "defaultMessage": "孔壁"
+  },
+  "precisionCad.importedFeature": {
+    "defaultMessage": "导入的形体"
+  },
+  "precisionCad.invalidDisplayMesh": {
+    "defaultMessage": "无法读取显示网格。请重新打开模型。"
+  },
+  "precisionCad.isoView": {
+    "defaultMessage": "等轴测"
+  },
+  "precisionCad.isolateFluid": {
+    "defaultMessage": "仅看流体"
+  },
+  "precisionCad.isolateSolid": {
+    "defaultMessage": "仅看固体"
+  },
+  "precisionCad.layerUnavailable": {
+    "defaultMessage": "未生成"
+  },
+  "precisionCad.left": {
+    "defaultMessage": "左侧面"
+  },
+  "precisionCad.loft": {
+    "defaultMessage": "放样"
+  },
+  "precisionCad.meshSummary": {
+    "defaultMessage": "{nodes, number} 个节点 · {elements, number} 个四面体"
+  },
+  "precisionCad.modelTree": {
+    "defaultMessage": "建模树"
+  },
+  "precisionCad.numberedFace": {
+    "defaultMessage": "面 {number}"
+  },
+  "precisionCad.octreeGrid": {
+    "defaultMessage": "八叉树网格"
+  },
+  "precisionCad.offsetFaceFeature": {
+    "defaultMessage": "面偏移"
+  },
+  "precisionCad.particleSampleSummary": {
+    "defaultMessage": "显示 {total, number} 个粒子中的 {visible, number} 个"
+  },
+  "precisionCad.particleSize": {
+    "defaultMessage": "预览点尺寸"
+  },
+  "precisionCad.particles": {
+    "defaultMessage": "内部粒子"
+  },
+  "precisionCad.particlesOnly": {
+    "defaultMessage": "仅看粒子"
+  },
+  "precisionCad.pattern": {
+    "defaultMessage": "阵列"
+  },
+  "precisionCad.perspective": {
+    "defaultMessage": "透视投影"
+  },
+  "precisionCad.pinTree": {
+    "defaultMessage": "固定展开建模树"
+  },
+  "precisionCad.plane": {
+    "defaultMessage": "基准面"
+  },
+  "precisionCad.plateBaseFeature": {
+    "defaultMessage": "基板长方体"
+  },
+  "precisionCad.plateHoleFeature": {
+    "defaultMessage": "通孔切除"
+  },
+  "precisionCad.preprocessGroup": {
+    "defaultMessage": "粒子与离散化"
+  },
+  "precisionCad.preprocessTools": {
+    "defaultMessage": "网格、粒子与体网格"
+  },
+  "precisionCad.preprocessType": {
+    "defaultMessage": "数据集"
+  },
+  "precisionCad.previewUnavailable": {
+    "defaultMessage": "无法加载数据集预览。"
+  },
+  "precisionCad.propBodySection": {
+    "defaultMessage": "几何体"
+  },
+  "precisionCad.propDimensions": {
+    "defaultMessage": "包围盒尺寸"
+  },
+  "precisionCad.propFaceArea": {
+    "defaultMessage": "面积"
+  },
+  "precisionCad.propFaceId": {
+    "defaultMessage": "面标识"
+  },
+  "precisionCad.propFaceNormal": {
+    "defaultMessage": "面法向"
+  },
+  "precisionCad.propFaceSection": {
+    "defaultMessage": "选中面"
+  },
+  "precisionCad.propFaceTriangles": {
+    "defaultMessage": "三角片数"
+  },
+  "precisionCad.propMaterial": {
+    "defaultMessage": "材料"
+  },
+  "precisionCad.propModeling": {
+    "defaultMessage": "建模方式"
+  },
+  "precisionCad.propName": {
+    "defaultMessage": "构件名称"
+  },
+  "precisionCad.propPhase": {
+    "defaultMessage": "相态"
+  },
+  "precisionCad.propSurfaceArea": {
+    "defaultMessage": "表面积"
+  },
+  "precisionCad.propTopology": {
+    "defaultMessage": "面数 / 三角片"
+  },
+  "precisionCad.propVolume": {
+    "defaultMessage": "体积"
+  },
+  "precisionCad.propertiesTitle": {
+    "defaultMessage": "几何属性"
+  },
+  "precisionCad.rectilinearGrid": {
+    "defaultMessage": "笛卡尔网格"
+  },
+  "precisionCad.restoreHiddenCompact": {
+    "defaultMessage": "恢复隐藏的几何 ({count})"
+  },
+  "precisionCad.resultVtuField": {
+    "defaultMessage": "点数据字段"
+  },
+  "precisionCad.resultVtuUniform": {
+    "defaultMessage": "纯色"
+  },
+  "precisionCad.revealDataset": {
+    "defaultMessage": "在文件夹中查看数据集"
+  },
+  "precisionCad.revisionUnavailable": {
+    "defaultMessage": "无法打开此模型版本。"
+  },
+  "precisionCad.revolve": {
+    "defaultMessage": "旋转成形"
+  },
+  "precisionCad.right": {
+    "defaultMessage": "右侧面"
+  },
+  "precisionCad.runtimeUnavailable": {
+    "defaultMessage": "建模运行时不可用。请修复应用安装后重新打开。"
+  },
+  "precisionCad.schemeByGeometry": {
+    "defaultMessage": "按几何区分"
+  },
+  "precisionCad.schemeByMaterial": {
+    "defaultMessage": "按材料配色"
+  },
+  "precisionCad.schemeByModeling": {
+    "defaultMessage": "按建模方式"
+  },
+  "precisionCad.schemeUniform": {
+    "defaultMessage": "统一单色"
+  },
+  "precisionCad.screenshot": {
+    "defaultMessage": "保存 PNG 截图"
+  },
+  "precisionCad.sectionBackground": {
+    "defaultMessage": "背景风格"
+  },
+  "precisionCad.sectionCamera": {
+    "defaultMessage": "视角与投影"
+  },
+  "precisionCad.sectionClipAxis": {
+    "defaultMessage": "剖切轴向"
+  },
+  "precisionCad.sectionClipFlip": {
+    "defaultMessage": "反转方向"
+  },
+  "precisionCad.sectionClipHeading": {
+    "defaultMessage": "剖面显示"
+  },
+  "precisionCad.sectionClipPosition": {
+    "defaultMessage": "剖切位置"
+  },
+  "precisionCad.sectionClipToggle": {
+    "defaultMessage": "开启剖面"
+  },
+  "precisionCad.sectionDisplay": {
+    "defaultMessage": "图层与显示"
+  },
+  "precisionCad.sectionGeometry": {
+    "defaultMessage": "配色方案"
+  },
+  "precisionCad.shell": {
+    "defaultMessage": "抽壳"
+  },
+  "precisionCad.showAllLayers": {
+    "defaultMessage": "显示全部"
+  },
+  "precisionCad.showBodyLabel": {
+    "defaultMessage": "几何实体"
+  },
+  "precisionCad.showDomain": {
+    "defaultMessage": "求解域"
+  },
+  "precisionCad.showEdges": {
+    "defaultMessage": "特征轮廓边"
+  },
+  "precisionCad.showEntity": {
+    "defaultMessage": "显示实体"
+  },
+  "precisionCad.showFluidParticles": {
+    "defaultMessage": "流体粒子"
+  },
+  "precisionCad.showGrid": {
+    "defaultMessage": "背景网格"
+  },
+  "precisionCad.showParticles": {
+    "defaultMessage": "显示粒子"
+  },
+  "precisionCad.showSolidParticles": {
+    "defaultMessage": "固体粒子"
+  },
+  "precisionCad.sketch": {
+    "defaultMessage": "草图"
+  },
+  "precisionCad.solidGeometryGroup": {
+    "defaultMessage": "固体"
+  },
+  "precisionCad.solidParticlesNode": {
+    "defaultMessage": "固体粒子"
+  },
+  "precisionCad.solidPhaseTag": {
+    "defaultMessage": "固体"
+  },
+  "precisionCad.sphere": {
+    "defaultMessage": "球体"
+  },
+  "precisionCad.sweep": {
+    "defaultMessage": "扫掠"
+  },
+  "precisionCad.tetrahedralMesh": {
+    "defaultMessage": "四面体网格"
+  },
+  "precisionCad.toggleBody": {
+    "defaultMessage": "显示/隐藏 CAD 实体"
+  },
+  "precisionCad.toggleFluidGroup": {
+    "defaultMessage": "显示/隐藏流体几何"
+  },
+  "precisionCad.toggleGrid": {
+    "defaultMessage": "显示/隐藏直角网格"
+  },
+  "precisionCad.toggleSolidGroup": {
+    "defaultMessage": "显示/隐藏固体几何"
+  },
+  "precisionCad.top": {
+    "defaultMessage": "顶面"
+  },
+  "precisionCad.torus": {
+    "defaultMessage": "圆环体"
+  },
+  "precisionCad.transform": {
+    "defaultMessage": "平移"
+  },
+  "precisionCad.treeContextCite": {
+    "defaultMessage": "引用"
+  },
+  "precisionCad.treeContextHide": {
+    "defaultMessage": "隐藏"
+  },
+  "precisionCad.treeContextProperties": {
+    "defaultMessage": "属性"
+  },
+  "precisionCad.treeContextRestoreAll": {
+    "defaultMessage": "恢复所有隐藏"
+  },
+  "precisionCad.treeContextRestoreCurrent": {
+    "defaultMessage": "恢复当前隐藏"
+  },
+  "precisionCad.treeMeshCompact": {
+    "defaultMessage": "{nodes, number} 节点 · {elements, number} 单元"
+  },
+  "precisionCad.treeNoMatches": {
+    "defaultMessage": "没有匹配的项目。"
+  },
+  "precisionCad.treeSearchPlaceholder": {
+    "defaultMessage": "搜索特征、粒子或网格…"
+  },
+  "precisionCad.treeVolumeFooter": {
+    "defaultMessage": "体积 {volume} mm³"
+  },
+  "precisionCad.unpinTree": {
+    "defaultMessage": "取消固定建模树"
+  },
+  "precisionCad.viewSettings": {
+    "defaultMessage": "视图与风格设置"
+  },
+  "precisionCad.viewport": {
+    "defaultMessage": "三维模型视口"
+  },
+  "precisionCad.wedge": {
+    "defaultMessage": "楔形斜坡"
+  },
+  "precisionCad.wireframeLabel": {
+    "defaultMessage": "网格线框"
+  },
+  "precisionCad.workspace": {
+    "defaultMessage": "精确建模"
+  },
+  "privacyInfoModal.collectErrors": {
+    "defaultMessage": "错误类型（例如“rate_limit”“auth”——不含详情）"
+  },
+  "privacyInfoModal.collectExtensions": {
+    "defaultMessage": "扩展及工具使用次数（仅名称）"
+  },
+  "privacyInfoModal.collectOs": {
+    "defaultMessage": "操作系统、版本和架构"
+  },
+  "privacyInfoModal.collectProvider": {
+    "defaultMessage": "使用的提供商和模型"
+  },
+  "privacyInfoModal.collectSession": {
+    "defaultMessage": "会话指标（时长、交互次数、词元用量）"
+  },
+  "privacyInfoModal.collectVersion": {
+    "defaultMessage": "PartiCraft 版本和安装方式"
+  },
+  "privacyInfoModal.description": {
+    "defaultMessage": "匿名使用数据帮助我们理解 PartiCraft 的使用情况并找出改进方向。"
+  },
+  "privacyInfoModal.neverCollect": {
+    "defaultMessage": "可随时在“设置”中更改此选项。"
+  },
+  "privacyInfoModal.title": {
+    "defaultMessage": "隐私详情"
+  },
+  "privacyInfoModal.whatWeCollect": {
+    "defaultMessage": "我们采集的内容："
+  },
+  "progressiveMessageList.loadingMessages": {
+    "defaultMessage": "正在加载消息…（{renderedCount}/{totalCount}）"
+  },
+  "progressiveMessageList.modelChanged": {
+    "defaultMessage": "模型已更改：{previousModel} → {currentModel}"
+  },
+  "progressiveMessageList.searchHint": {
+    "defaultMessage": "按 Cmd/Ctrl+F 立即加载全部消息以便搜索"
+  },
+  "projectHintsModal.close": {
+    "defaultMessage": "关闭"
+  },
+  "projectHintsModal.developer": {
+    "defaultMessage": "开发者"
+  },
+  "projectHintsModal.dialogDescription": {
+    "defaultMessage": "为你的项目提供额外上下文，改善与 PartiCraft 的沟通"
+  },
+  "projectHintsModal.dialogTitle": {
+    "defaultMessage": "配置项目提示"
+  },
+  "projectHintsModal.errorReading": {
+    "defaultMessage": "读取项目提示文件出错：{error}"
+  },
+  "projectHintsModal.failedToAccess": {
+    "defaultMessage": "访问项目提示文件失败"
+  },
+  "projectHintsModal.failedToSave": {
+    "defaultMessage": "保存项目提示文件失败"
+  },
+  "projectHintsModal.fileCreating": {
+    "defaultMessage": "正在创建项目提示文件：{filePath}"
+  },
+  "projectHintsModal.fileFound": {
+    "defaultMessage": "已找到项目提示文件：{filePath}"
+  },
+  "projectHintsModal.helpText1": {
+    "defaultMessage": "项目提示文件用于提供额外上下文，改善与 PartiCraft 的沟通。"
+  },
+  "projectHintsModal.helpText2": {
+    "defaultMessage": "项目说明将在后续对话中生效。"
+  },
+  "projectHintsModal.helpText3": {
+    "defaultMessage": "更多信息请参见 {link}。"
+  },
+  "projectHintsModal.helpTextLink": {
+    "defaultMessage": "使用项目提示"
+  },
+  "projectHintsModal.placeholder": {
+    "defaultMessage": "在此输入项目提示…"
+  },
+  "projectHintsModal.save": {
+    "defaultMessage": "保存"
+  },
+  "projectHintsModal.savedSuccessfully": {
+    "defaultMessage": "保存成功"
+  },
+  "projectHintsModal.saving": {
+    "defaultMessage": "保存中…"
+  },
+  "providerAvailability.unavailable": {
+    "defaultMessage": "此服务已取消配置或当前不可用，请在设置中选择已配置的服务。"
+  },
+  "providerCard.deprecatedReplacement": {
+    "defaultMessage": "已弃用 — 请改用 {replacement}。"
+  },
+  "providerCard.noMetadata": {
+    "defaultMessage": "ProviderCard 错误：未提供元数据"
+  },
+  "providerCard.unknownProvider": {
+    "defaultMessage": "未知提供商"
+  },
+  "providerCatalogPicker.anthropicCompatible": {
+    "defaultMessage": "Anthropic 兼容"
+  },
+  "providerCatalogPicker.apiFormat": {
+    "defaultMessage": "API 格式"
+  },
+  "providerCatalogPicker.cancel": {
+    "defaultMessage": "取消"
+  },
+  "providerCatalogPicker.chooseProvider": {
+    "defaultMessage": "选择提供商"
+  },
+  "providerCatalogPicker.errorPrefix": {
+    "defaultMessage": "错误：{error}"
+  },
+  "providerCatalogPicker.loadingProviders": {
+    "defaultMessage": "正在加载提供商…"
+  },
+  "providerCatalogPicker.modelsAvailable": {
+    "defaultMessage": "{count} 个可用模型"
+  },
+  "providerCatalogPicker.noProvidersAvailable": {
+    "defaultMessage": "暂无可用提供商"
+  },
+  "providerCatalogPicker.noProvidersFound": {
+    "defaultMessage": "未找到匹配“{query}”的提供商"
+  },
+  "providerCatalogPicker.openaiCompatible": {
+    "defaultMessage": "OpenAI 兼容"
+  },
+  "providerCatalogPicker.requiresEnvVar": {
+    "defaultMessage": "• 需要 {envVar}"
+  },
+  "providerCatalogPicker.searchProviders": {
+    "defaultMessage": "搜索提供商…"
+  },
+  "providerCatalogPicker.selectFormatDescription": {
+    "defaultMessage": "选择 API 格式和提供商，我们会为你自动填充配置。"
+  },
+  "providerConfigForm.apiDescription": {
+    "defaultMessage": "使用 {providerName} 的 API 密钥连接。"
+  },
+  "providerConfigForm.browserWindowOpen": {
+    "defaultMessage": "将打开浏览器窗口，请完成登录。"
+  },
+  "providerConfigForm.codexDescription": {
+    "defaultMessage": "使用 ChatGPT 订阅中可用的模型。"
+  },
+  "providerConfigForm.configuring": {
+    "defaultMessage": "配置中…"
+  },
+  "providerConfigForm.continue": {
+    "defaultMessage": "继续"
+  },
+  "providerConfigForm.continueWithChatGpt": {
+    "defaultMessage": "使用 ChatGPT 继续"
+  },
+  "providerConfigForm.deviceCodeAndEnter": {
+    "defaultMessage": "并输入："
+  },
+  "providerConfigForm.deviceCodeCopy": {
+    "defaultMessage": "复制"
+  },
+  "providerConfigForm.deviceCodeFlowHint": {
+    "defaultMessage": "将打开浏览器窗口。验证码会显示在此处，输入验证码即可完成登录。"
+  },
+  "providerConfigForm.deviceCodeVisit": {
+    "defaultMessage": "访问"
+  },
+  "providerConfigForm.noApiKey": {
+    "defaultMessage": "没有 API 密钥？"
+  },
+  "providerConfigForm.noSubscriptionModels": {
+    "defaultMessage": "OpenAI 没有为此 ChatGPT 账号列出可选模型。"
+  },
+  "providerConfigForm.requiredField": {
+    "defaultMessage": "请填写此项。"
+  },
+  "providerConfigForm.setupFailed": {
+    "defaultMessage": "配置失败：{error}"
+  },
+  "providerConfigForm.setupUnavailable": {
+    "defaultMessage": "此安装当前无法配置该服务商。"
+  },
+  "providerConfigForm.signInWith": {
+    "defaultMessage": "使用 {providerName} 登录"
+  },
+  "providerConfigForm.signingIn": {
+    "defaultMessage": "登录中…"
+  },
+  "providerConfigurationModal.cancel": {
+    "defaultMessage": "取消"
+  },
+  "providerConfigurationModal.cannotDeleteActive": {
+    "defaultMessage": "此提供商正在使用中，无法删除。请先切换到其他模型。"
+  },
+  "providerConfigurationModal.checkConfigAgain": {
+    "defaultMessage": "再次检查你的配置以使用此提供商。"
+  },
+  "providerConfigurationModal.chooseModel": {
+    "defaultMessage": "选择模型"
+  },
+  "providerConfigurationModal.close": {
+    "defaultMessage": "关闭"
+  },
+  "providerConfigurationModal.configureHeader": {
+    "defaultMessage": "配置 {providerName}"
+  },
+  "providerConfigurationModal.deleteConfigHeader": {
+    "defaultMessage": "删除 {providerName} 的配置"
+  },
+  "providerConfigurationModal.deleteConfirmation": {
+    "defaultMessage": "这将永久删除当前的提供商配置。"
+  },
+  "providerConfigurationModal.deviceCodeAndEnter": {
+    "defaultMessage": "并输入："
+  },
+  "providerConfigurationModal.deviceCodeCopy": {
+    "defaultMessage": "复制"
+  },
+  "providerConfigurationModal.deviceCodeFlowHint": {
+    "defaultMessage": "将打开浏览器窗口。验证码会显示在此处，输入验证码即可完成登录。"
+  },
+  "providerConfigurationModal.deviceCodeVisit": {
+    "defaultMessage": "访问"
+  },
+  "providerConfigurationModal.errorCheckingConfig": {
+    "defaultMessage": "检查此提供商配置时出错。"
+  },
+  "providerConfigurationModal.errorTitle": {
+    "defaultMessage": "错误"
+  },
+  "providerConfigurationModal.externalSetupIntro": {
+    "defaultMessage": "此提供商在 PartiCraft 之外配置。请按照以下步骤："
+  },
+  "providerConfigurationModal.goBack": {
+    "defaultMessage": "返回"
+  },
+  "providerConfigurationModal.huggingFaceOAuthDescription": {
+    "defaultMessage": "登录后即可使用 Hugging Face Inference Providers，而无需手动输入 API 令牌。"
+  },
+  "providerConfigurationModal.oauthLoginFailed": {
+    "defaultMessage": "OAuth 登录失败：{error}"
+  },
+  "providerConfigurationModal.removeConfiguration": {
+    "defaultMessage": "移除配置"
+  },
+  "providerConfigurationModal.retrySignIn": {
+    "defaultMessage": "重新打开 / 重试登录"
+  },
+  "providerConfigurationModal.seeDocumentation": {
+    "defaultMessage": "详见 <link>文档</link>。"
+  },
+  "providerConfigurationModal.signInWith": {
+    "defaultMessage": "使用 {providerName} 登录"
+  },
+  "providerConfigurationModal.signingIn": {
+    "defaultMessage": "登录中…"
+  },
+  "providerConfigurationModal.waitingForBrowserHint": {
+    "defaultMessage": "正在等待浏览器完成登录。如浏览器未弹出或已关闭，请点击下方重新打开。"
+  },
+  "providerGrid.chatgpt": {
+    "defaultMessage": "使用 ChatGPT 登录"
+  },
+  "providerGrid.configure": {
+    "defaultMessage": "配置 {name}"
+  },
+  "providerGrid.configured": {
+    "defaultMessage": "已配置"
+  },
+  "providerGrid.models": {
+    "defaultMessage": "模型"
+  },
+  "providerGrid.setup": {
+    "defaultMessage": "配置"
+  },
+  "providerGrid.unavailable": {
+    "defaultMessage": "不可用"
+  },
+  "providerLogo.alt": {
+    "defaultMessage": "{providerName} 徽标"
+  },
+  "providerSelector.codexSubscription": {
+    "defaultMessage": "GPT-Codex（订阅）"
+  },
+  "providerSelector.connectProvider": {
+    "defaultMessage": "连接在线模型"
+  },
+  "providerSelector.connectProviderDescription": {
+    "defaultMessage": "连接 DeepSeek 或其他模型服务。"
+  },
+  "providerSelector.noProviders": {
+    "defaultMessage": "没有匹配的供应商"
+  },
+  "providerSelector.providerCount": {
+    "defaultMessage": "{count} 个供应商"
+  },
+  "providerSelector.providerNavigation": {
+    "defaultMessage": "用方向键浏览、回车选择、Esc 关闭。"
+  },
+  "providerSelector.selectProvider": {
+    "defaultMessage": "选择提供商"
+  },
+  "providerSettings.configurationSettings": {
+    "defaultMessage": "提供商配置项"
+  },
+  "providerSettings.loadFailed": {
+    "defaultMessage": "无法加载供应商。"
+  },
+  "providerSettings.loadingProviders": {
+    "defaultMessage": "正在加载提供商…"
+  },
+  "providerSettings.otherProviders": {
+    "defaultMessage": "其他提供商"
+  },
+  "providerSetupActions.cancel": {
+    "defaultMessage": "取消"
+  },
+  "providerSetupActions.cannotDeleteActive": {
+    "defaultMessage": "{providerName} 正在使用中，无法删除。请先切换到其他模型。"
+  },
+  "providerSetupActions.confirmDelete": {
+    "defaultMessage": "确认删除"
+  },
+  "providerSetupActions.confirmDeleteMessage": {
+    "defaultMessage": "确定要删除 {providerName} 的配置参数吗？此操作无法撤销。"
+  },
+  "providerSetupActions.deleteProvider": {
+    "defaultMessage": "删除提供商"
+  },
+  "providerSetupActions.enableProvider": {
+    "defaultMessage": "启用提供商"
+  },
+  "providerSetupActions.ok": {
+    "defaultMessage": "确定"
+  },
+  "providerSetupActions.submit": {
+    "defaultMessage": "提交"
+  },
+  "quit.cleanupFailedDetail": {
+    "defaultMessage": "部分后台进程或模型保存尚未完成，可返回软件重试，或选择不保存退出。"
+  },
+  "recipeActivityEditor.activitiesDescription": {
+    "defaultMessage": "将在配方聊天窗口中显示的顶部提示和活动按钮。"
+  },
+  "recipeActivityEditor.activitiesLabel": {
+    "defaultMessage": "活动"
+  },
+  "recipeActivityEditor.activityButtonsDescription": {
+    "defaultMessage": "将出现在消息下方、帮助用户与你的配方交互的可点击按钮。"
+  },
+  "recipeActivityEditor.activityButtonsLabel": {
+    "defaultMessage": "活动按钮"
+  },
+  "recipeActivityEditor.addActivity": {
+    "defaultMessage": "添加活动"
+  },
+  "recipeActivityEditor.addNewActivityPlaceholder": {
+    "defaultMessage": "添加新活动…"
+  },
+  "recipeActivityEditor.messageDescription": {
+    "defaultMessage": "将出现在配方顶部的格式化消息。支持 markdown 格式。"
+  },
+  "recipeActivityEditor.messageLabel": {
+    "defaultMessage": "消息"
+  },
+  "recipeActivityEditor.messagePlaceholder": {
+    "defaultMessage": "为你的配方输入面向用户的介绍消息（支持 **加粗**、*斜体*、`代码` 等）"
+  },
+  "recipeExtensionSelector.description": {
+    "defaultMessage": "选择运行此配方时可用的扩展。留空将使用默认扩展。"
+  },
+  "recipeExtensionSelector.extensionsSelected": {
+    "defaultMessage": "{count,plural,one{已选 # 个扩展} other{已选 # 个扩展}}"
+  },
+  "recipeExtensionSelector.label": {
+    "defaultMessage": "扩展（可选）"
+  },
+  "recipeExtensionSelector.noExtensionsAvailable": {
+    "defaultMessage": "暂无可用扩展"
+  },
+  "recipeExtensionSelector.noExtensionsFound": {
+    "defaultMessage": "未找到扩展"
+  },
+  "recipeExtensionSelector.searchPlaceholder": {
+    "defaultMessage": "搜索扩展…"
+  },
+  "recipeFormFields.addParameter": {
+    "defaultMessage": "添加参数"
+  },
+  "recipeFormFields.advancedOptions": {
+    "defaultMessage": "高级选项"
+  },
+  "recipeFormFields.advancedOptionsHint": {
+    "defaultMessage": "活动、参数、模型、扩展、响应 schema、子配方"
+  },
+  "recipeFormFields.descriptionLabel": {
+    "defaultMessage": "描述"
+  },
+  "recipeFormFields.descriptionPlaceholder": {
+    "defaultMessage": "此配方功能的简要描述"
+  },
+  "recipeFormFields.enterValueFor": {
+    "defaultMessage": "为 {key} 输入值"
+  },
+  "recipeFormFields.initialPrompt": {
+    "defaultMessage": "初始提示词"
+  },
+  "recipeFormFields.instructionsLabel": {
+    "defaultMessage": "指令"
+  },
+  "recipeFormFields.instructionsPlaceholder": {
+    "defaultMessage": "给 AI 的详细指令，对用户隐藏"
+  },
+  "recipeFormFields.openEditor": {
+    "defaultMessage": "打开编辑器"
+  },
+  "recipeFormFields.parameterNamePlaceholder": {
+    "defaultMessage": "输入参数名…"
+  },
+  "recipeFormFields.parametersDescription": {
+    "defaultMessage": "参数将自动从 instructions/prompt/activities 中的 '{{parameter_name}}' 语法检测出来，你也可以在下方手动添加。"
+  },
+  "recipeFormFields.parametersLabel": {
+    "defaultMessage": "参数"
+  },
+  "recipeFormFields.promptOptionalHint": {
+    "defaultMessage": "（可选 - instructions 或 prompt 至少填一项）"
+  },
+  "recipeFormFields.promptPlaceholder": {
+    "defaultMessage": "配方启动时预填的提示词"
+  },
+  "recipeFormFields.responseJsonSchema": {
+    "defaultMessage": "响应 JSON Schema"
+  },
+  "recipeFormFields.responseJsonSchemaDescription": {
+    "defaultMessage": "使用 JSON Schema 格式定义 AI 响应的期望结构"
+  },
+  "recipeFormFields.templateVarHint": {
+    "defaultMessage": "使用 '{{parameter_name}}' 定义运行配方时可填入的参数。"
+  },
+  "recipeFormFields.titleLabel": {
+    "defaultMessage": "标题"
+  },
+  "recipeFormFields.titlePlaceholder": {
+    "defaultMessage": "配方标题"
+  },
+  "recipeHeader.recipeLabel": {
+    "defaultMessage": "配方"
+  },
+  "recipeModelSelector.backToModelList": {
+    "defaultMessage": "返回模型列表"
+  },
+  "recipeModelSelector.enterCustomModel": {
+    "defaultMessage": "输入自定义模型名称"
+  },
+  "recipeModelSelector.enterModelNotListed": {
+    "defaultMessage": "输入未列出的模型…"
+  },
+  "recipeModelSelector.fetchError": {
+    "defaultMessage": "获取模型失败，请稍后重试。"
+  },
+  "recipeModelSelector.loadingModels": {
+    "defaultMessage": "正在加载模型…"
+  },
+  "recipeModelSelector.modelHint": {
+    "defaultMessage": "留空将使用所选提供商的默认模型"
+  },
+  "recipeModelSelector.modelLabel": {
+    "defaultMessage": "模型（可选）"
+  },
+  "recipeModelSelector.providerHint": {
+    "defaultMessage": "留空将使用设置中配置的默认提供商"
+  },
+  "recipeModelSelector.providerLabel": {
+    "defaultMessage": "提供商（可选）"
+  },
+  "recipeModelSelector.selectModel": {
+    "defaultMessage": "选择一个模型"
+  },
+  "recipeModelSelector.selectProvider": {
+    "defaultMessage": "选择提供商"
+  },
+  "recipeModelSelector.useDefaultProvider": {
+    "defaultMessage": "使用默认提供商"
+  },
+  "recipeWarningModal.cancel": {
+    "defaultMessage": "取消"
+  },
+  "recipeWarningModal.descriptionLabel": {
+    "defaultMessage": "描述："
+  },
+  "recipeWarningModal.firstTimeDescription": {
+    "defaultMessage": "你即将执行一个从未运行过的配方。"
+  },
+  "recipeWarningModal.hiddenCharsWarning": {
+    "defaultMessage": "此配方包含隐藏字符，为了你的安全这些字符会被忽略，因为它们可能被用于恶意目的。"
+  },
+  "recipeWarningModal.instructionsLabel": {
+    "defaultMessage": "指令："
+  },
+  "recipeWarningModal.newRecipeWarningTitle": {
+    "defaultMessage": "⚠️ 新配方警告"
+  },
+  "recipeWarningModal.recipePreview": {
+    "defaultMessage": "配方预览："
+  },
+  "recipeWarningModal.securityWarningTitle": {
+    "defaultMessage": "⚠️ 安全警告"
+  },
+  "recipeWarningModal.titleLabel": {
+    "defaultMessage": "标题："
+  },
+  "recipeWarningModal.trustAndExecute": {
+    "defaultMessage": "信任并执行"
+  },
+  "recipeWarningModal.trustSource": {
+    "defaultMessage": "只有在你信任此配方来源的情况下才应继续。"
+  },
+  "recipesView.addSchedule": {
+    "defaultMessage": "添加计划"
+  },
+  "recipesView.addSlashCommand": {
+    "defaultMessage": "添加斜杠命令"
+  },
+  "recipesView.adjustSearchTerms": {
+    "defaultMessage": "尝试调整搜索关键词"
+  },
+  "recipesView.allFiles": {
+    "defaultMessage": "所有文件"
+  },
+  "recipesView.cancel": {
+    "defaultMessage": "取消"
+  },
+  "recipesView.copyDeeplink": {
+    "defaultMessage": "复制深层链接"
+  },
+  "recipesView.copyDeeplinkFailedMsg": {
+    "defaultMessage": "复制深层链接到剪贴板失败"
+  },
+  "recipesView.copyFailedTitle": {
+    "defaultMessage": "复制失败"
+  },
+  "recipesView.copyYaml": {
+    "defaultMessage": "复制 YAML"
+  },
+  "recipesView.copyYamlFailedMsg": {
+    "defaultMessage": "复制配方 YAML 到剪贴板失败"
+  },
+  "recipesView.createRecipe": {
+    "defaultMessage": "创建配方"
+  },
+  "recipesView.deeplinkCopiedMsg": {
+    "defaultMessage": "配方深层链接已复制到剪贴板"
+  },
+  "recipesView.deeplinkCopiedTitle": {
+    "defaultMessage": "深层链接已复制"
+  },
+  "recipesView.deleteRecipe": {
+    "defaultMessage": "删除配方"
+  },
+  "recipesView.deleteRecipeConfirm": {
+    "defaultMessage": "确定要删除“{title}”吗？"
+  },
+  "recipesView.deleteRecipeDetail": {
+    "defaultMessage": "配方文件将被删除。"
+  },
+  "recipesView.deleteRecipeTitle": {
+    "defaultMessage": "删除配方"
+  },
+  "recipesView.editRecipe": {
+    "defaultMessage": "编辑配方"
+  },
+  "recipesView.editSchedule": {
+    "defaultMessage": "编辑计划"
+  },
+  "recipesView.editSlashCommand": {
+    "defaultMessage": "编辑斜杠命令"
+  },
+  "recipesView.errorLoadingRecipes": {
+    "defaultMessage": "加载配方出错"
+  },
+  "recipesView.exportFailedMsg": {
+    "defaultMessage": "导出配方到文件失败"
+  },
+  "recipesView.exportFailedTitle": {
+    "defaultMessage": "导出失败"
+  },
+  "recipesView.exportRecipeDialogTitle": {
+    "defaultMessage": "导出配方"
+  },
+  "recipesView.exportToFile": {
+    "defaultMessage": "导出到文件"
+  },
+  "recipesView.noMatchingRecipes": {
+    "defaultMessage": "未找到匹配的配方"
+  },
+  "recipesView.noSavedRecipes": {
+    "defaultMessage": "暂无已保存的配方"
+  },
+  "recipesView.noSavedRecipesDescription": {
+    "defaultMessage": "已保存的配方会显示在这里。"
+  },
+  "recipesView.openInNewWindow": {
+    "defaultMessage": "在新窗口中打开"
+  },
+  "recipesView.recipeDeletedSuccess": {
+    "defaultMessage": "配方删除成功"
+  },
+  "recipesView.recipeExportedMsg": {
+    "defaultMessage": "配方已保存到 {filePath}"
+  },
+  "recipesView.recipeExportedTitle": {
+    "defaultMessage": "配方已导出"
+  },
+  "recipesView.recipesDescription": {
+    "defaultMessage": "查看并管理已保存的配方，以快速用预置配置开启新会话。按 {shortcut} 搜索。"
+  },
+  "recipesView.recipesTitle": {
+    "defaultMessage": "配方"
+  },
+  "recipesView.remove": {
+    "defaultMessage": "移除"
+  },
+  "recipesView.removeSchedule": {
+    "defaultMessage": "移除计划"
+  },
+  "recipesView.runs": {
+    "defaultMessage": "运行 {schedule}"
+  },
+  "recipesView.save": {
+    "defaultMessage": "保存"
+  },
+  "recipesView.scheduleDialogTitle": {
+    "defaultMessage": "{action}计划"
+  },
+  "recipesView.scheduleRemovedMsg": {
+    "defaultMessage": "配方将不再自动运行"
+  },
+  "recipesView.scheduleRemovedTitle": {
+    "defaultMessage": "计划已移除"
+  },
+  "recipesView.scheduleSavedMsg": {
+    "defaultMessage": "配方将按 {schedule} 运行"
+  },
+  "recipesView.scheduleSavedTitle": {
+    "defaultMessage": "计划已保存"
+  },
+  "recipesView.searchRecipesPlaceholder": {
+    "defaultMessage": "搜索配方…"
+  },
+  "recipesView.shareRecipe": {
+    "defaultMessage": "分享配方"
+  },
+  "recipesView.slashCommandDescription": {
+    "defaultMessage": "设置斜杠命令，以便在任何聊天中快速运行此配方"
+  },
+  "recipesView.slashCommandPlaceholder": {
+    "defaultMessage": "command-name"
+  },
+  "recipesView.slashCommandRemovedMsg": {
+    "defaultMessage": "配方的斜杠命令已被移除"
+  },
+  "recipesView.slashCommandRemovedTitle": {
+    "defaultMessage": "斜杠命令已移除"
+  },
+  "recipesView.slashCommandSavedMsg": {
+    "defaultMessage": "使用 /{command} 运行此配方"
+  },
+  "recipesView.slashCommandSavedTitle": {
+    "defaultMessage": "斜杠命令已保存"
+  },
+  "recipesView.slashCommandTitle": {
+    "defaultMessage": "斜杠命令"
+  },
+  "recipesView.slashCommandUsageHint": {
+    "defaultMessage": "在任何聊天中使用 /{command} 即可运行此配方"
+  },
+  "recipesView.tryAgain": {
+    "defaultMessage": "重试"
+  },
+  "recipesView.useRecipe": {
+    "defaultMessage": "使用配方"
+  },
+  "recipesView.yamlCopiedMsg": {
+    "defaultMessage": "配方 YAML 已复制到剪贴板"
+  },
+  "recipesView.yamlCopiedTitle": {
+    "defaultMessage": "YAML 已复制"
+  },
+  "recipesView.yamlFiles": {
+    "defaultMessage": "YAML 文件"
+  },
+  "resetProviderSection.resetButton": {
+    "defaultMessage": "重置默认模型"
+  },
+  "resources.available": {
+    "defaultMessage": "可用内存"
+  },
+  "resources.critical": {
+    "defaultMessage": "资源紧张"
+  },
+  "resources.disk": {
+    "defaultMessage": "存储空间剩余 / 总量"
+  },
+  "resources.gpu": {
+    "defaultMessage": "GPU"
+  },
+  "resources.gpuFree": {
+    "defaultMessage": "可用 {free} · {load}"
+  },
+  "resources.gpuFreeOnly": {
+    "defaultMessage": "可用 {free}"
+  },
+  "resources.gpuFreeTotal": {
+    "defaultMessage": "可用 {free} / {total} GiB"
+  },
+  "resources.gpuPressure": {
+    "defaultMessage": "GPU {index} 显存紧张 · 可用 {free}"
+  },
+  "resources.normal": {
+    "defaultMessage": "资源充足"
+  },
+  "resources.remaining": {
+    "defaultMessage": "剩余容量"
+  },
+  "resources.stop": {
+    "defaultMessage": "停止建模任务"
+  },
+  "resources.stopFailed": {
+    "defaultMessage": "未能确认停止请求，请检查任务状态后重试。"
+  },
+  "resources.stopping": {
+    "defaultMessage": "已请求停止，等待任务确认。"
+  },
+  "resources.title": {
+    "defaultMessage": "资源状态"
+  },
+  "resources.unavailable": {
+    "defaultMessage": "暂时无法读取资源状态。"
+  },
+  "resources.unknown": {
+    "defaultMessage": "未知"
+  },
+  "resources.used": {
+    "defaultMessage": "已用容量"
+  },
+  "resources.warning": {
+    "defaultMessage": "资源偏低"
+  },
+  "responseStyle.conciseDescription": {
+    "defaultMessage": "工具调用默认折叠，只显示所用工具"
+  },
+  "responseStyle.conciseLabel": {
+    "defaultMessage": "精简"
+  },
+  "responseStyle.detailedDescription": {
+    "defaultMessage": "工具调用默认展开，显示详细信息"
+  },
+  "responseStyle.detailedLabel": {
+    "defaultMessage": "详细"
+  },
+  "scheduleDetailView.actions": {
+    "defaultMessage": "操作"
+  },
+  "scheduleDetailView.cannotModifyRunning": {
+    "defaultMessage": "计划正在运行中，无法触发或修改。"
+  },
+  "scheduleDetailView.completedSession": {
+    "defaultMessage": "定时任务已完成"
+  },
+  "scheduleDetailView.created": {
+    "defaultMessage": "创建于：{date}"
+  },
+  "scheduleDetailView.cronExpression": {
+    "defaultMessage": "Cron 表达式："
+  },
+  "scheduleDetailView.currentSession": {
+    "defaultMessage": "当前会话"
+  },
+  "scheduleDetailView.currentlyRunning": {
+    "defaultMessage": "正在运行"
+  },
+  "scheduleDetailView.editSchedule": {
+    "defaultMessage": "编辑计划"
+  },
+  "scheduleDetailView.errorPrefix": {
+    "defaultMessage": "错误：{error}"
+  },
+  "scheduleDetailView.inspectJobError": {
+    "defaultMessage": "检查任务错误"
+  },
+  "scheduleDetailView.inspectNoInfo": {
+    "defaultMessage": "没有详细信息可用"
+  },
+  "scheduleDetailView.inspectRunningJob": {
+    "defaultMessage": "检查运行中的任务"
+  },
+  "scheduleDetailView.jobCancelled": {
+    "defaultMessage": "任务已取消"
+  },
+  "scheduleDetailView.jobCancelledMsg": {
+    "defaultMessage": "任务在启动时被取消。"
+  },
+  "scheduleDetailView.jobInspection": {
+    "defaultMessage": "任务检查"
+  },
+  "scheduleDetailView.jobKilled": {
+    "defaultMessage": "任务已终止"
+  },
+  "scheduleDetailView.killJobError": {
+    "defaultMessage": "终止任务错误"
+  },
+  "scheduleDetailView.killRunningJob": {
+    "defaultMessage": "终止运行中的任务"
+  },
+  "scheduleDetailView.lastRun": {
+    "defaultMessage": "上次运行："
+  },
+  "scheduleDetailView.loadingSchedule": {
+    "defaultMessage": "正在加载计划…"
+  },
+  "scheduleDetailView.loadingSessions": {
+    "defaultMessage": "正在加载会话…"
+  },
+  "scheduleDetailView.messages": {
+    "defaultMessage": "消息：{count}"
+  },
+  "scheduleDetailView.noScheduleId": {
+    "defaultMessage": "没有指定定时任务，请返回列表。"
+  },
+  "scheduleDetailView.noSessions": {
+    "defaultMessage": "此计划下没有会话。"
+  },
+  "scheduleDetailView.pauseSchedule": {
+    "defaultMessage": "暂停计划"
+  },
+  "scheduleDetailView.pauseUnpauseError": {
+    "defaultMessage": "暂停/取消暂停错误"
+  },
+  "scheduleDetailView.paused": {
+    "defaultMessage": "已暂停"
+  },
+  "scheduleDetailView.pausedMsg": {
+    "defaultMessage": "定时任务已暂停"
+  },
+  "scheduleDetailView.pausedWarning": {
+    "defaultMessage": "此计划已暂停，将不会自动运行。使用“立即运行计划”手动触发，或取消暂停以恢复自动执行。"
+  },
+  "scheduleDetailView.processStarted": {
+    "defaultMessage": "进程已启动："
+  },
+  "scheduleDetailView.recentSessions": {
+    "defaultMessage": "近期会话"
+  },
+  "scheduleDetailView.recipeSource": {
+    "defaultMessage": "配方来源："
+  },
+  "scheduleDetailView.runScheduleError": {
+    "defaultMessage": "运行计划错误"
+  },
+  "scheduleDetailView.runScheduleNow": {
+    "defaultMessage": "立即运行计划"
+  },
+  "scheduleDetailView.scheduleCompleted": {
+    "defaultMessage": "运行已完成"
+  },
+  "scheduleDetailView.scheduleDetails": {
+    "defaultMessage": "定时任务详情"
+  },
+  "scheduleDetailView.scheduleInformation": {
+    "defaultMessage": "定时任务信息"
+  },
+  "scheduleDetailView.scheduleLabel": {
+    "defaultMessage": "计划："
+  },
+  "scheduleDetailView.scheduleNotFound": {
+    "defaultMessage": "未找到计划"
+  },
+  "scheduleDetailView.scheduleNotFoundError": {
+    "defaultMessage": "未找到计划"
+  },
+  "scheduleDetailView.schedulePaused": {
+    "defaultMessage": "计划已暂停"
+  },
+  "scheduleDetailView.scheduleUnpaused": {
+    "defaultMessage": "计划已恢复"
+  },
+  "scheduleDetailView.scheduleUpdated": {
+    "defaultMessage": "计划已更新"
+  },
+  "scheduleDetailView.sessionId": {
+    "defaultMessage": "定时任务会话"
+  },
+  "scheduleDetailView.unpauseSchedule": {
+    "defaultMessage": "恢复计划"
+  },
+  "scheduleDetailView.unpausedMsg": {
+    "defaultMessage": "定时任务已恢复"
+  },
+  "scheduleDetailView.updateScheduleError": {
+    "defaultMessage": "更新计划错误"
+  },
+  "scheduleDetailView.updatedMsg": {
+    "defaultMessage": "定时任务已更新"
+  },
+  "scheduleDetailView.viewingScheduleId": {
+    "defaultMessage": "查看定时任务详情"
+  },
+  "scheduleTask.attempted": {
+    "defaultMessage": "已触发"
+  },
+  "scheduleTask.cancel": {
+    "defaultMessage": "取消"
+  },
+  "scheduleTask.create": {
+    "defaultMessage": "新建定时任务"
+  },
+  "scheduleTask.date": {
+    "defaultMessage": "计划时间"
+  },
+  "scheduleTask.day": {
+    "defaultMessage": "每天"
+  },
+  "scheduleTask.edit": {
+    "defaultMessage": "编辑定时任务"
+  },
+  "scheduleTask.existing": {
+    "defaultMessage": "保留原计划"
+  },
+  "scheduleTask.frequency": {
+    "defaultMessage": "重复频率"
+  },
+  "scheduleTask.hour": {
+    "defaultMessage": "每小时"
+  },
+  "scheduleTask.inheritedContent": {
+    "defaultMessage": "任务内容沿用原设置"
+  },
+  "scheduleTask.invalidRepeat": {
+    "defaultMessage": "请检查循环计划的日期和时间。"
+  },
+  "scheduleTask.invalidTime": {
+    "defaultMessage": "请选择有效的未来时间。"
+  },
+  "scheduleTask.minute": {
+    "defaultMessage": "每分钟"
+  },
+  "scheduleTask.minuteOfHour": {
+    "defaultMessage": "每小时的第几分钟"
+  },
+  "scheduleTask.missed": {
+    "defaultMessage": "已错过"
+  },
+  "scheduleTask.missingPrompt": {
+    "defaultMessage": "请输入需求内容。"
+  },
+  "scheduleTask.mode": {
+    "defaultMessage": "执行方式"
+  },
+  "scheduleTask.month": {
+    "defaultMessage": "每月"
+  },
+  "scheduleTask.monthDay": {
+    "defaultMessage": "日期（日）"
+  },
+  "scheduleTask.monthNumber": {
+    "defaultMessage": "月份"
+  },
+  "scheduleTask.name": {
+    "defaultMessage": "名称（可选）"
+  },
+  "scheduleTask.namePlaceholder": {
+    "defaultMessage": "留空时使用需求内容命名"
+  },
+  "scheduleTask.once": {
+    "defaultMessage": "仅执行一次"
+  },
+  "scheduleTask.prompt": {
+    "defaultMessage": "需求内容"
+  },
+  "scheduleTask.promptPlaceholder": {
+    "defaultMessage": "描述希望完成的事情，例如：整理几何和网格质量报告。"
+  },
+  "scheduleTask.quarter": {
+    "defaultMessage": "每季度"
+  },
+  "scheduleTask.quarterMonth": {
+    "defaultMessage": "季度起始月（1—3）"
+  },
+  "scheduleTask.repeat": {
+    "defaultMessage": "循环执行"
+  },
+  "scheduleTask.save": {
+    "defaultMessage": "保存修改"
+  },
+  "scheduleTask.saving": {
+    "defaultMessage": "正在保存…"
+  },
+  "scheduleTask.submit": {
+    "defaultMessage": "创建任务"
+  },
+  "scheduleTask.time": {
+    "defaultMessage": "执行时间"
+  },
+  "scheduleTask.week": {
+    "defaultMessage": "每周"
+  },
+  "scheduleTask.weekday": {
+    "defaultMessage": "星期"
+  },
+  "scheduleTask.year": {
+    "defaultMessage": "每年"
+  },
+  "scheduleTask.zone": {
+    "defaultMessage": "按本机时区（{zone}）执行，需保持软件运行。错过的单次计划不会自动补跑。"
+  },
+  "schedulesView.confirmDelete": {
+    "defaultMessage": "要删除这个定时任务吗？已有执行记录仍会保留。"
+  },
+  "schedulesView.createSchedule": {
+    "defaultMessage": "新建定时任务"
+  },
+  "schedulesView.description": {
+    "defaultMessage": "描述需求，选择执行时间，让 AI 按计划处理。"
+  },
+  "schedulesView.edit": {
+    "defaultMessage": "编辑"
+  },
+  "schedulesView.errorPrefix": {
+    "defaultMessage": "错误：{error}"
+  },
+  "schedulesView.inspect": {
+    "defaultMessage": "查看状态"
+  },
+  "schedulesView.inspectError": {
+    "defaultMessage": "查看任务状态失败"
+  },
+  "schedulesView.inspectNoInfo": {
+    "defaultMessage": "暂时没有更详细的运行信息"
+  },
+  "schedulesView.jobInspection": {
+    "defaultMessage": "运行状态"
+  },
+  "schedulesView.jobKilled": {
+    "defaultMessage": "任务已停止"
+  },
+  "schedulesView.kill": {
+    "defaultMessage": "停止"
+  },
+  "schedulesView.killError": {
+    "defaultMessage": "停止任务失败"
+  },
+  "schedulesView.lastRun": {
+    "defaultMessage": "上次运行：{date}"
+  },
+  "schedulesView.noSchedules": {
+    "defaultMessage": "还没有定时任务"
+  },
+  "schedulesView.pause": {
+    "defaultMessage": "暂停"
+  },
+  "schedulesView.pauseError": {
+    "defaultMessage": "暂停定时任务失败"
+  },
+  "schedulesView.paused": {
+    "defaultMessage": "已暂停"
+  },
+  "schedulesView.refresh": {
+    "defaultMessage": "刷新"
+  },
+  "schedulesView.refreshing": {
+    "defaultMessage": "正在刷新…"
+  },
+  "schedulesView.resume": {
+    "defaultMessage": "恢复"
+  },
+  "schedulesView.running": {
+    "defaultMessage": "运行中"
+  },
+  "schedulesView.schedulePaused": {
+    "defaultMessage": "定时任务已暂停"
+  },
+  "schedulesView.schedulePausedMsg": {
+    "defaultMessage": "定时任务已暂停"
+  },
+  "schedulesView.scheduleUnpaused": {
+    "defaultMessage": "定时任务已恢复"
+  },
+  "schedulesView.scheduleUnpausedMsg": {
+    "defaultMessage": "定时任务已恢复"
+  },
+  "schedulesView.scheduleUpdated": {
+    "defaultMessage": "定时任务已更新"
+  },
+  "schedulesView.scheduleUpdatedMsg": {
+    "defaultMessage": "定时任务已更新"
+  },
+  "schedulesView.scheduler": {
+    "defaultMessage": "定时任务"
+  },
+  "schedulesView.unnamed": {
+    "defaultMessage": "定时运行任务"
+  },
+  "schedulesView.unpauseError": {
+    "defaultMessage": "恢复定时任务失败"
+  },
+  "searchBar.caseSensitive": {
+    "defaultMessage": "区分大小写"
+  },
+  "searchBar.close": {
+    "defaultMessage": "关闭（{shortcut}）"
+  },
+  "searchBar.next": {
+    "defaultMessage": "下一个（{shortcut}）"
+  },
+  "searchBar.placeholder": {
+    "defaultMessage": "搜索对话…"
+  },
+  "searchBar.previous": {
+    "defaultMessage": "上一个（{shortcut}）"
+  },
+  "secureStorageNotice.defaultMessage": {
+    "defaultMessage": "密钥会安全地存储在离线系统密钥库中"
+  },
+  "secureStorageNotice.fileStorage": {
+    "defaultMessage": "密钥会保存在此应用的本地配置中"
+  },
+  "securityToggle.apiTokenDescription": {
+    "defaultMessage": "分类服务的认证令牌"
+  },
+  "securityToggle.apiTokenOptional": {
+    "defaultMessage": "API 令牌（可选）"
+  },
+  "securityToggle.classificationEndpoint": {
+    "defaultMessage": "分类端点"
+  },
+  "securityToggle.classificationEndpointDescription": {
+    "defaultMessage": "输入你的分类服务的完整 URL"
+  },
+  "securityToggle.commandClassifierActive": {
+    "defaultMessage": "命令分类器已启用（根据环境自动配置）"
+  },
+  "securityToggle.commandEndpointDescription": {
+    "defaultMessage": "输入你的命令注入分类服务的完整 URL"
+  },
+  "securityToggle.commandInjectionDescription": {
+    "defaultMessage": "使用机器学习模型检测恶意 shell 命令"
+  },
+  "securityToggle.detectionModel": {
+    "defaultMessage": "检测模型"
+  },
+  "securityToggle.detectionModelDescription": {
+    "defaultMessage": "选择用于提示注入检测的机器学习模型"
+  },
+  "securityToggle.detectionThreshold": {
+    "defaultMessage": "检测阈值"
+  },
+  "securityToggle.enableCommandInjection": {
+    "defaultMessage": "启用命令注入机器学习检测"
+  },
+  "securityToggle.enablePromptInjection": {
+    "defaultMessage": "启用提示注入检测"
+  },
+  "securityToggle.enablePromptInjectionMl": {
+    "defaultMessage": "启用提示注入机器学习检测"
+  },
+  "securityToggle.mlEndpointDescription": {
+    "defaultMessage": "输入你的机器学习分类服务的完整 URL（含模型标识符）"
+  },
+  "securityToggle.mlTokenDescription": {
+    "defaultMessage": "机器学习服务的认证令牌（例如 HuggingFace token）"
+  },
+  "securityToggle.overrideNotice": {
+    "defaultMessage": "此设置由你的组织管理，无法更改。"
+  },
+  "securityToggle.promptInjectionDescription": {
+    "defaultMessage": "检测并防范潜在的提示注入攻击"
+  },
+  "securityToggle.promptInjectionMlDescription": {
+    "defaultMessage": "使用机器学习模型检测聊天中潜在的提示注入"
+  },
+  "securityToggle.thresholdDescription": {
+    "defaultMessage": "值越高越严格（0.01 = 非常宽松，1.0 = 最严格）"
+  },
+  "securityToggle.warpNotice": {
+    "defaultMessage": "需确保当前网络可访问所配置的分类服务端点。"
+  },
+  "sessionActionsHeader.actionsLabel": {
+    "defaultMessage": "会话操作"
+  },
+  "sessionActionsHeader.cancel": {
+    "defaultMessage": "取消"
+  },
+  "sessionActionsHeader.duplicateFailed": {
+    "defaultMessage": "复制会话失败：{error}"
+  },
+  "sessionActionsHeader.duplicateSession": {
+    "defaultMessage": "复制对话"
+  },
+  "sessionActionsHeader.duplicated": {
+    "defaultMessage": "会话已复制"
+  },
+  "sessionActionsHeader.exportFailed": {
+    "defaultMessage": "导出对话失败：{error}"
+  },
+  "sessionActionsHeader.exportSession": {
+    "defaultMessage": "导出对话"
+  },
+  "sessionActionsHeader.exported": {
+    "defaultMessage": "对话已导出"
+  },
+  "sessionActionsHeader.renameFailed": {
+    "defaultMessage": "重命名会话失败：{error}"
+  },
+  "sessionActionsHeader.renamePlaceholder": {
+    "defaultMessage": "输入会话名称"
+  },
+  "sessionActionsHeader.renameSession": {
+    "defaultMessage": "重命名"
+  },
+  "sessionActionsHeader.renameTitle": {
+    "defaultMessage": "重命名会话"
+  },
+  "sessionActionsHeader.renamed": {
+    "defaultMessage": "会话已重命名"
+  },
+  "sessionActionsHeader.save": {
+    "defaultMessage": "保存"
+  },
+  "sessionActionsHeader.saving": {
+    "defaultMessage": "正在保存..."
+  },
+  "sessionIndicators.error": {
+    "defaultMessage": "会话发生错误"
+  },
+  "sessionIndicators.newActivity": {
+    "defaultMessage": "有新活动"
+  },
+  "sessionIndicators.streaming": {
+    "defaultMessage": "流式传输中"
+  },
+  "sessions.action.archive": {
+    "defaultMessage": "归档会话"
+  },
+  "sessions.action.delete": {
+    "defaultMessage": "删除会话"
+  },
+  "sessions.action.duplicate": {
+    "defaultMessage": "复制会话"
+  },
+  "sessions.action.editName": {
+    "defaultMessage": "编辑会话名称"
+  },
+  "sessions.action.export": {
+    "defaultMessage": "导出会话"
+  },
+  "sessions.action.exportJson": {
+    "defaultMessage": "JSON"
+  },
+  "sessions.action.exportMarkdown": {
+    "defaultMessage": "Markdown"
+  },
+  "sessions.action.openNewWindow": {
+    "defaultMessage": "在新窗口中打开"
+  },
+  "sessions.action.pin": {
+    "defaultMessage": "置顶会话"
+  },
+  "sessions.action.unarchive": {
+    "defaultMessage": "取消归档会话"
+  },
+  "sessions.action.unpin": {
+    "defaultMessage": "取消置顶会话"
+  },
+  "sessions.cancel": {
+    "defaultMessage": "取消"
+  },
+  "sessions.chatHistory": {
+    "defaultMessage": "聊天历史"
+  },
+  "sessions.chatHistoryDesc": {
+    "defaultMessage": "查看并搜索你与 PartiCraft 的过往对话。按 {shortcut} 搜索。"
+  },
+  "sessions.close": {
+    "defaultMessage": "关闭"
+  },
+  "sessions.delete.message": {
+    "defaultMessage": "确定要删除会话“{name}”吗？此操作无法撤销。"
+  },
+  "sessions.delete.title": {
+    "defaultMessage": "删除会话"
+  },
+  "sessions.edit.placeholder": {
+    "defaultMessage": "输入会话描述"
+  },
+  "sessions.edit.title": {
+    "defaultMessage": "编辑会话描述"
+  },
+  "sessions.empty.description": {
+    "defaultMessage": "你的聊天历史将显示在这里"
+  },
+  "sessions.empty.title": {
+    "defaultMessage": "未找到聊天会话"
+  },
+  "sessions.error.loading": {
+    "defaultMessage": "加载会话出错"
+  },
+  "sessions.error.tryAgain": {
+    "defaultMessage": "重试"
+  },
+  "sessions.filter.archived": {
+    "defaultMessage": "已归档"
+  },
+  "sessions.import": {
+    "defaultMessage": "导入会话"
+  },
+  "sessions.loadingMore": {
+    "defaultMessage": "正在加载更多会话…"
+  },
+  "sessions.save": {
+    "defaultMessage": "保存"
+  },
+  "sessions.saving": {
+    "defaultMessage": "保存中…"
+  },
+  "sessions.scheduledJobs": {
+    "defaultMessage": "定时任务"
+  },
+  "sessions.scheduledJobsCount": {
+    "defaultMessage": "{count} 个定时任务"
+  },
+  "sessions.search.noResults": {
+    "defaultMessage": "未找到匹配的会话"
+  },
+  "sessions.search.noResultsDesc": {
+    "defaultMessage": "尝试调整搜索关键词"
+  },
+  "sessions.searchAction": {
+    "defaultMessage": "搜索历史"
+  },
+  "sessions.searchPlaceholder": {
+    "defaultMessage": "搜索历史…"
+  },
+  "sessions.toast.copied": {
+    "defaultMessage": "已复制到剪贴板"
+  },
+  "sessions.toast.deleteFailed": {
+    "defaultMessage": "删除会话“{name}”失败：{error}"
+  },
+  "sessions.toast.deleted": {
+    "defaultMessage": "会话删除成功"
+  },
+  "sessions.toast.duplicateFailed": {
+    "defaultMessage": "复制会话失败：{error}"
+  },
+  "sessions.toast.duplicated": {
+    "defaultMessage": "会话“{name}”复制成功"
+  },
+  "sessions.toast.exportFailed": {
+    "defaultMessage": "导出会话失败：{error}"
+  },
+  "sessions.toast.exported": {
+    "defaultMessage": "会话导出成功"
+  },
+  "sessions.toast.importFailed": {
+    "defaultMessage": "导入会话失败：{error}"
+  },
+  "sessions.toast.imported": {
+    "defaultMessage": "会话导入成功"
+  },
+  "sessions.toast.updateFailed": {
+    "defaultMessage": "更新会话描述失败：{error}"
+  },
+  "sessions.toast.updated": {
+    "defaultMessage": "会话描述更新成功"
+  },
+  "settings.agentLoop.description": {
+    "defaultMessage": "使用基于操作的代理循环。关闭后将使用旧版循环。"
+  },
+  "settings.agentLoop.operations.contextCompaction.description": {
+    "defaultMessage": "达到所设上下文占比时，向模型发送的请求会折叠较早的工具结果。会话历史仍保留。"
+  },
+  "settings.agentLoop.operations.contextCompaction.title": {
+    "defaultMessage": "上下文压缩"
+  },
+  "settings.agentLoop.operations.enable": {
+    "defaultMessage": "启用{operation}"
+  },
+  "settings.agentLoop.operations.heading": {
+    "defaultMessage": "可配置操作"
+  },
+  "settings.agentLoop.operations.maxTurns.description": {
+    "defaultMessage": "停止自主工作，并在继续前询问用户。"
+  },
+  "settings.agentLoop.operations.maxTurns.title": {
+    "defaultMessage": "最大轮次"
+  },
+  "settings.agentLoop.operations.slashCommands.description": {
+    "defaultMessage": "识别 /compact、/skills 和配方快捷方式等命令。"
+  },
+  "settings.agentLoop.operations.slashCommands.title": {
+    "defaultMessage": "斜杠命令"
+  },
+  "settings.agentLoop.operations.threshold.label": {
+    "defaultMessage": "阈值 %"
+  },
+  "settings.agentLoop.operations.tokenBudgetAlert.description": {
+    "defaultMessage": "单轮未缓存输入 Token 达到阈值时在对话内询问“是否继续？”。关闭后全程不弹窗不中断。"
+  },
+  "settings.agentLoop.operations.tokenBudgetAlert.thresholdLabel": {
+    "defaultMessage": "触发阈值 (Tokens)"
+  },
+  "settings.agentLoop.operations.tokenBudgetAlert.title": {
+    "defaultMessage": "Token 消耗超限提醒"
+  },
+  "settings.agentLoop.operations.toolPairCompaction.description": {
+    "defaultMessage": "汇总较早的工具调用和结果，减少后续对话的上下文用量。"
+  },
+  "settings.agentLoop.operations.toolPairCompaction.title": {
+    "defaultMessage": "工具对压缩"
+  },
+  "settings.agentLoop.operations.turns.label": {
+    "defaultMessage": "轮次"
+  },
+  "settings.agentLoop.title": {
+    "defaultMessage": "代理循环"
+  },
+  "settings.appearance.accent.title": {
+    "defaultMessage": "主题强调色"
+  },
+  "settings.appearance.contrast": {
+    "defaultMessage": "对比度"
+  },
+  "settings.appearance.layout.title": {
+    "defaultMessage": "布局"
+  },
+  "settings.appearance.resetContrast": {
+    "defaultMessage": "重置对比度"
+  },
+  "settings.appearance.surfaceRadius.compact": {
+    "defaultMessage": "紧凑锐利（6px）"
+  },
+  "settings.appearance.surfaceRadius.soft": {
+    "defaultMessage": "柔和悬浮（18px）"
+  },
+  "settings.appearance.surfaceRadius.standard": {
+    "defaultMessage": "标准圆角（12px）"
+  },
+  "settings.appearance.surfaceRadius.title": {
+    "defaultMessage": "窗口与圆角风格"
+  },
+  "settings.close": {
+    "defaultMessage": "关闭"
+  },
+  "settings.display.chatWidth.centered": {
+    "defaultMessage": "居中"
+  },
+  "settings.display.chatWidth.fluid": {
+    "defaultMessage": "铺满"
+  },
+  "settings.display.chatWidth.title": {
+    "defaultMessage": "对话阅读栏宽"
+  },
+  "settings.display.codeFont.title": {
+    "defaultMessage": "等宽字体"
+  },
+  "settings.display.codeLigatures.title": {
+    "defaultMessage": "代码连字"
+  },
+  "settings.display.reduceMotion.title": {
+    "defaultMessage": "减弱动态效果"
+  },
+  "settings.display.transparentSidebar.title": {
+    "defaultMessage": "透明侧栏"
+  },
+  "settings.display.uiDensity.comfortable": {
+    "defaultMessage": "宽松"
+  },
+  "settings.display.uiDensity.compact": {
+    "defaultMessage": "紧凑"
+  },
+  "settings.display.uiDensity.default": {
+    "defaultMessage": "默认"
+  },
+  "settings.display.uiDensity.title": {
+    "defaultMessage": "界面信息密度"
+  },
+  "settings.display.uiZoom.title": {
+    "defaultMessage": "全局界面缩放"
+  },
+  "settings.general.aboutSupport.title": {
+    "defaultMessage": "关于与支持"
+  },
+  "settings.general.languageRegion.title": {
+    "defaultMessage": "语言与地区"
+  },
+  "settings.general.notificationsSound.title": {
+    "defaultMessage": "通知与提示音"
+  },
+  "settings.general.systemPolicy.title": {
+    "defaultMessage": "系统与运行策略"
+  },
+  "settings.help.reportBug": {
+    "defaultMessage": "打开诊断日志"
+  },
+  "settings.help.requestFeature": {
+    "defaultMessage": "使用帮助"
+  },
+  "settings.language.english": {
+    "defaultMessage": "英语"
+  },
+  "settings.language.french": {
+    "defaultMessage": "法语"
+  },
+  "settings.language.german": {
+    "defaultMessage": "德语"
+  },
+  "settings.language.hindi": {
+    "defaultMessage": "印地语"
+  },
+  "settings.language.indonesian": {
+    "defaultMessage": "印度尼西亚语"
+  },
+  "settings.language.italian": {
+    "defaultMessage": "意大利语"
+  },
+  "settings.language.japanese": {
+    "defaultMessage": "日语"
+  },
+  "settings.language.korean": {
+    "defaultMessage": "韩语"
+  },
+  "settings.language.malay": {
+    "defaultMessage": "马来语"
+  },
+  "settings.language.portuguese": {
+    "defaultMessage": "葡萄牙语"
+  },
+  "settings.language.russian": {
+    "defaultMessage": "俄语"
+  },
+  "settings.language.spanish": {
+    "defaultMessage": "西班牙语"
+  },
+  "settings.language.systemDefault": {
+    "defaultMessage": "系统默认"
+  },
+  "settings.language.title": {
+    "defaultMessage": "语言"
+  },
+  "settings.language.turkish": {
+    "defaultMessage": "土耳其语"
+  },
+  "settings.language.vietnamese": {
+    "defaultMessage": "越南语"
+  },
+  "settings.language.zhCN": {
+    "defaultMessage": "简体中文"
+  },
+  "settings.language.zhTW": {
+    "defaultMessage": "中文（繁体）"
+  },
+  "settings.menuBarIcon.description": {
+    "defaultMessage": "在菜单栏显示 PartiCraft"
+  },
+  "settings.menuBarIcon.title": {
+    "defaultMessage": "菜单栏图标"
+  },
+  "settings.notifications.completionSound.always": {
+    "defaultMessage": "总是"
+  },
+  "settings.notifications.completionSound.backgroundOnly": {
+    "defaultMessage": "仅后台"
+  },
+  "settings.notifications.completionSound.description": {
+    "defaultMessage": "回合结束或求解作业完成时播放轻柔短音。"
+  },
+  "settings.notifications.completionSound.off": {
+    "defaultMessage": "关闭"
+  },
+  "settings.notifications.completionSound.preview": {
+    "defaultMessage": "试听"
+  },
+  "settings.notifications.completionSound.title": {
+    "defaultMessage": "完工提示音"
+  },
+  "settings.notifications.configGuide": {
+    "defaultMessage": "配置指南"
+  },
+  "settings.notifications.description": {
+    "defaultMessage": "通知由你的操作系统管理 - {link}"
+  },
+  "settings.notifications.modal.title": {
+    "defaultMessage": "如何启用通知"
+  },
+  "settings.notifications.modal.winInstructions": {
+    "defaultMessage": "在 Windows 上启用通知："
+  },
+  "settings.notifications.modal.winStep1": {
+    "defaultMessage": "打开设置"
+  },
+  "settings.notifications.modal.winStep2": {
+    "defaultMessage": "前往 系统 > 通知"
+  },
+  "settings.notifications.modal.winStep3": {
+    "defaultMessage": "在应用列表中找到并选择 PartiCraft"
+  },
+  "settings.notifications.modal.winStep4": {
+    "defaultMessage": "开启通知并按需调整设置"
+  },
+  "settings.notifications.openSettings": {
+    "defaultMessage": "打开设置"
+  },
+  "settings.notifications.task.description": {
+    "defaultMessage": "窗口在后台时，PartiCraft 完成任务后通知你"
+  },
+  "settings.notifications.task.title": {
+    "defaultMessage": "任务完成通知"
+  },
+  "settings.notifications.title": {
+    "defaultMessage": "通知"
+  },
+  "settings.notifications.toastDuration.3s": {
+    "defaultMessage": "3 秒"
+  },
+  "settings.notifications.toastDuration.5s": {
+    "defaultMessage": "5 秒"
+  },
+  "settings.notifications.toastDuration.description": {
+    "defaultMessage": "控制状态提示条自动收起的停留时间。"
+  },
+  "settings.notifications.toastDuration.manual": {
+    "defaultMessage": "手动关闭"
+  },
+  "settings.notifications.toastDuration.title": {
+    "defaultMessage": "右上角提示停留时长"
+  },
+  "settings.notifications.toastQuiet.description": {
+    "defaultMessage": "仅显示错误与作业完成通知，静默常规次要成功提示。"
+  },
+  "settings.notifications.toastQuiet.title": {
+    "defaultMessage": "提示免打扰模式"
+  },
+  "settings.preventSleep.description": {
+    "defaultMessage": "PartiCraft 运行任务期间保持电脑不休眠（屏幕仍可锁定）"
+  },
+  "settings.preventSleep.title": {
+    "defaultMessage": "阻止休眠"
+  },
+  "settings.theme.title": {
+    "defaultMessage": "主题"
+  },
+  "settings.typography.preview": {
+    "defaultMessage": "网格预览"
+  },
+  "settings.typography.search": {
+    "defaultMessage": "搜索字体"
+  },
+  "settings.typography.size": {
+    "defaultMessage": "字号"
+  },
+  "settings.typography.system": {
+    "defaultMessage": "系统默认"
+  },
+  "settings.typography.title": {
+    "defaultMessage": "字体排版"
+  },
+  "settings.typography.ui": {
+    "defaultMessage": "界面字体"
+  },
+  "settingsView.tabAppearance": {
+    "defaultMessage": "外观"
+  },
+  "settingsView.tabChat": {
+    "defaultMessage": "对话与智能体"
+  },
+  "settingsView.tabCompute": {
+    "defaultMessage": "计算环境"
+  },
+  "settingsView.tabGeneral": {
+    "defaultMessage": "通用"
+  },
+  "settingsView.tabKeyboard": {
+    "defaultMessage": "快捷键"
+  },
+  "settingsView.tabLocalInference": {
+    "defaultMessage": "本地推理"
+  },
+  "settingsView.tabModels": {
+    "defaultMessage": "模型与服务"
+  },
+  "settingsView.title": {
+    "defaultMessage": "设置"
+  },
+  "shortcutRecorder.cancel": {
+    "defaultMessage": "取消"
+  },
+  "shortcutRecorder.clickToRecord": {
+    "defaultMessage": "点击录制…"
+  },
+  "shortcutRecorder.conflictWarning": {
+    "defaultMessage": "此快捷键已被 {label} 使用。保存将把它重新分配给此操作。"
+  },
+  "shortcutRecorder.pressShortcut": {
+    "defaultMessage": "按下快捷键…"
+  },
+  "shortcutRecorder.save": {
+    "defaultMessage": "保存"
+  },
+  "skillsView.addSkill": {
+    "defaultMessage": "添加技能"
+  },
+  "skillsView.adjustSearchTerms": {
+    "defaultMessage": "尝试调整搜索关键词"
+  },
+  "skillsView.comingSoon": {
+    "defaultMessage": "即将推出"
+  },
+  "skillsView.errorLoadingSkills": {
+    "defaultMessage": "加载技能出错"
+  },
+  "skillsView.noMatchingSkills": {
+    "defaultMessage": "未找到匹配的技能"
+  },
+  "skillsView.noSkillsDescription": {
+    "defaultMessage": "PartiCraft 从受支持的项目和用户目录读取 SKILL.md 技能文件。"
+  },
+  "skillsView.noSkillsInstalled": {
+    "defaultMessage": "未安装任何技能"
+  },
+  "skillsView.searchSkillsPlaceholder": {
+    "defaultMessage": "搜索技能…"
+  },
+  "skillsView.skillsDescription": {
+    "defaultMessage": "查看已安装的用于扩展 PartiCraft 能力的技能。按 {shortcut} 搜索。"
+  },
+  "skillsView.skillsTitle": {
+    "defaultMessage": "技能"
+  },
+  "skillsView.tryAgain": {
+    "defaultMessage": "重试"
+  },
+  "smartRouting.adjustDepth": {
+    "defaultMessage": "调整分析深度"
+  },
+  "smartRouting.analysisReason": {
+    "defaultMessage": "需要进一步分析"
+  },
+  "smartRouting.analyze": {
+    "defaultMessage": "低"
+  },
+  "smartRouting.applied": {
+    "defaultMessage": "思考深度更新"
+  },
+  "smartRouting.awaitingHandoff": {
+    "defaultMessage": "已申请，等待当前操作结束后交接。"
+  },
+  "smartRouting.constraintsReason": {
+    "defaultMessage": "任务约束较复杂"
+  },
+  "smartRouting.current": {
+    "defaultMessage": "当前使用 {model}"
+  },
+  "smartRouting.deep": {
+    "defaultMessage": "高"
+  },
+  "smartRouting.description": {
+    "defaultMessage": "根据任务调整模型和思考深度。"
+  },
+  "smartRouting.displayName": {
+    "defaultMessage": "Prism"
+  },
+  "smartRouting.geometryReason": {
+    "defaultMessage": "需要复核几何结果"
+  },
+  "smartRouting.handoffChecks": {
+    "defaultMessage": "复核"
+  },
+  "smartRouting.handoffConstraints": {
+    "defaultMessage": "约束"
+  },
+  "smartRouting.handoffExecution": {
+    "defaultMessage": "交接执行方案"
+  },
+  "smartRouting.handoffSource": {
+    "defaultMessage": "依据"
+  },
+  "smartRouting.handoffSteps": {
+    "defaultMessage": "步骤"
+  },
+  "smartRouting.handoffUnconfirmed": {
+    "defaultMessage": "尚未确认交接结果。"
+  },
+  "smartRouting.imageDelegation": {
+    "defaultMessage": "Flash 读取图片细节，当前模型负责分析。"
+  },
+  "smartRouting.manual": {
+    "defaultMessage": "固定模型"
+  },
+  "smartRouting.modeDescription": {
+    "defaultMessage": "智能模式 · 根据任务自动调整模型和思考深度。"
+  },
+  "smartRouting.pickerDescription": {
+    "defaultMessage": "使用智能模式，或选择固定模型。"
+  },
+  "smartRouting.quick": {
+    "defaultMessage": "关闭"
+  },
+  "smartRouting.ready": {
+    "defaultMessage": "就绪"
+  },
+  "smartRouting.refine": {
+    "defaultMessage": "中"
+  },
+  "smartRouting.requested": {
+    "defaultMessage": "已申请"
+  },
+  "smartRouting.selectionFailed": {
+    "defaultMessage": "未能应用选择，请重试或检查服务配置。"
+  },
+  "smartRouting.smart": {
+    "defaultMessage": "智能"
+  },
+  "softDatePicker.clear": {
+    "defaultMessage": "清除"
+  },
+  "softDatePicker.clearDate": {
+    "defaultMessage": "清空日期"
+  },
+  "softDatePicker.last7Days": {
+    "defaultMessage": "近7天"
+  },
+  "softDatePicker.nextMonth": {
+    "defaultMessage": "下个月"
+  },
+  "softDatePicker.previousMonth": {
+    "defaultMessage": "上个月"
+  },
+  "softDatePicker.today": {
+    "defaultMessage": "今天"
+  },
+  "spellcheckToggle.description": {
+    "defaultMessage": "检查聊天输入框中的拼写。需要重启才能生效。"
+  },
+  "spellcheckToggle.title": {
+    "defaultMessage": "启用拼写检查"
+  },
+  "standaloneAppView.failedToLoad": {
+    "defaultMessage": "加载应用失败"
+  },
+  "standaloneAppView.initializing": {
+    "defaultMessage": "正在初始化应用…"
+  },
+  "standaloneAppView.missingParams": {
+    "defaultMessage": "缺少必需参数"
+  },
+  "stringUtils.configuredProvider": {
+    "defaultMessage": "{name} 提供商已配置"
+  },
+  "subRecipeEditor.addExisting": {
+    "defaultMessage": "添加已有"
+  },
+  "subRecipeEditor.createNew": {
+    "defaultMessage": "创建新子配方"
+  },
+  "subRecipeEditor.deleteSubrecipe": {
+    "defaultMessage": "删除子配方 {name}"
+  },
+  "subRecipeEditor.description": {
+    "defaultMessage": "子配方是可在执行过程中作为工具调用的配方。它们支持多步工作流和可复用组件。"
+  },
+  "subRecipeEditor.duplicateName": {
+    "defaultMessage": "名称重复"
+  },
+  "subRecipeEditor.duplicateNameMsg": {
+    "defaultMessage": "已存在名为“{name}”的子配方，请使用唯一名称。"
+  },
+  "subRecipeEditor.editSubrecipe": {
+    "defaultMessage": "编辑子配方 {name}"
+  },
+  "subRecipeEditor.label": {
+    "defaultMessage": "子配方"
+  },
+  "subRecipeEditor.preconfiguredValues": {
+    "defaultMessage": "预设参数值："
+  },
+  "subRecipeEditor.sequential": {
+    "defaultMessage": "按顺序"
+  },
+  "subRecipeModal.addTitle": {
+    "defaultMessage": "添加子配方"
+  },
+  "subRecipeModal.apply": {
+    "defaultMessage": "应用"
+  },
+  "subRecipeModal.browse": {
+    "defaultMessage": "浏览"
+  },
+  "subRecipeModal.cancel": {
+    "defaultMessage": "取消"
+  },
+  "subRecipeModal.closeModal": {
+    "defaultMessage": "关闭子配方弹窗"
+  },
+  "subRecipeModal.configureTitle": {
+    "defaultMessage": "配置子配方"
+  },
+  "subRecipeModal.descriptionLabel": {
+    "defaultMessage": "描述"
+  },
+  "subRecipeModal.descriptionPlaceholder": {
+    "defaultMessage": "此子配方功能的可选描述…"
+  },
+  "subRecipeModal.invalidFile": {
+    "defaultMessage": "文件无效"
+  },
+  "subRecipeModal.invalidFileMsg": {
+    "defaultMessage": "请选择 YAML 文件（.yaml 或 .yml）。"
+  },
+  "subRecipeModal.nameHint": {
+    "defaultMessage": "用于生成工具名的唯一标识符"
+  },
+  "subRecipeModal.nameLabel": {
+    "defaultMessage": "名称"
+  },
+  "subRecipeModal.namePlaceholder": {
+    "defaultMessage": "例如：security_scan"
+  },
+  "subRecipeModal.pathHint": {
+    "defaultMessage": "浏览现有配方文件，或手动输入路径"
+  },
+  "subRecipeModal.pathLabel": {
+    "defaultMessage": "路径"
+  },
+  "subRecipeModal.pathPlaceholder": {
+    "defaultMessage": "例如：./subrecipes/security-analysis.yaml"
+  },
+  "subRecipeModal.preconfiguredValues": {
+    "defaultMessage": "预设参数值"
+  },
+  "subRecipeModal.preconfiguredValuesHint": {
+    "defaultMessage": "始终传给子配方的可选参数值"
+  },
+  "subRecipeModal.sequentialHint": {
+    "defaultMessage": "（强制多个子配方实例按顺序执行）"
+  },
+  "subRecipeModal.sequentialLabel": {
+    "defaultMessage": "重复调用时按顺序执行"
+  },
+  "subRecipeModal.subtitle": {
+    "defaultMessage": "配置一个可在配方执行过程中作为工具调用的子配方"
+  },
+  "switchModelModal.addModels": {
+    "defaultMessage": "添加更多模型"
+  },
+  "switchModelModal.availableDescription": {
+    "defaultMessage": "选择一个可用模型。"
+  },
+  "switchModelModal.currentModel": {
+    "defaultMessage": "当前模型"
+  },
+  "switchModelModal.depthMax": {
+    "defaultMessage": "最高"
+  },
+  "switchModelModal.depthOff": {
+    "defaultMessage": "关闭"
+  },
+  "switchModelModal.loadFailed": {
+    "defaultMessage": "模型列表暂时无法加载。"
+  },
+  "switchModelModal.loadingModels": {
+    "defaultMessage": "正在加载模型…"
+  },
+  "switchModelModal.noAvailableModels": {
+    "defaultMessage": "暂无可用模型，请在设置中配置供应商或下载本地模型。"
+  },
+  "switchModelModal.refreshModels": {
+    "defaultMessage": "刷新模型列表"
+  },
+  "switchModelModal.retry": {
+    "defaultMessage": "重试"
+  },
+  "switchModelModal.thinkingEffort": {
+    "defaultMessage": "思考深度"
+  },
+  "switchModelModal.title": {
+    "defaultMessage": "切换模型"
+  },
+  "themeSelector.dark": {
+    "defaultMessage": "深色"
+  },
+  "themeSelector.light": {
+    "defaultMessage": "浅色"
+  },
+  "themeSelector.paper": {
+    "defaultMessage": "暖纸"
+  },
+  "themeSelector.slate": {
+    "defaultMessage": "深灰"
+  },
+  "themeSelector.system": {
+    "defaultMessage": "系统"
+  },
+  "themeSelector.theme": {
+    "defaultMessage": "主题"
+  },
+  "tokenUsage.all": {
+    "defaultMessage": "全部供应商"
+  },
+  "tokenUsage.day": {
+    "defaultMessage": "天"
+  },
+  "tokenUsage.earlier": {
+    "defaultMessage": "上一时段"
+  },
+  "tokenUsage.empty": {
+    "defaultMessage": "这个时段暂无用量记录"
+  },
+  "tokenUsage.fiveHours": {
+    "defaultMessage": "5 小时额度"
+  },
+  "tokenUsage.hour": {
+    "defaultMessage": "小时"
+  },
+  "tokenUsage.later": {
+    "defaultMessage": "下一时段"
+  },
+  "tokenUsage.loading": {
+    "defaultMessage": "正在读取 Token 用量…"
+  },
+  "tokenUsage.month": {
+    "defaultMessage": "月"
+  },
+  "tokenUsage.noRecord": {
+    "defaultMessage": "暂无用量记录"
+  },
+  "tokenUsage.period": {
+    "defaultMessage": "统计粒度"
+  },
+  "tokenUsage.point": {
+    "defaultMessage": "查看时间区间用量"
+  },
+  "tokenUsage.provider": {
+    "defaultMessage": "供应商"
+  },
+  "tokenUsage.reset": {
+    "defaultMessage": "{time} 重置"
+  },
+  "tokenUsage.title": {
+    "defaultMessage": "Token 用量"
+  },
+  "tokenUsage.total": {
+    "defaultMessage": "{count} 个 token"
+  },
+  "tokenUsage.unavailable": {
+    "defaultMessage": "暂时无法读取 Token 用量"
+  },
+  "tokenUsage.unknownProvider": {
+    "defaultMessage": "未知供应商"
+  },
+  "tokenUsage.week": {
+    "defaultMessage": "周额度"
+  },
+  "toolApprovalButtons.allowOnce": {
+    "defaultMessage": "仅此次允许"
+  },
+  "toolApprovalButtons.allowedOnce": {
+    "defaultMessage": "已单次允许"
+  },
+  "toolApprovalButtons.alwaysAllow": {
+    "defaultMessage": "始终允许"
+  },
+  "toolApprovalButtons.alwaysAllowed": {
+    "defaultMessage": "已设为始终允许"
+  },
+  "toolApprovalButtons.cancelled": {
+    "defaultMessage": "已取消"
+  },
+  "toolApprovalButtons.denied": {
+    "defaultMessage": "已拒绝"
+  },
+  "toolApprovalButtons.deniedOnce": {
+    "defaultMessage": "已单次拒绝"
+  },
+  "toolApprovalButtons.deny": {
+    "defaultMessage": "拒绝"
+  },
+  "toolApprovalButtons.staleApprovalRequest": {
+    "defaultMessage": "此审批请求已失效。"
+  },
+  "toolApprovalButtons.tokenBudget.continue": {
+    "defaultMessage": "继续"
+  },
+  "toolApprovalButtons.tokenBudget.continued": {
+    "defaultMessage": "已选择继续"
+  },
+  "toolApprovalButtons.tokenBudget.muteSession": {
+    "defaultMessage": "本对话不再提示"
+  },
+  "toolApprovalButtons.tokenBudget.mutedSession": {
+    "defaultMessage": "本对话不再提示"
+  },
+  "toolApprovalButtons.tokenBudget.pauseAndSummarize": {
+    "defaultMessage": "暂停并汇总"
+  },
+  "toolApprovalButtons.tokenBudget.pausedAndSummarized": {
+    "defaultMessage": "已暂停并汇总"
+  },
+  "toolAudioResult.label": {
+    "defaultMessage": "音频结果"
+  },
+  "toolAudioResult.unavailable": {
+    "defaultMessage": "这段音频无法播放。"
+  },
+  "toolCallWithResponse.activity.browse": {
+    "defaultMessage": "浏览项目文件"
+  },
+  "toolCallWithResponse.activity.cancel": {
+    "defaultMessage": "取消计算"
+  },
+  "toolCallWithResponse.activity.capabilities": {
+    "defaultMessage": "查看仿真能力"
+  },
+  "toolCallWithResponse.activity.capture": {
+    "defaultMessage": "截取画面"
+  },
+  "toolCallWithResponse.activity.decision": {
+    "defaultMessage": "请求确认"
+  },
+  "toolCallWithResponse.activity.delegate": {
+    "defaultMessage": "执行协作任务"
+  },
+  "toolCallWithResponse.activity.document": {
+    "defaultMessage": "处理文档"
+  },
+  "toolCallWithResponse.activity.editFile": {
+    "defaultMessage": "更新文件"
+  },
+  "toolCallWithResponse.activity.inspect": {
+    "defaultMessage": "检查当前几何"
+  },
+  "toolCallWithResponse.activity.intent": {
+    "defaultMessage": "记录任务意图"
+  },
+  "toolCallWithResponse.activity.interact": {
+    "defaultMessage": "操作应用"
+  },
+  "toolCallWithResponse.activity.interfaceDocumentation": {
+    "defaultMessage": "读取接口说明"
+  },
+  "toolCallWithResponse.activity.load": {
+    "defaultMessage": "读取资源"
+  },
+  "toolCallWithResponse.activity.outputReady": {
+    "defaultMessage": "整理回复"
+  },
+  "toolCallWithResponse.activity.readFile": {
+    "defaultMessage": "读取文件"
+  },
+  "toolCallWithResponse.activity.recall": {
+    "defaultMessage": "读取已保存的上下文"
+  },
+  "toolCallWithResponse.activity.remember": {
+    "defaultMessage": "保存上下文"
+  },
+  "toolCallWithResponse.activity.script": {
+    "defaultMessage": "运行项目脚本"
+  },
+  "toolCallWithResponse.activity.search": {
+    "defaultMessage": "搜索资料"
+  },
+  "toolCallWithResponse.activity.sheet": {
+    "defaultMessage": "处理表格"
+  },
+  "toolCallWithResponse.activity.tool": {
+    "defaultMessage": "使用工具"
+  },
+  "toolCallWithResponse.activity.validate": {
+    "defaultMessage": "校验仿真输入"
+  },
+  "toolCallWithResponse.activity.writeFile": {
+    "defaultMessage": "创建文件"
+  },
+  "toolCallWithResponse.activityCount": {
+    "defaultMessage": "活动（{count}）"
+  },
+  "toolCallWithResponse.cancelledWithoutResult": {
+    "defaultMessage": "操作已取消，尚未收到执行结果。"
+  },
+  "toolCallWithResponse.code": {
+    "defaultMessage": "代码"
+  },
+  "toolCallWithResponse.incompleteResult": {
+    "defaultMessage": "工具返回的结果不完整。"
+  },
+  "toolCallWithResponse.invalidRequest": {
+    "defaultMessage": "工具请求不完整或无效。"
+  },
+  "toolCallWithResponse.loadingSpinner": {
+    "defaultMessage": "加载转圈"
+  },
+  "toolCallWithResponse.logs": {
+    "defaultMessage": "日志"
+  },
+  "toolCallWithResponse.missingResult": {
+    "defaultMessage": "未收到执行结果。"
+  },
+  "toolCallWithResponse.output": {
+    "defaultMessage": "输出"
+  },
+  "toolCallWithResponse.structuredOutput": {
+    "defaultMessage": "结构化结果"
+  },
+  "toolCallWithResponse.toolDetails": {
+    "defaultMessage": "工具详情"
+  },
+  "toolCallWithResponse.toolResultAlt": {
+    "defaultMessage": "工具结果"
+  },
+  "toolCallWithResponse.viewSubagentSession": {
+    "defaultMessage": "查看子 agent 会话"
+  },
+  "toolConfirmation.allowToolCallWithName": {
+    "defaultMessage": "允许 {toolName} 吗？"
+  },
+  "toolConfirmation.assistantWouldLikeToCallWithName": {
+    "defaultMessage": "PartiCraft 想调用 {toolName}，允许吗？"
+  },
+  "toolConfirmation.tokenBudgetAlertTitle": {
+    "defaultMessage": "Token 消耗提醒"
+  },
+  "toolConfirmation.tokenBudgetThresholdLabel": {
+    "defaultMessage": "提醒阈值"
+  },
+  "toolConfirmation.tokenBudgetTurnUsageLabel": {
+    "defaultMessage": "本轮未缓存输入"
+  },
+  "turnDeliverables.collapseFiles": {
+    "defaultMessage": "收起文件列表"
+  },
+  "turnDeliverables.failedToOpen": {
+    "defaultMessage": "无法打开交付文件位置"
+  },
+  "turnDeliverables.fileUnavailable": {
+    "defaultMessage": "该文件不存在或不属于当前会话。"
+  },
+  "turnDeliverables.generatedFiles": {
+    "defaultMessage": "已生成 {count} 个文件"
+  },
+  "turnDeliverables.openFolder": {
+    "defaultMessage": "打开目录"
+  },
+  "turnDeliverables.previewImage": {
+    "defaultMessage": "预览图片"
+  },
+  "turnDeliverables.revealInFolder": {
+    "defaultMessage": "在文件夹中显示"
+  },
+  "turnDeliverables.showMoreFiles": {
+    "defaultMessage": "展开其余 {count} 个文件"
+  },
+  "turnDeliverables.title": {
+    "defaultMessage": "交付文件"
+  },
+  "turnDeliverables.viewModel": {
+    "defaultMessage": "查看模型"
+  },
+  "userMessage.cancel": {
+    "defaultMessage": "取消"
+  },
+  "userMessage.cancelAriaLabel": {
+    "defaultMessage": "取消编辑"
+  },
+  "userMessage.editAriaLabel": {
+    "defaultMessage": "编辑消息内容"
+  },
+  "userMessage.editButton": {
+    "defaultMessage": "编辑"
+  },
+  "userMessage.editImagesHeading": {
+    "defaultMessage": "已附加的图片："
+  },
+  "userMessage.editInPlace": {
+    "defaultMessage": "原地编辑"
+  },
+  "userMessage.editInPlaceAriaLabel": {
+    "defaultMessage": "原地编辑消息"
+  },
+  "userMessage.editInPlaceTitle": {
+    "defaultMessage": "更新此会话中的消息"
+  },
+  "userMessage.editMessageAriaLabel": {
+    "defaultMessage": "编辑消息：{preview}"
+  },
+  "userMessage.editMessageTitle": {
+    "defaultMessage": "编辑并重发"
+  },
+  "userMessage.editPlaceholder": {
+    "defaultMessage": "编辑你的消息…"
+  },
+  "userMessage.emptyError": {
+    "defaultMessage": "消息不能为空"
+  },
+  "userMessage.forkSession": {
+    "defaultMessage": "分叉会话"
+  },
+  "userMessage.forkSessionAriaLabel": {
+    "defaultMessage": "用编辑过的消息分叉会话"
+  },
+  "userMessage.forkSessionTitle": {
+    "defaultMessage": "用编辑过的消息创建新会话"
+  },
+  "userMessage.removeImageFromEdit": {
+    "defaultMessage": "从消息中移除图片"
+  },
+  "userMessage.steerAccepted": {
+    "defaultMessage": "已接收，待当前操作可安全切换时应用"
+  },
+  "userMessage.steerApplied": {
+    "defaultMessage": "已应用到本轮"
+  },
+  "userMessage.steerNotApplied": {
+    "defaultMessage": "本轮结束，指令未应用"
+  },
+  "windowMenu.close": {
+    "defaultMessage": "关闭"
+  },
+  "windowMenu.file": {
+    "defaultMessage": "文件"
+  },
+  "windowMenu.help": {
+    "defaultMessage": "帮助"
+  },
+  "windowMenu.maximize": {
+    "defaultMessage": "最大化"
+  },
+  "windowMenu.minimize": {
+    "defaultMessage": "最小化"
+  },
+  "windowMenu.view": {
+    "defaultMessage": "查看"
+  },
+  "windowMenu.window": {
+    "defaultMessage": "窗口"
+  },
+  "workActivity.analyzing": {
+    "defaultMessage": "正在理解你的要求…"
+  },
+  "workActivity.contextUpdated": {
+    "defaultMessage": "对话上下文已更新"
+  },
+  "workActivity.earlier": {
+    "defaultMessage": "查看更早记录"
+  },
+  "workActivity.earlierFailures": {
+    "defaultMessage": "查看更早的失败操作（{count}）"
+  },
+  "workActivity.errors": {
+    "defaultMessage": "{count} 次操作失败 · 展开查看详情"
+  },
+  "workActivity.history": {
+    "defaultMessage": "工作记录"
+  },
+  "workActivity.inProgress": {
+    "defaultMessage": "让我想一下"
+  },
+  "workActivity.incomplete": {
+    "defaultMessage": "{count} 项操作尚无确认结果"
+  },
+  "workActivity.modelQuiet": {
+    "defaultMessage": "模型暂未返回新进展，可以继续等待或停止。"
+  },
+  "workActivity.modelThinking": {
+    "defaultMessage": "正在思考…"
+  },
+  "workActivity.parallel": {
+    "defaultMessage": "{count} 项操作正在进行"
+  },
+  "workActivity.preparing": {
+    "defaultMessage": "正在准备答复…"
+  },
+  "workActivity.reconnecting": {
+    "defaultMessage": "正在重新连接 Agent…"
+  },
+  "workActivity.responding": {
+    "defaultMessage": "正在回复…"
+  },
+  "workActivity.stepFailed": {
+    "defaultMessage": "失败"
+  },
+  "workActivity.stepRunning": {
+    "defaultMessage": "进行中"
+  },
+  "workActivity.stepUnconfirmed": {
+    "defaultMessage": "结果未确认"
+  },
+  "workActivity.stepWaiting": {
+    "defaultMessage": "等待授权"
+  },
+  "workActivity.stopHookCapOverride": {
+    "defaultMessage": "本轮已达重试上限并结束，请查看诊断。"
+  },
+  "workActivity.waiting": {
+    "defaultMessage": "等待你的回应"
+  },
+  "workActivity.waitingModel": {
+    "defaultMessage": "正在思考…"
+  },
+  "workDetails.absoluteVolumeError": {
+    "defaultMessage": "绝对体积误差"
+  },
+  "workDetails.action": {
+    "defaultMessage": "执行内容"
+  },
+  "workDetails.background": {
+    "defaultMessage": "后台任务已启动，仍在执行。"
+  },
+  "workDetails.cells": {
+    "defaultMessage": "网格单元"
+  },
+  "workDetails.failure": {
+    "defaultMessage": "本次操作未能完成，可展开技术详情查看原始诊断。"
+  },
+  "workDetails.files": {
+    "defaultMessage": "相关文件"
+  },
+  "workDetails.interfaceDocumentation": {
+    "defaultMessage": "接口说明"
+  },
+  "workDetails.nativeReleased": {
+    "defaultMessage": "已释放建模进程，本次任务设置已保存。"
+  },
+  "workDetails.nodes": {
+    "defaultMessage": "网格节点"
+  },
+  "workDetails.particleVolume": {
+    "defaultMessage": "粒子体积"
+  },
+  "workDetails.particles": {
+    "defaultMessage": "内部粒子"
+  },
+  "workDetails.resourceConfirmation": {
+    "defaultMessage": "资源不足，已保存本次任务设置，等待你决定是否继续。"
+  },
+  "workDetails.resourceMonitoring": {
+    "defaultMessage": "正在按你的要求监测资源，容量足够后继续本次任务。"
+  },
+  "workDetails.resourceReason": {
+    "defaultMessage": "原因"
+  },
+  "workDetails.resourceResuming": {
+    "defaultMessage": "已接收恢复请求，正在核对资源和保存的模型版本。"
+  },
+  "workDetails.result": {
+    "defaultMessage": "执行结果"
+  },
+  "workDetails.running": {
+    "defaultMessage": "本次操作正在执行。"
+  },
+  "workDetails.sourceVolume": {
+    "defaultMessage": "源体积"
+  },
+  "workDetails.target": {
+    "defaultMessage": "操作对象"
+  },
+  "workDetails.technical": {
+    "defaultMessage": "技术详情"
+  },
+  "workDetails.toolCatalog": {
+    "defaultMessage": "找到 {count} 项可用工具。"
+  },
+  "workDetails.toolDefinitions": {
+    "defaultMessage": "已加载 {count} 项工具定义。"
+  },
+  "workDetails.unconfirmed": {
+    "defaultMessage": "尚未收到完整结果。"
+  },
+  "workDetails.volumeError": {
+    "defaultMessage": "体积相对误差"
+  },
+  "workNumeric.action": {
+    "defaultMessage": "核对数值"
+  },
+  "workNumeric.bindings": {
+    "defaultMessage": "变量"
+  },
+  "workNumeric.budget": {
+    "defaultMessage": "表达式超出了计算限制。"
+  },
+  "workNumeric.divisionByZero": {
+    "defaultMessage": "除数为零。"
+  },
+  "workNumeric.domain": {
+    "defaultMessage": "运算超出了有限实数定义域。"
+  },
+  "workNumeric.error": {
+    "defaultMessage": "该表达式无法计算，请查看技术详情。"
+  },
+  "workNumeric.expressions": {
+    "defaultMessage": "表达式"
+  },
+  "workNumeric.false": {
+    "defaultMessage": "不成立"
+  },
+  "workNumeric.invalidBoolean": {
+    "defaultMessage": "逻辑运算需要明确的比较或布尔结果。"
+  },
+  "workNumeric.invalidExpression": {
+    "defaultMessage": "表达式无效或不受支持。"
+  },
+  "workNumeric.invalidNumber": {
+    "defaultMessage": "这里需要数值。"
+  },
+  "workNumeric.nonFinite": {
+    "defaultMessage": "数值超出了有限范围。"
+  },
+  "workNumeric.partial": {
+    "defaultMessage": "部分表达式无法计算，其余已返回结果保留。"
+  },
+  "workNumeric.true": {
+    "defaultMessage": "成立"
+  },
+  "workNumeric.unknownName": {
+    "defaultMessage": "变量未定义，或前面的表达式未成功。"
+  },
+  "workVision.action": {
+    "defaultMessage": "查看图片"
+  },
+  "workVision.annotations": {
+    "defaultMessage": "可见标注"
+  },
+  "workVision.cancelled": {
+    "defaultMessage": "图片读取已取消。"
+  },
+  "workVision.circles": {
+    "defaultMessage": "圆与圆弧"
+  },
+  "workVision.denied": {
+    "defaultMessage": "未获得读取图片的许可。"
+  },
+  "workVision.failed": {
+    "defaultMessage": "图片读取未完成，请查看技术详情。"
+  },
+  "workVision.focus": {
+    "defaultMessage": "查看重点"
+  },
+  "workVision.image": {
+    "defaultMessage": "图片 {number}"
+  },
+  "workVision.images": {
+    "defaultMessage": "图片"
+  },
+  "workVision.interrupted": {
+    "defaultMessage": "已根据新的指导停止本次图片读取。"
+  },
+  "workVision.invalidArguments": {
+    "defaultMessage": "图片引用或查看重点参数无效。"
+  },
+  "workVision.lines": {
+    "defaultMessage": "虚线与中心线"
+  },
+  "workVision.otherText": {
+    "defaultMessage": "其他可见文字"
+  },
+  "workVision.outline": {
+    "defaultMessage": "轮廓"
+  },
+  "workVision.publicText": {
+    "defaultMessage": "观察文字"
+  },
+  "workVision.readerUnavailable": {
+    "defaultMessage": "图片读取模型当前不可用。"
+  },
+  "workVision.stale": {
+    "defaultMessage": "任务范围已变化，本次图片读取已失效。"
+  },
+  "workVision.unavailable": {
+    "defaultMessage": "原图当前不可用，请重新提供图片。"
+  },
+  "workVision.uncertainties": {
+    "defaultMessage": "不确定事项"
+  }
+}

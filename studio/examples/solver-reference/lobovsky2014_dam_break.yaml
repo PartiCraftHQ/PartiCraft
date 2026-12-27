@@ -1,0 +1,100 @@
+case:
+  name: lobovsky2014_dam_break
+
+# Pure-fluid limiting case from Manuscript_IJMS_revised, Sec. 4.3.
+# The geometry and material data follow the Lobovsky et al. (2014) dry-bed
+# experiment reproduced there: 3.22 m tank, 1.2 x 0.6 m initial water column.
+grid:
+  nx: 161
+  ny: 1
+  nz: 125
+  Lx: 3.22
+  Ly: 0.02
+  Lz: 2.50
+  origin: [0.0, 0.0, 0.0]
+
+particles:
+  enabled: false
+
+water:
+  enabled: true
+  # 27 material points per occupied cell, as reported in the manuscript.
+  npp_cell: [3, 3, 3]
+  box: [0.0, 0.0, 0.0, 1.20, 0.02, 0.60]
+  initial_velocity: [0.0, 0.0, 0.0]
+  density: 1000.0
+  bulk_modulus: 2.0e9
+  free_surface_z: 0.60
+  top_empty_height: 1.90
+  outlet_planes: [zmax]
+  apic_affine_scale: 1.0
+  apic_affine_cfl: 0.35
+  # Use the same conservative liquid-quadrature regularization path as the
+  # coupled solver. Shifting changes positions only; the surface-layer pair
+  # projection applies equal-and-opposite impulses and conserves momentum.
+  particle_shifting_strength: 0.01
+  particle_shifting_max_fraction: 0.02
+  particle_shifting_surface_guard_h: 2.0
+  surface_layer_unilateral_ratio: 0.8
+
+pressure:
+  tolerance: 1.0e-8
+  absolute_tolerance: 1.0e-11
+  max_iterations: 250
+  convergence_check_interval: 4
+  mg_levels: 5
+  smoothing_steps: 2
+  stabilization_gamma: 0.0
+  free_water_volume_relaxation: 0.0
+  free_surface_volume_fraction: 0.50
+  free_surface_hysteresis_fraction: 0.0
+  ghost_fluid_min_fraction: 0.05
+  free_surface_incompressible_projection: true
+  free_surface_phi_mode: signed_distance
+  # Recover the projected MAC velocity in the one-cell air halo before G2P.
+  # This keeps the breaking-front and closed-wall corner support on the same
+  # path used by the coupled solver instead of mixing unsupported zero faces.
+  # A breaking wave can disconnect a resolved air pocket from zmax.  Keep that
+  # pocket as a zero-pressure boundary, while collapsing only one-cell
+  # quadrature films.  This tracks interface topology without solving a gas.
+  internal_air_filter_enabled: true
+  internal_air_min_cells: 0
+  internal_air_source_radius: 2
+  internal_air_require_source: true
+  air_film_collapse_iterations: 1
+  free_water_nonnegative_pressure: false
+
+solver:
+  backend: gpu
+  dt: 1.0e-3
+  total_time: 2.0
+  cfl: 0.35
+  damping: 0.0
+  output_stride: 50
+  verbose: false
+
+boundary:
+  fixed_planes:
+    - {plane: xmin, axes: [x]}
+    - {plane: xmax, axes: [x]}
+    - {plane: ymin, axes: [y]}
+    - {plane: ymax, axes: [y]}
+    - {plane: zmin, axes: [z]}
+
+loads:
+  body_acceleration: [0.0, 0.0, -9.81]
+
+output:
+  dir: output/lobovsky2014_dam_break
+  write_vtu: false
+  write_npz: true
+  csv_history: true
+  history_stride: 2
+  pvd: false
+
+diagnostics:
+  reference: none
+  pressure_gauges:
+    # Fig. 8 places the sensor at the lower-right wall. The compact sampling
+    # ball remains dry (zero reading) until the wave reaches the wall.
+    wall: [3.22, 0.01, 0.0]

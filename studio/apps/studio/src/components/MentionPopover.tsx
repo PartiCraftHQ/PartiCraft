@@ -1,0 +1,602 @@
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { LoaderCircle } from 'lucide-react';
+import { ItemIcon } from './ItemIcon';
+import { getInitialWorkingDir } from '../utils/workingDir';
+import { defineMessages, useIntl } from '../i18n';
+import { listAgentMentionItems, listSlashCommandItems } from '../acp/autocomplete';
+
+const i18n = defineMessages({
+  scanningFiles: {
+    id: 'mentionPopover.scanningFiles',
+    defaultMessage: 'Scanning files...',
+  },
+  loadingCommands: {
+    id: 'mentionPopover.loadingCommands',
+    defaultMessage: 'Loading commands...',
+  },
+  itemsFound: {
+    id: 'mentionPopover.itemsFound',
+    defaultMessage: '{count, plural, one {# item} other {# items}} found',
+  },
+  noItemsFound: {
+    id: 'mentionPopover.noItemsFound',
+    defaultMessage: 'No items found matching "{query}"',
+  },
+  noCommandsFound: {
+    id: 'mentionPopover.noCommandsFound',
+    defaultMessage: 'No commands found matching "{query}"',
+  },
+});
+
+type CommandItemType = 'Builtin' | 'Recipe' | 'Skill' | 'Agent';
+type DisplayItemType = CommandItemType | 'Directory' | 'File';
+
+const MAX_SCAN_OPERATIONS = 100;
+const MAX_SCAN_RESULTS = 500;
+
+interface DirectoryScanBudget {
+  remainingOperations: number;
+  remainingResults: number;
+  isCancelled: () => boolean;
+}
+
+const reserveScanOperation = (budget: DirectoryScanBudget): boolean => {
+  if (budget.isCancelled() || budget.remainingOperations === 0) return false;
+  budget.remainingOperations--;
+  return true;
+};
+
+const reserveScanResult = (budget: DirectoryScanBudget): boolean => {
+  if (budget.isCancelled() || budget.remainingResults === 0) return false;
+  budget.remainingResults--;
+  return true;
+};
+
+const typeOrder: Record<DisplayItemType, number> = {
+  Agent: 0,
+  Directory: 1,
+  File: 2,
+  Builtin: 3,
+  Skill: 4,
+  Recipe: 5,
+};
+
+export interface DisplayItem {
+  name: string;
+  extra: string;
+  itemType: DisplayItemType;
+  relativePath: string;
+  insertText?: string;
+}
+
+export interface DisplayItemWithMatch extends DisplayItem {
+  matchScore: number;
+  matches: number[];
+  matchedText: string;
+}
+
+interface MentionPopoverProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSelect: (filePath: string) => void;
+  position: { x: number; y: number };
+  query: string;
+  isSlashCommand: boolean;
+  selectedIndex: number;
+  onSelectedIndexChange: (index: number) => void;
+  workingDir?: string;
+  sessionId?: string | null;
+}
+
+// Enhanced fuzzy matching algorithm
+const fuzzyMatch = (pattern: string, text: string): { score: number; matches: number[] } => {
+  if (!pattern) return { score: 0, matches: [] };
+
+  const patternLower = pattern.toLowerCase();
+  const textLower = text.toLowerCase();
+  const matches: number[] = [];
+
+  let patternIndex = 0;
+  let score = 0;
+  let consecutiveMatches = 0;
+
+  for (let i = 0; i < textLower.length && patternIndex < patternLower.length; i++) {
+    if (textLower[i] === patternLower[patternIndex]) {
+      matches.push(i);
+      patternIndex++;
+      consecutiveMatches++;
+
+      // Bonus for consecutive matches
+      score += consecutiveMatches * 3;
+
+      // Bonus for matches at word boundaries or path separators
+      if (
+        i === 0 ||
+        textLower[i - 1] === '/' ||
+        textLower[i - 1] === '_' ||
+        textLower[i - 1] === '-' ||
+        textLower[i - 1] === '.'
+      ) {
+        score += 10;
+      }
+
+      // Bonus for matching the start of the filename (after last /)
+      const lastSlash = textLower.lastIndexOf('/', i);
+      if (lastSlash !== -1 && i === lastSlash + 1) {
+        score += 15;
+      }
+    } else {
+      consecutiveMatches = 0;
+    }
+  }
+
+  // Only return a score if all pattern characters were matched
+  if (patternIndex === patternLower.length) {
+    // Less penalty for longer strings to allow nested files to rank well
+    score -= text.length * 0.05;
+
+    // Bonus for exact substring matches
+    if (textLower.includes(patternLower)) {
+      score += 20;
+    }
+
+    // Bonus for matching the filename specifically (not just the path)
+    const fileName = text.split('/').pop()?.toLowerCase() || '';
+    if (fileName.includes(patternLower)) {
+      score += 25;
+    }
+
+    return { score, matches };
+  }
+
+  return { score: -1, matches: [] };
+};
+
+const MentionPopover = forwardRef<
+  { getDisplayFiles: () => DisplayItemWithMatch[]; selectFile: (index: number) => void },
+  MentionPopoverProps
+>(
+  (
+    {
+      isOpen,
+      onClose,
+      onSelect,
+      position,
+      query,
+      isSlashCommand,
+      selectedIndex,
+      onSelectedIndexChange,
+      workingDir,
+      sessionId,
+    },
+    ref
+  ) => {
+    const intl = useIntl();
+    const [items, setItems] = useState<DisplayItem[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const popoverRef = useRef<HTMLDivElement>(null);
+    const listRef = useRef<HTMLDivElement>(null);
+    const currentWorkingDir = workingDir ?? getInitialWorkingDir();
+
+    const scanDirectoryFromRoot = useCallback(
+      async (
+        dirPath: string,
+        budget: DirectoryScanBudget,
+        relativePath = '',
+        depth = 0
+      ): Promise<DisplayItem[]> => {
+        // Increase depth limit for better file discovery
+        if (depth > 5 || budget.isCancelled() || budget.remainingResults === 0) return [];
+
+        try {
+          if (!reserveScanOperation(budget)) return [];
+          const entries = await window.electron.listDirectoryEntries(dirPath);
+          if (budget.isCancelled()) return [];
+          const results: DisplayItem[] = [];
+
+          // Common directories to prioritize or skip
+          const priorityDirs = [
+            'Desktop',
+            'Documents',
+            'Downloads',
+            'Projects',
+            'Development',
+            'Code',
+            'src',
+            'components',
+            'icons',
+          ];
+          const skipDirs = [
+            '.git',
+            '.svn',
+            '.hg',
+            'node_modules',
+            '__pycache__',
+            'target',
+            'dist',
+            'build',
+            '.cache',
+            '.npm',
+            '.yarn',
+            'Library',
+            'System',
+            'Applications',
+            '.Trash',
+          ];
+
+          const allowedHiddenDirs = [
+            '.github',
+            '.vscode',
+            '.idea',
+            '.config',
+            '.gitlab',
+            '.circleci',
+            '.azure',
+            '.jenkins',
+          ];
+
+          // Don't skip as many directories at deeper levels to find more items
+          const skipDirsAtDepth =
+            depth > 2 ? ['.git', '.svn', '.hg', 'node_modules', '__pycache__'] : skipDirs;
+
+          // Sort items to prioritize certain directories
+          const sortedItems = entries.sort((a, b) => {
+            const aPriority = a.isDirectory && priorityDirs.includes(a.name);
+            const bPriority = b.isDirectory && priorityDirs.includes(b.name);
+            if (aPriority && !bPriority) return -1;
+            if (!aPriority && bPriority) return 1;
+            return a.name.localeCompare(b.name);
+          });
+
+          // Increase item limit per directory for better coverage
+          const itemLimit = depth === 0 ? 50 : depth === 1 ? 40 : 30;
+
+          for (const { name: item, isDirectory } of sortedItems.slice(0, itemLimit)) {
+            if (budget.isCancelled() || budget.remainingResults === 0) return results;
+            const fullPath = `${dirPath}/${item}`;
+            const itemRelativePath = relativePath ? `${relativePath}/${item}` : item;
+
+            // Skip items in the skip list
+            if (skipDirsAtDepth.includes(item)) {
+              continue;
+            }
+
+            // Skip hidden items except for allowed hidden directories
+            if (item.startsWith('.') && !allowedHiddenDirs.includes(item)) {
+              continue;
+            }
+
+            if (!reserveScanResult(budget)) return results;
+            results.push({
+              name: item,
+              extra: fullPath,
+              itemType: isDirectory ? 'Directory' : 'File',
+              relativePath: itemRelativePath,
+            });
+
+            if (isDirectory && (depth < 4 || priorityDirs.includes(item))) {
+              const subFiles = await scanDirectoryFromRoot(
+                fullPath,
+                budget,
+                itemRelativePath,
+                depth + 1
+              );
+              results.push(...subFiles);
+            }
+          }
+
+          return results;
+        } catch (error) {
+          console.error(`Error scanning directory ${dirPath}:`, error);
+          return [];
+        }
+      },
+      []
+    );
+
+    const getDefaultStartPath = (): string => {
+      if (window.electron.platform === 'win32') return 'C:\\Users';
+      if (window.electron.platform === 'linux') return '/home';
+      return '/Users';
+    };
+
+    const compareByType = (a: DisplayItemWithMatch, b: DisplayItemWithMatch) => {
+      const orderA = typeOrder[a.itemType] ?? Number.MAX_SAFE_INTEGER;
+      const orderB = typeOrder[b.itemType] ?? Number.MAX_SAFE_INTEGER;
+      return orderA - orderB;
+    };
+
+    const displayItems = useMemo((): DisplayItemWithMatch[] => {
+      if (!query.trim()) {
+        return items
+          .map((file) => ({
+            ...file,
+            matchScore: 0,
+            matches: [],
+            matchedText: file.name,
+            depth: currentWorkingDir
+              ? file.extra.replace(currentWorkingDir, '').split('/').length - 1
+              : 0,
+          }))
+          .sort((a, b) => {
+            if (a.depth !== b.depth) return a.depth - b.depth;
+            const typeComparison = compareByType(a, b);
+            return typeComparison || a.name.localeCompare(b.name);
+          });
+      }
+
+      return items
+        .map((file) => {
+          const matches = [
+            { match: fuzzyMatch(query, file.name), text: file.name },
+            { match: fuzzyMatch(query, file.relativePath), text: file.relativePath },
+            { match: fuzzyMatch(query, file.extra), text: file.extra },
+          ];
+
+          const { match: bestMatch, text: matchedText } = matches.reduce((best, current) =>
+            current.match.score > best.match.score ? current : best
+          );
+
+          let finalScore = bestMatch.score;
+          if (finalScore > 0 && file.itemType === 'Agent') {
+            finalScore += 100;
+          } else if (finalScore > 0 && currentWorkingDir) {
+            const depth = file.extra.replace(currentWorkingDir, '').split('/').length - 1;
+            finalScore += depth <= 1 ? 50 : depth <= 2 ? 30 : depth <= 3 ? 15 : 0;
+          }
+
+          return {
+            ...file,
+            matchScore: finalScore,
+            matches: bestMatch.matches,
+            matchedText,
+          };
+        })
+        .filter((file) => file.matchScore > 0)
+        .sort((a, b) => {
+          // Sort by score first, then prefer items over directories, then alphabetically
+          const scoreDiff = b.matchScore - a.matchScore;
+          if (Math.abs(scoreDiff) >= 1) return scoreDiff;
+          const typeComparison = compareByType(a, b);
+          return typeComparison || a.name.localeCompare(b.name);
+        });
+    }, [items, query, currentWorkingDir]);
+
+    const getSelectionText = (item: DisplayItem): string => {
+      if (item.insertText) {
+        return item.insertText;
+      }
+      if (item.itemType === 'Agent') {
+        return '@' + item.name + ' ';
+      }
+      if (['Builtin', 'Recipe', 'Skill'].includes(item.itemType)) {
+        return '/' + item.name;
+      }
+      return item.extra;
+    };
+
+    // Expose methods to parent component
+    useImperativeHandle(
+      ref,
+      () => ({
+        getDisplayFiles: () => displayItems,
+        selectFile: (index: number) => {
+          if (displayItems[index]) {
+            onSelect(getSelectionText(displayItems[index]));
+            onClose();
+          }
+        },
+      }),
+      [displayItems, onSelect, onClose]
+    );
+
+    useEffect(() => {
+      let cancelled = false;
+
+      const loadData = async () => {
+        setItems([]);
+        setIsLoading(true);
+        try {
+          if (isSlashCommand) {
+            const commandItems = await listSlashCommandItems(currentWorkingDir);
+            if (cancelled) return;
+            setItems(commandItems);
+          } else {
+            // Fetch agents from server and scan files in parallel
+            const [agentItems, scannedFiles] = await Promise.all([
+              listAgentMentionItems(currentWorkingDir, sessionId ?? undefined).catch(() => []),
+              scanDirectoryFromRoot(currentWorkingDir || getDefaultStartPath(), {
+                remainingOperations: MAX_SCAN_OPERATIONS,
+                remainingResults: MAX_SCAN_RESULTS,
+                isCancelled: () => cancelled,
+              }),
+            ]);
+            if (cancelled) return;
+            setItems([...agentItems, ...scannedFiles]);
+          }
+        } catch (error) {
+          if (!cancelled) {
+            console.error('Error loading popover items:', error);
+            setItems([]);
+          }
+        } finally {
+          if (!cancelled) {
+            setIsLoading(false);
+          }
+        }
+      };
+
+      if (isOpen) {
+        loadData();
+      }
+
+      return () => {
+        cancelled = true;
+      };
+    }, [isOpen, isSlashCommand, scanDirectoryFromRoot, currentWorkingDir, sessionId]);
+
+    useEffect(() => {
+      const handleClickOutside = (event: MouseEvent) => {
+        if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
+          onClose();
+        }
+      };
+
+      if (isOpen) {
+        document.addEventListener('mousedown', handleClickOutside);
+      }
+
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+      };
+    }, [isOpen, onClose]);
+
+    // Scroll selected item into view
+    useEffect(() => {
+      if (listRef.current && selectedIndex >= 0 && selectedIndex < displayItems.length) {
+        const selectedElement = listRef.current.children[selectedIndex] as HTMLElement;
+        if (selectedElement) {
+          selectedElement.scrollIntoView({
+            block: 'nearest',
+            behavior: 'smooth',
+          });
+        }
+      }
+    }, [selectedIndex, displayItems.length]);
+
+    const handleItemClick = (index: number) => {
+      if (index >= 0 && index < displayItems.length) {
+        onSelectedIndexChange(index);
+        onSelect(getSelectionText(displayItems[index]));
+        onClose();
+      }
+    };
+
+    if (!isOpen) return null;
+
+    const renderHighlightedName = (item: DisplayItemWithMatch) => {
+      if (!query.trim() || item.matchedText !== item.name || item.matches.length === 0) {
+        return item.name;
+      }
+      const matchSet = new Set(item.matches);
+      return Array.from(item.name).map((char, idx) =>
+        matchSet.has(idx) ? (
+          <span key={idx} className="font-semibold text-accent">
+            {char}
+          </span>
+        ) : (
+          char
+        )
+      );
+    };
+
+    const getTypeBadge = (item: DisplayItemWithMatch): string | null => {
+      if (item.itemType === 'File') {
+        const dot = item.name.lastIndexOf('.');
+        return dot > 0 && dot < item.name.length - 1 ? item.name.slice(dot + 1).toLowerCase() : null;
+      }
+      if (item.itemType === 'Directory') return 'DIR';
+      return item.itemType;
+    };
+
+    return (
+      <div
+        ref={popoverRef}
+        className="fixed z-50 bg-surface-raised border border-border-secondary rounded-xl shadow-xl min-w-96 max-w-lg max-h-80 overflow-hidden"
+        style={{
+          left: position.x,
+          top: position.y - 10, // Position above the chat input
+          transform: 'translateY(-100%)', // Move it fully above
+        }}
+      >
+        <div className="flex flex-col max-h-80">
+          {isLoading ? (
+            <div className="flex items-center justify-center py-5 px-3">
+              <LoaderCircle className="h-4 w-4 animate-spin text-accent" />
+              <span className="ml-2 text-sm text-text-secondary">
+                {intl.formatMessage(isSlashCommand ? i18n.loadingCommands : i18n.scanningFiles)}
+              </span>
+            </div>
+          ) : (
+            <>
+              {displayItems.length > 0 && (
+                <div className="flex items-center justify-between border-b border-border-primary/80 bg-background-secondary/45 px-3 py-1.5 text-xs leading-[1.45] font-medium text-text-secondary">
+                  <span>{intl.formatMessage(i18n.itemsFound, { count: displayItems.length })}</span>
+                  {query.trim() && (
+                    <span className="font-mono text-xs text-text-tertiary">
+                      {isSlashCommand ? `/${query}` : `@${query}`}
+                    </span>
+                  )}
+                </div>
+              )}
+              <div
+                ref={listRef}
+                className="space-y-0.5 overflow-y-auto flex-1 p-1.5 scrollbar-thin scrollbar-thumb-borderStandard scrollbar-track-transparent"
+                style={{ maxHeight: '260px' }}
+              >
+                {displayItems.map((item, index) => {
+                  const badge = getTypeBadge(item);
+                  const selected = index === selectedIndex;
+                  return (
+                    <div
+                      key={`${item.itemType}-${item.relativePath}-${item.extra}-${item.insertText ?? ''}`}
+                      onClick={() => handleItemClick(index)}
+                      data-selected={selected}
+                      className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer transition-colors ${
+                        selected
+                          ? 'bg-accent-soft ring-1 ring-inset ring-accent/25'
+                          : 'hover:bg-background-secondary/80'
+                      }`}
+                    >
+                      <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border border-border-primary/80 bg-background-primary text-text-secondary">
+                        <ItemIcon item={item} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-sm truncate text-text-primary">
+                          {renderHighlightedName(item)}
+                        </div>
+                        <div className="text-xs leading-[1.45] truncate text-text-secondary">{item.extra}</div>
+                      </div>
+                      {badge && (
+                        <span className="shrink-0 rounded-md border border-border-primary bg-background-secondary/80 px-1.5 py-0.5 font-mono text-[11px] uppercase text-text-secondary">
+                          {badge}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+
+                {!isLoading && displayItems.length === 0 && query && (
+                  <div className="p-4 text-center text-text-secondary text-sm">
+                    {intl.formatMessage(isSlashCommand ? i18n.noCommandsFound : i18n.noItemsFound, {
+                      query,
+                    })}
+                  </div>
+                )}
+              </div>
+              {displayItems.length > 0 && (
+                <div className="flex items-center justify-end gap-3 border-t border-border-primary/70 bg-background-secondary/35 px-3 py-1 text-[11px] font-mono text-text-secondary">
+                  <span>↑↓</span>
+                  <span>Enter ↵</span>
+                  <span>Esc</span>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
+);
+
+MentionPopover.displayName = 'MentionPopover';
+
+export default MentionPopover;

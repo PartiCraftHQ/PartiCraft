@@ -1,0 +1,11 @@
+{
+  "name": "PartiCraft",
+  "solverName": "PartiCraft Solver",
+  "version": "0.1.0",
+  "appId": "PartiCraft.Studio",
+  "protocol": "tianix",
+  "primary": "#212D39",
+  "accent": "#126AF0",
+  "updateUrl": null,
+  "telemetry": false
+}

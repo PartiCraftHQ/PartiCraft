@@ -1,0 +1,12 @@
+{
+  "format": "particraft.dictation-model/1",
+  "model_id": "base",
+  "filename": "whisper-base-q8_0.gguf",
+  "download_url": "https://huggingface.co/oxide-lab/whisper-base-GGUF/resolve/f4721d8552658ff921f4a572eb19f7fa5739e4cc/whisper-base-q8_0.gguf",
+  "size_bytes": 78067328,
+  "sha256": "7073e51db7ab02b38cc4fceeac39adc2d7a19beb98badf66aa708f4f0ac71aa9",
+  "source_revision": "f4721d8552658ff921f4a572eb19f7fa5739e4cc",
+  "license": "MIT",
+  "license_url": "https://huggingface.co/oxide-lab/whisper-base-GGUF/resolve/f4721d8552658ff921f4a572eb19f7fa5739e4cc/LICENSE",
+  "license_sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+}

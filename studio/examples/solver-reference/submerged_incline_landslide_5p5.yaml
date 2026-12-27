@@ -1,0 +1,321 @@
+case:
+  name: submerged_incline_landslide_5p5
+
+grid:
+  # Refine the published 50 mm x-z grid once for the diagnosis.  The solid
+  # MPM grid and fluid MAC grid now use the same 25 mm spacing, eliminating
+  # nonmatching-grid interpolation as a possible source of the surface error.
+  # The one-cell y direction remains a plane-strain extrusion.
+  nx: 160
+  ny: 1
+  nz: 80
+  Lx: 4.0
+  Ly: 0.05
+  Lz: 2.0
+
+particles:
+  enabled: true
+  # Use the requested two material points in every cell direction.  The
+  # x-z point spacing remains moderate on the refined 25 mm grid, while two
+  # y layers retain the original three-dimensional particle layout.
+  npp_cell: [2, 2, 2]
+  # Figure 16: the gate foot is 0.85 m above the slope toe.  On the 45 degree
+  # plane this gives x=1.5+0.85=2.35 m; the crest is x=3.0, z=1.5 m.
+  box: [2.35, 0.0, 0.85, 3.0, 0.05, 1.5]
+  initial_velocity: [0.0, 0.0, 0.0]
+  exclusions:
+    - type: half_space
+      # Retain z >= x-1.5 inside the bounding box, giving the triangular
+      # sand body in Fig. 16 instead of a rectangle embedded in the base.
+      center: [1.5, 0.0, 0.0]
+      normal: [-0.7071067811865476, 0.0, 0.7071067811865476]
+      subsamples: [4, 2, 4]
+
+material:
+  # He et al., Table 5: local Drucker-Prager sand. Keeping the published
+  # constitutive branch is essential for this file to remain a reference
+  # reproduction rather than a separately calibrated engineering variant.
+  model: drucker_prager
+  # Published grain density 2650 kg/m3 times initial solid fraction 0.62.
+  density: 1643.0
+  E: 5.0e6
+  nu: 0.30
+  porosity: 0.38
+  # Shared frictional parameters; material.model above is the sole
+  # constitutive selector.
+  frictional:
+    phi_deg: 10.0
+    cohesion: 0.0
+    psi_deg: 0.0
+
+water:
+  enabled: true
+  # Match the solid layout with two material points in every cell direction.
+  npp_cell: [2, 2, 2]
+  # Use exactly the same 25 mm x-z spacing as the solid MPM grid.
+  mac_grid_spacing: 0.025
+  # The initial horizontal water surface is z=1.60 m, while the slope crest
+  # and granular-body top are z=1.50 m. Retain this 0.10 m submergence; the
+  # finite slip planes remove particles inside the rigid base.
+  box: [0.0, 0.0, 0.0, 4.0, 0.05, 1.6]
+  initial_velocity: [0.0, 0.0, 0.0]
+  density: 1000.0
+  bulk_modulus: 2.2222222222222223e9
+  # He et al. use APIC without per-step affine damping. Stability must come
+  # from the pressure/interface discretization and the paper time step.
+  apic_affine_scale: 1.0
+  apic_affine_cfl: 0.35
+  # The optional trace projection reduced volume concentration but slightly
+  # worsened the 0.8 s profiles, so retain the complete APIC affine mode in
+  # the selected case.
+  apic_project_divergence_free: false
+  # Regularize particle concentration in both phases, but exclude the two
+  # rows adjacent to the free surface so the shifter cannot damp a wave.
+  # This removes interior clustering without imposing a surface position.
+  particle_shifting_strength: 0.005
+  particle_shifting_max_fraction: 0.005
+  particle_shifting_surface_guard_h: 2.0
+  # A B2-smoothed, momentum-conservative unilateral projection prevents the
+  # outer and second quadrature rows from closing below 0.8 particle spacing.
+  # It does not move particles or alter a normal surface wave coherently.
+  surface_layer_unilateral_ratio: 0.8
+  # Position remapping is deliberately disabled. Tests showed that moving a
+  # tracked exterior row can create marker spikes after overturning. Surface
+  # regularity is handled by the conservative velocity projection above.
+  surface_layer_upper_ratio: 1.25
+  surface_layer_position_remap_max_fraction: 0.0
+  free_surface_z: 1.6
+  top_empty_height: 0.4
+  # The tank is closed. Physical x/z walls use the paper's zero-velocity
+  # condition at the geometric wall: the normal MAC face is zero and the
+  # quadratic support outside x/z reads the paper's implicit zero-valued B
+  # cells. The artificial one-cell y extrusion removes only vy.
+  outlet_planes: []
+
+coupling:
+  # Section 2.3 / Eq. (20): nonlinear Ergun interaction with d50=6 mm.
+  drag_model: ergun
+  # Eqs. (30)-(31) evaluate the equal-and-opposite drag impulse explicitly
+  # from the beginning-of-step relative velocity.
+  drag_integration: explicit
+  grain_diameter: 0.006
+  ergun_alpha: 150.0
+  ergun_beta: 1.75
+  # Retained for schema compatibility; Ergun uses mu, rho and d50 directly.
+  permeability: 2.8549427679500524e-8
+  dynamic_viscosity: 1.0e-3
+
+pressure:
+  # Paper-consistent incompressible two-phase projection (Eqs. 11 and 35).
+  # Use one exact nodal-to-MAC map for the solid volume constraint and its
+  # algebraic transpose for pressure return.
+  # The older injection solver's exact particle-box geometry was tested for
+  # both the liquid surface and solid fraction.  Deformed AABBs overlap and
+  # leave gaps, so using them as pressure geometry increased negative pressure
+  # and local divergence.  Retain the continuous B2-mapped production path;
+  # particle_aabb remains available only for controlled ablations.
+  free_surface_geometry: mapped
+  solid_fraction_geometry: mapped
+  # Auto mode leaves the already-passing NGF trajectory unchanged.  When this
+  # case is overridden to zero-tension Drucker-Prager, it removes only the
+  # incompatible wet-side tensile traction at a solid/free-water edge and
+  # conservatively returns the removed mixture impulse to the water phase.
+  solid_interface_compressive_only: null
+  # Use the mapped grain/water volume ratio without nonlinear sharpening.
+  # Exponents below one amplify weak, crossing particle support into an
+  # O(1) phase fraction and generated a short +/- pressure dipole near 1 s.
+  # The linear map is temporally continuous, removes the upward nose impulse,
+  # and converges to the experimental/paper outline under grid refinement.
+  solid_interface_fraction_exponent: 1.0
+  tolerance: 1.0e-8
+  absolute_tolerance: 1.0e-11
+  max_iterations: 250
+  # Keep Krylov recurrence scalars on the GPU for eight updates.  On the
+  # current fused V-cycle this reaches a tighter residual in 24 iterations
+  # and is faster than checking every 1, 2, or 4 updates on the formal system.
+  convergence_check_interval: 8
+  # On the 160x1x80 thin grid, two Galerkin levels minimize total
+  # update-plus-PCG time; deeper tiny levels add launch overhead without
+  # improving convergence. This changes only the preconditioner, not Eq. (35).
+  mg_levels: 2
+  smoothing_steps: 2
+  stabilization_gamma: 0.0
+  # The formal case uses the incompressible projection. Short weakly
+  # compressible probes showed that a temporal pressure-storage term merely
+  # converted the moving-interface flux defect into an acoustic pulse.
+  temporal_bulk_modulus_pa: null
+  free_water_volume_relaxation: 0.0
+  free_surface_volume_fraction: 0.50
+  # Use the reconstructed signed distance without a label-retention band.
+  # This is the completed 5 s reference branch; interface stabilization must
+  # not pin liquid to a previous free-surface location.
+  free_surface_hysteresis_fraction: 0.0
+  # Limit only vanishing Ghost-Fluid cuts.  At h=0.025 m this is a 1.25 mm
+  # interface-distance floor: it leaves resolved wave motion unchanged while
+  # preventing a transient liquid/air label change from multiplying the
+  # pressure gradient by O(1/theta).  The old 1e-6 guard admitted rare,
+  # GPU-order-sensitive +/-100 kPa particle-pressure impulses.
+  ghost_fluid_min_fraction: 0.05
+  free_surface_incompressible_projection: true
+  free_surface_phi_mode: signed_distance
+  # Extend the true Ghost-Fluid cut-face velocity three layers along the
+  # reconstructed interface normal before the complete MAC-APIC G2P.  The
+  # normal PDE extension retains the paper velocity while supplying smooth B2
+  # support in the atmospheric band.
+  # Pressure is stored as gauge pressure relative to the atmosphere. Water may
+  # therefore have a moderately negative gauge pressure while its absolute
+  # pressure remains well above the vapour pressure. A p>=0 active set was
+  # tested and rejected: it falsely cavitated a large part of the domain near
+  # 0.34 s and produced an O(100 J) kinetic-energy impulse. These switches stay
+  # off unless a future absolute-pressure cavitation law supplies the correct
+  # (roughly -atmospheric) lower bound.
+  free_water_nonnegative_pressure: false
+  porous_nonnegative_pressure: false
+  free_water_active_set_max_iterations: 16
+  biot_alpha: 1.0
+  endpoint_capacity_defect_correction: false
+
+solver:
+  backend: gpu
+  # He et al. report the comparison at 0.4 and 0.8 s.
+  total_time: 0.8
+  # Retain the elastic CFL step for the first full-resolution trajectory.  A
+  # separate fixed-50-us sensitivity run can isolate temporal convergence
+  # after the spatially converged 0.8 s comparison; spatial and temporal
+  # changes must not be mixed in the same diagnosis.
+  dt: null
+  cfl: 0.40
+  damping: 0.0
+  update_volume: true
+  # Bound the solid velocity-gradient/APIC row norm by the physical granular
+  # rate sqrt(g/d50) ~= 40.4 1/s.  This preserves the validated 0.4 s motion
+  # while preventing the dense stress-free APIC mode from feeding an
+  # unbounded affine field into the late pressure solve on the refined grid.
+  solid_velocity_gradient_max_rate: 41.0
+  # The refined solid grid halves the CFL step, so stride 256 retains the
+  # previous physical frame interval and exact final 0.4/0.8 s frames.
+  output_stride: 256
+  verbose: false
+
+boundary:
+  # Frictionless box boundary: every wall constrains only its normal velocity.
+  # In particular, the bottom does not suppress x motion and the thin-slice
+  # extrusion faces enforce only vy=0.
+  fixed_planes:
+    - {plane: xmin, axes: [x]}
+    - {plane: xmax, axes: [x]}
+    - {plane: ymin, axes: [y]}
+    - {plane: ymax, axes: [y]}
+    - {plane: zmin, axes: [z]}
+    - {plane: zmax, axes: [z]}
+  # These finite planes define the fluid/pressure domain.  Solid terrain
+  # contact is handled by the discrete base particles below, not by an
+  # analytic velocity projection.
+  slip_planes:
+    - name: slope_45deg
+      point: [1.5, 0.0, 0.0]
+      normal: [-0.7071067811865476, 0.0, 0.7071067811865476]
+      x_range: [1.5, 3.0]
+      # Constrain only nodes on the geometric terrain. Particle-level
+      # unilateral normal contact prevents penetration after advection; a
+      # wide nodal band would suppress separation and create wall adsorption.
+      influence_h: 0.0
+      pressure_ghost_h: 1.0
+      phases: [water]
+    - name: crest_platform
+      point: [3.0, 0.0, 1.5]
+      normal: [0.0, 0.0, 1.0]
+      x_range: [3.0, 4.0]
+      influence_h: 0.0
+      pressure_ghost_h: 1.0
+      phases: [water]
+
+contacts:
+  rigid:
+    - name: slope_base_particles
+      type: particle_plane_patch
+      point: [1.5, 0.0, 0.0]
+      normal: [-0.7071067811865476, 0.0, 0.7071067811865476]
+      tangent_u: [0.7071067811865476, 0.0, 0.7071067811865476]
+      tangent_v: [0.0, 1.0, 0.0]
+      u_range: [0.0, 2.1213203435596424]
+      v_range: [0.0, 0.05]
+      spacing: 0.025
+      radius: 0.0125
+      layers: 2
+      particle_layer_spacing: 0.025
+      friction: 0.0
+      restitution: 0.0
+      # Eq. (66) uses the reduced mass. Equal-volume solid/base particles
+      # give m_red/m_s = 1/2.
+      particle_penalty_scale: 0.5
+      particle_domain_radius_h: 0.25
+      # Paper Eq. (66): use the current sphere overlap in the solid momentum
+      # update. Do not predict a future overlap or hard-project particles
+      # after G2P; both operations add non-paper radial lift on a rough bed.
+      particle_predictive_contact: false
+      # The optional one-step penetration guard remains disabled: its 10 mm
+      # run passed the 0.4 s contact gate but accumulated impulses from
+      # overlapping bed spheres and destabilized the release band at 0.749 s.
+      particle_penetration_guard_fraction: 0.0
+      particle_position_correction: false
+      # A second macroscopic-normal velocity projection over-constrains the
+      # discrete sphere bed and was rejected by the 0.8 s profile comparison.
+      particle_unilateral_velocity_projection: false
+      active_radius_h: 0.0
+      project_correction_gradient: false
+      # The spheres provide only finite-patch overlap detection.  Resolve the
+      # reaction along the parent plane normal so their radial corrugation
+      # cannot create a spurious downslope-opposing force on a frictionless
+      # wall.
+      particle_patch_normal_response: true
+      gradient_projection: false
+    - name: crest_base_particles
+      type: particle_plane_patch
+      point: [3.0, 0.0, 1.5]
+      normal: [0.0, 0.0, 1.0]
+      tangent_u: [1.0, 0.0, 0.0]
+      tangent_v: [0.0, 1.0, 0.0]
+      u_range: [0.0, 1.0]
+      v_range: [0.0, 0.05]
+      spacing: 0.025
+      radius: 0.0125
+      layers: 2
+      particle_layer_spacing: 0.025
+      friction: 0.0
+      restitution: 0.0
+      particle_penalty_scale: 0.5
+      particle_domain_radius_h: 0.25
+      particle_predictive_contact: false
+      particle_penetration_guard_fraction: 0.0
+      particle_position_correction: false
+      particle_unilateral_velocity_projection: false
+      active_radius_h: 0.0
+      project_correction_gradient: false
+      particle_patch_normal_response: true
+      gradient_projection: false
+
+loads:
+  body_acceleration: [0.0, 0.0, -9.81]
+  geostatic:
+    # The paper initializes both phase stresses to zero and develops gravity
+    # stress through the coupled solve; section 5.5 specifies no separate
+    # geostatic preload.
+    enable: false
+    top_z: 1.5
+
+output:
+  dir: output/submerged_incline_landslide_production
+  write_vtu: false
+  write_npz: true
+  coupled_frame_mode: full
+  engineering_render_mode: none
+  csv_history: true
+  history_stride: 50
+  pvd: false
+
+diagnostics:
+  # Detailed layer-history JSONL/NPZ files are root-cause diagnostics, not
+  # production case outputs. Enable them only through an explicit --set in a
+  # dedicated debug run.
+  free_surface_layering: false

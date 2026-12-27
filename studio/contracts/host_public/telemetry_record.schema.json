@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://particraft.dev/contracts/host_public/v1/telemetry_record.schema.json",
+  "title": "PartiCraft Host Local Telemetry Record Contract v1",
+  "description": "Privacy-preserving local-only itemized AI request metering and desktop staged timing trace records.",
+  "oneOf": [
+    { "$ref": "#/$defs/AiRequestRecord" },
+    { "$ref": "#/$defs/DesktopTraceRecord" }
+  ],
+  "$defs": {
+    "TriggerReason": {
+      "type": "string",
+      "enum": [
+        "new_turn",
+        "await_resume",
+        "tool_loop",
+        "correction",
+        "truncation_continue",
+        "wrap",
+        "title",
+        "schedule",
+        "transport_retry",
+        "image_fallback_retry"
+      ]
+    },
+    "CostSource": {
+      "type": "string",
+      "enum": ["provider_reported", "estimated", "mixed", "unknown"]
+    },
+    "AiRequestRecord": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "session_id",
+        "trigger_reason",
+        "provider",
+        "model",
+        "created_timestamp"
+      ],
+      "additionalProperties": true,
+      "not": {
+        "anyOf": [
+          { "required": ["prompt"] },
+          { "required": ["messages"] },
+          { "required": ["conversation_text"] },
+          { "required": ["script_source"] },
+          { "required": ["api_key"] },
+          { "required": ["access_token"] }
+        ]
+      },
+      "properties": {
+        "record_type": { "const": "ai_request" },
+        "session_id": { "type": "string", "minLength": 1 },
+        "user_action_id": { "type": ["string", "null"] },
+        "model_turn_id": { "type": ["string", "null"] },
+        "attempt_id": { "type": ["string", "null"] },
+        "trigger_reason": { "$ref": "#/$defs/TriggerReason" },
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "created_timestamp": { "type": "integer", "minimum": 0 },
+        "seg1_system_bytes": { "type": "integer", "minimum": 0, "default": 0 },
+        "seg2_tools_bytes": { "type": "integer", "minimum": 0, "default": 0 },
+        "seg3_folded_bytes": { "type": "integer", "minimum": 0, "default": 0 },
+        "seg4_snapshot_bytes": { "type": "integer", "minimum": 0, "default": 0 },
+        "seg5_active_bytes": { "type": "integer", "minimum": 0, "default": 0 },
+        "image_count": { "type": "integer", "minimum": 0, "default": 0 },
+        "est_input_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "input_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "cache_read_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "cache_write_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "output_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "total_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "cost_source": { "$ref": "#/$defs/CostSource" }
+      }
+    },
+    "DesktopTraceRecord": {
+      "type": "object",
+      "required": ["record_type", "trace_id", "category", "cold_or_warm"],
+      "additionalProperties": true,
+      "not": {
+        "anyOf": [
+          { "required": ["prompt"] },
+          { "required": ["messages"] },
+          { "required": ["conversation_text"] },
+          { "required": ["script_source"] },
+          { "required": ["api_key"] },
+          { "required": ["access_token"] }
+        ]
+      },
+      "properties": {
+        "record_type": { "const": "desktop_trace" },
+        "trace_id": { "type": "string", "minLength": 1 },
+        "op_id": { "type": ["string", "null"] },
+        "generation": { "type": ["integer", "null"], "minimum": 0 },
+        "category": { "type": "string", "enum": ["cad_open", "frame_playback"] },
+        "cold_or_warm": { "type": "string", "enum": ["cold", "warm"] },
+        "spawn_ms": { "type": ["number", "null"], "minimum": 0 },
+        "disk_read_ms": { "type": ["number", "null"], "minimum": 0 },
+        "decode_ms": { "type": ["number", "null"], "minimum": 0 },
+        "ipc_ms": { "type": ["number", "null"], "minimum": 0 },
+        "first_interactive_ms": { "type": ["number", "null"], "minimum": 0 },
+        "full_ready_ms": { "type": ["number", "null"], "minimum": 0 },
+        "edge_worker_ms": { "type": ["number", "null"], "minimum": 0 },
+        "payload_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "main_rss_mb": { "type": ["number", "null"], "minimum": 0 },
+        "renderer_js_mb": { "type": ["number", "null"], "minimum": 0 },
+        "python_rss_mb": { "type": ["number", "null"], "minimum": 0 },
+        "gpu_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "frame_ms_p95": { "type": ["number", "null"], "minimum": 0 }
+      }
+    }
+  }
+}

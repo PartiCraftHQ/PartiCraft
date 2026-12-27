@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://particraft.dev/contracts/host_public/v1/operation.schema.json",
+  "title": "PartiCraft Host Operation Contract v1",
+  "description": "Unified asynchronous operation state, incremental log receipt, artifacts, error envelope, and single-consume continuation metadata.",
+  "type": "object",
+  "required": ["op_id", "kind", "status", "seq"],
+  "additionalProperties": true,
+  "properties": {
+    "op_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "project_python",
+        "solver_job",
+        "cad_read",
+        "discretization",
+        "export",
+        "cuda_setup"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "failed",
+        "cancelled",
+        "interrupted",
+        "unknown"
+      ]
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "log_offset": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "log_delta": {
+      "type": "string",
+      "default": ""
+    },
+    "log_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "unchanged": {
+      "type": "boolean",
+      "default": false
+    },
+    "idempotency_key": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "exit_code": {
+      "type": ["integer", "null"]
+    },
+    "user_action_id": {
+      "type": ["string", "null"]
+    },
+    "model_turn_id": {
+      "type": ["string", "null"]
+    },
+    "attempt_id": {
+      "type": ["string", "null"]
+    },
+    "generation": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "kind"],
+        "additionalProperties": true,
+        "properties": {
+          "ref": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "relative_path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+          "size_bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "error": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "exit_code": { "type": ["integer", "null"] },
+        "exit_code_hex": { "type": ["string", "null"] },
+        "retryable": { "type": "boolean" },
+        "details": { "type": "object" }
+      }
+    },
+    "continuation": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "continuation_id": { "type": "string", "minLength": 1 },
+        "state": {
+          "type": "string",
+          "enum": [
+            "waiting",
+            "running",
+            "completed",
+            "failed",
+            "cancelled",
+            "interrupted"
+          ]
+        },
+        "intent_revision": { "type": "integer", "minimum": 0 },
+        "terminal_seq": { "type": ["integer", "null"], "minimum": 0 },
+        "claimed_by": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

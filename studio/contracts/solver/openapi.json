@@ -1,0 +1,1031 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "PartiCraft Solver API",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Health"
+          }
+        }
+      }
+    },
+    "/v1/capabilities": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Solver capabilities including constitutive models"
+          }
+        }
+      }
+    },
+    "/v1/material-models/{model}": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Material schema, engine defaults, units and restrictions"
+          },
+          "404": {
+            "description": "Unknown material model"
+          }
+        }
+      }
+    },
+    "/v1/workspaces": {
+      "post": {
+        "description": "Register a local output directory. Available only in loopback local-development mode. Reopening the same directory returns the same owned workspace.",
+        "responses": {
+          "201": {
+            "description": "Workspace ID and canonical path"
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspace_id}/state": {
+      "get": {
+        "description": "Current registered model/job. Synchronizes modified OBJ/STL/PLY files in the workspace root and models directory.",
+        "responses": {
+          "200": {
+            "description": "Workspace state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "computational_domain": {
+                      "$ref": "#/components/schemas/ComputationalDomain"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/files/register": {
+      "post": {
+        "description": "Register a file inside an owned local workspace using workspace_id and relative_path.",
+        "responses": {
+          "201": {
+            "description": "Immutable input snapshot"
+          }
+        }
+      }
+    },
+    "/v1/files": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Uploaded file"
+          }
+        }
+      }
+    },
+    "/v1/geometries": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owned geometry drafts"
+          }
+        }
+      },
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Imported geometry draft"
+          }
+        }
+      }
+    },
+    "/v1/geometries/{geometry_id}": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Imported geometry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "computational_domain": {
+                      "$ref": "#/components/schemas/ComputationalDomain"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/geometries/heightfield": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Create a closed solid from an owned NPZ containing x, y and heights[y,x]. base_z must be strictly below all top samples. Returns the registered, inspected mesh in the source workspace.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file_id",
+                  "base_z"
+                ],
+                "properties": {
+                  "file_id": {
+                    "type": "string"
+                  },
+                  "base_z": {
+                    "type": "number"
+                  },
+                  "units": {
+                    "type": "string",
+                    "enum": [
+                      "m",
+                      "cm",
+                      "mm",
+                      "model units"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Closed solid with topology and volume inspection"
+          },
+          "400": {
+            "description": "Invalid height field or intersecting base"
+          },
+          "404": {
+            "description": "Owned input not found"
+          }
+        }
+      }
+    },
+    "/v1/validations": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Validation report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "computational_domain": {
+                      "$ref": "#/components/schemas/ComputationalDomain"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Missing boundary.fixed_planes and wall flags resolve to normal-slip/v1: normal velocity fixed, tangential velocity free; explicit boundaries and declared water outlets are preserved. Effective parameters and computational_domain report the resolved input. Legacy validations keep their original policy."
+      }
+    },
+    "/v1/jobs": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owned job list"
+          }
+        },
+        "description": "Lightweight owner-scoped history. Returns jobs,total,active_count,next_offset. status accepts active/terminal or exact state; archived false/true/all. No geometry or frame loading.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "workspace_prefix",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archived",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          }
+        ]
+      },
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted job"
+          }
+        },
+        "description": "Persistently enqueue an immutable validated input, return immediately (202). FIFO, one local worker, 3600 seconds maximum execution wall time excluding queue wait. Repeated idempotency key returns the same job."
+      }
+    },
+    "/v1/jobs/{job_id}": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job status"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}/cancel": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancel request"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}/results": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result manifest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "computational_domain": {
+                      "$ref": "#/components/schemas/ComputationalDomain"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}/model": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current input model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "computational_domain": {
+                      "$ref": "#/components/schemas/ComputationalDomain"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}/frames/{frame_index}": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Particle frame",
+            "content": {
+              "application/vnd.mpm.pointcloud": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "description": "MPM1 binary uses all particles by default (max_points=0), natural source order, float32 positions/scalars, uint32 IDs and complete bounds/ranges. Positive max_points explicitly requests a bounded preview. Studio postprocessing always uses all particles.",
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "binary"
+              ],
+              "default": "json"
+            }
+          },
+          {
+            "name": "max_points",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200000,
+              "default": 0
+            }
+          },
+          {
+            "name": "phase",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "solid",
+                "water",
+                "particles"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "frame_index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/jobs/{job_id}/usage": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usage facts"
+          }
+        }
+      }
+    },
+    "/v1/files/{file_id}/content": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File content"
+          }
+        }
+      }
+    },
+    "/v1/geometries/from-input": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Create registered geometry from enabled material regions of an owned YAML input. file_id required, title optional. Uses the same public geometry contract; no solver execution.",
+        "responses": {
+          "201": {
+            "description": "Owned operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "computational_domain": {
+                      "$ref": "#/components/schemas/ComputationalDomain"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid geometry, region, units or boundary"
+          },
+          "404": {
+            "description": "Object not owned"
+          },
+          "409": {
+            "description": "Geometry version changed"
+          }
+        }
+      }
+    },
+    "/v1/geometries/transform": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Apply a finite nonsingular 4x4 affine matrix to the current geometry, preserving source topology. geometry_id and matrix are required; publishes a new version and invalidates old regions.",
+        "responses": {
+          "201": {
+            "description": "Owned operation result"
+          },
+          "400": {
+            "description": "Invalid geometry, region, units or boundary"
+          },
+          "404": {
+            "description": "Object not owned"
+          },
+          "409": {
+            "description": "Geometry version changed"
+          }
+        }
+      }
+    },
+    "/v1/regions": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Create an immutable region on the current owned geometry. definition supports face_set, polygon_prism, box, sphere, axis_range, surface_layer, union, intersection and difference.",
+        "responses": {
+          "201": {
+            "description": "Owned operation result"
+          },
+          "400": {
+            "description": "Invalid geometry, region, units or boundary"
+          },
+          "404": {
+            "description": "Object not owned"
+          },
+          "409": {
+            "description": "Geometry version changed"
+          }
+        }
+      }
+    },
+    "/v1/regions/{region_id}": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Read an owned region with geometry version, definition and source face IDs.",
+        "responses": {
+          "200": {
+            "description": "Owned operation result"
+          },
+          "400": {
+            "description": "Invalid geometry, region, units or boundary"
+          },
+          "404": {
+            "description": "Object not owned"
+          },
+          "409": {
+            "description": "Geometry version changed"
+          }
+        }
+      }
+    },
+    "/v1/particle-sets": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Particleize the actual closed-solid interior. Supply geometry_id, spacing, units (m/cm/mm), and optional region_id. A surface selection alone has no volume; use surface_layer with thickness.",
+        "responses": {
+          "201": {
+            "description": "Owned operation result"
+          },
+          "400": {
+            "description": "Invalid geometry, region, units or boundary"
+          },
+          "404": {
+            "description": "Object not owned"
+          },
+          "409": {
+            "description": "Geometry version changed"
+          }
+        }
+      }
+    },
+    "/v1/particle-sets/{particle_set_id}/preview": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "MPM1 binary uses all particles by default (max_points=0), natural source order, float32 positions/scalars, uint32 IDs and complete bounds/ranges. Positive max_points explicitly requests a bounded preview. Studio postprocessing always uses all particles.",
+        "responses": {
+          "200": {
+            "description": "Owned operation result",
+            "content": {
+              "application/vnd.mpm.pointcloud": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid geometry, region, units or boundary"
+          },
+          "404": {
+            "description": "Object not owned"
+          },
+          "409": {
+            "description": "Geometry version changed"
+          }
+        },
+        "parameters": [
+          {
+            "name": "max_points",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200000,
+              "default": 0
+            }
+          },
+          {
+            "name": "particle_set_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/particle-sets/{particle_set_id}": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Read an immutable particle set. preview=true returns real initial positions in geometry units; solver input is always metres.",
+        "responses": {
+          "200": {
+            "description": "Owned operation result"
+          },
+          "400": {
+            "description": "Invalid geometry, region, units or boundary"
+          },
+          "404": {
+            "description": "Object not owned"
+          },
+          "409": {
+            "description": "Geometry version changed"
+          }
+        }
+      }
+    },
+    "/v1/particle-sets/boundary": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Map a fixed constraint, inward-positive pressure (Pa), or total_force (N) to solid particles. Supply particle_set_id, region_id, kind, optional axes/vector/value/tolerance. selection=volume supports fixed regions. Returns a new particle set; never changes prior submissions.",
+        "responses": {
+          "201": {
+            "description": "Owned operation result"
+          },
+          "400": {
+            "description": "Invalid geometry, region, units or boundary"
+          },
+          "404": {
+            "description": "Object not owned"
+          },
+          "409": {
+            "description": "Geometry version changed"
+          }
+        }
+      }
+    },
+    "/v1/validations/{validation_id}/particles": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "MPM1 binary uses all particles by default (max_points=0), natural source order, float32 positions/scalars, uint32 IDs and complete bounds/ranges. Positive max_points explicitly requests a bounded preview. Studio postprocessing always uses all particles.",
+        "responses": {
+          "200": {
+            "description": "Owned operation result",
+            "content": {
+              "application/vnd.mpm.pointcloud": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid geometry, region, units or boundary"
+          },
+          "404": {
+            "description": "Object not owned"
+          },
+          "409": {
+            "description": "Geometry version changed"
+          }
+        },
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "binary"
+              ],
+              "default": "json"
+            }
+          },
+          {
+            "name": "validation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/jobs/{job_id}/detail": {
+      "get": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Owned task metadata, local source/input/result paths, effective parameters and immutable domain.",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owned job"
+          },
+          "404": {
+            "description": "Job not owned"
+          },
+          "400": {
+            "description": "Invalid action"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}/metadata": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Rename title (1-160 characters) and/or archive a terminal job with archived boolean. No result deletion.",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owned job"
+          },
+          "404": {
+            "description": "Job not owned"
+          },
+          "400": {
+            "description": "Invalid action"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}/retry": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Create a new validated job from the original immutable YAML and particle snapshots. Requires idempotency_key, records parent_job_id. Never replaces the original record.",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owned job"
+          },
+          "404": {
+            "description": "Job not owned"
+          },
+          "400": {
+            "description": "Invalid action"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ComputationalDomain": {
+        "type": "object",
+        "nullable": true,
+        "description": "MPM fixed background domain. input bounds are grid.origin plus Lx/Ly/Lz in metres. geometry_draft is an unconfirmed modeling envelope with 10% padding, not a configured solver grid. Clients render only the outer edges and convert to geometry units when necessary.",
+        "required": [
+          "schema_version",
+          "solver",
+          "source",
+          "units",
+          "bounding_box",
+          "fixed_planes",
+          "outlet_planes"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "solver": {
+            "type": "string",
+            "enum": [
+              "mpm"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "input",
+              "geometry_draft"
+            ]
+          },
+          "units": {
+            "type": "string"
+          },
+          "display_units": {
+            "type": "string",
+            "description": "Explicit particleization units when the imported mesh did not embed units."
+          },
+          "bounding_box": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "fixed_planes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "plane",
+                "axes"
+              ],
+              "properties": {
+                "plane": {
+                  "type": "string"
+                },
+                "axes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "outlet_planes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

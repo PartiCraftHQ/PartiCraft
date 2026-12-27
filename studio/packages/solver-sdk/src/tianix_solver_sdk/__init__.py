@@ -1,0 +1,1 @@
+"""Tianix public client adapter."""

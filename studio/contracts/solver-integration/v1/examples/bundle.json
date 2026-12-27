@@ -1,0 +1,984 @@
+{
+  "notice": "仅为协议结构示例，不包含真实求解文件，不得作为用户任务回退。",
+  "examples": [
+    {
+      "name": "particles",
+      "profile_file": "../profiles/demo-particles.schema.json",
+      "descriptor": {
+        "protocol_version": "1.0.0",
+        "solver": {
+          "id": "demo.particles",
+          "version": "0.1.0",
+          "build": "contract-example-only"
+        },
+        "revision": "f00bf53932945f411429721bc1f6fd2bdfcf5297ed423c155e80cfdd35fb0042",
+        "display_name": "协议样例 particles",
+        "input_profiles": [
+          {
+            "id": "demo.particles",
+            "version": "1.0.0",
+            "label": "particles",
+            "schema": {
+              "artifact_id": "schema-particles",
+              "sha256": "671ea46b663beb0e62b2d9a27ce8672985a9839fc9f4667f3a4456a16aae63e2"
+            }
+          }
+        ],
+        "operations": [
+          {
+            "id": "solve",
+            "label": "求解",
+            "effect": "solver_job",
+            "input_profiles": [
+              {
+                "id": "demo.particles",
+                "version": "1.0.0"
+              }
+            ],
+            "required_features": []
+          }
+        ],
+        "representations": [
+          {
+            "id": "demo.points",
+            "version": "1.0.0"
+          }
+        ],
+        "features": [],
+        "commands": [
+          "cancel"
+        ],
+        "availability": {
+          "state": "configured"
+        }
+      },
+      "validation_request": {
+        "protocol_version": "1.0.0",
+        "workspace_id": "workspace-example",
+        "solver": {
+          "id": "demo.particles",
+          "version": "0.1.0",
+          "build": "contract-example-only",
+          "descriptor_revision": "f00bf53932945f411429721bc1f6fd2bdfcf5297ed423c155e80cfdd35fb0042"
+        },
+        "operation_id": "solve",
+        "profile": {
+          "id": "demo.particles",
+          "version": "1.0.0",
+          "schema_sha256": "671ea46b663beb0e62b2d9a27ce8672985a9839fc9f4667f3a4456a16aae63e2"
+        },
+        "document": {
+          "parameters": {
+            "material": {
+              "model": "demo.new_plastic",
+              "density": 1600
+            },
+            "integration": "demo.integrator",
+            "duration": 0.2
+          },
+          "assets": [],
+          "assumptions": [
+            "仅为协议测试数据，不代表实际求解能力。"
+          ]
+        },
+        "required_features": []
+      },
+      "validation": {
+        "validation_id": "validation-particles",
+        "status": "valid",
+        "solver": {
+          "id": "demo.particles",
+          "version": "0.1.0",
+          "build": "contract-example-only",
+          "descriptor_revision": "f00bf53932945f411429721bc1f6fd2bdfcf5297ed423c155e80cfdd35fb0042"
+        },
+        "profile": {
+          "id": "demo.particles",
+          "version": "1.0.0",
+          "schema_sha256": "671ea46b663beb0e62b2d9a27ce8672985a9839fc9f4667f3a4456a16aae63e2"
+        },
+        "operation_id": "solve",
+        "input_digest": "f45419c3dad17ae84c2a126a05c54702f61b031bdcce84b24a368dace78dbd95",
+        "resolved_input": {
+          "artifact_id": "resolved-particles",
+          "sha256": "f45419c3dad17ae84c2a126a05c54702f61b031bdcce84b24a368dace78dbd95"
+        },
+        "effective_parameters": {
+          "artifact_id": "effective-particles",
+          "sha256": "77275335f7f4e0dbeccd435a3776717214851b8d05765161073d0f60d1547889"
+        },
+        "expires_at": "2030-01-01T00:00:00Z",
+        "issues": []
+      },
+      "job_request": {
+        "protocol_version": "1.0.0",
+        "workspace_id": "workspace-example",
+        "validation_id": "validation-particles",
+        "idempotency_key": "example-particles"
+      },
+      "job": {
+        "job_id": "job-particles",
+        "workspace_id": "workspace-example",
+        "validation_id": "validation-particles",
+        "solver": {
+          "id": "demo.particles",
+          "version": "0.1.0",
+          "build": "contract-example-only",
+          "descriptor_revision": "f00bf53932945f411429721bc1f6fd2bdfcf5297ed423c155e80cfdd35fb0042"
+        },
+        "operation_id": "solve",
+        "status": "succeeded",
+        "progress": {
+          "fraction": 1
+        },
+        "input_digest": "f45419c3dad17ae84c2a126a05c54702f61b031bdcce84b24a368dace78dbd95",
+        "result_revision": "439b71274b1d4d2274568d52578edff47a7953daff1cbe2a4caadd1ea1fe7710",
+        "created_at": "2026-10-05T00:00:00Z"
+      },
+      "events": {
+        "events": [
+          {
+            "job_id": "job-particles",
+            "seq": 1,
+            "timestamp": "2026-10-05T00:00:01Z",
+            "type": "job.status",
+            "severity": "info",
+            "message": "样例事件",
+            "payload": {
+              "status": "succeeded"
+            }
+          }
+        ],
+        "next_seq": 1,
+        "oldest_seq": 1,
+        "has_more": false
+      },
+      "results": {
+        "protocol_version": "1.0.0",
+        "job_id": "job-particles",
+        "revision": "439b71274b1d4d2274568d52578edff47a7953daff1cbe2a4caadd1ea1fe7710",
+        "complete": true,
+        "datasets": [
+          {
+            "id": "body",
+            "label": "样例结果",
+            "axes": [
+              {
+                "id": "time",
+                "kind": "time",
+                "label": "时间",
+                "unit": "s"
+              }
+            ],
+            "fields": [
+              {
+                "id": "velocity",
+                "label": "velocity",
+                "unit": "m/s",
+                "data_type": "float64",
+                "shape": [
+                  3
+                ],
+                "components": [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "association": {
+                  "kind": "particle",
+                  "entity_set": "body",
+                  "spatial": true
+                },
+                "semantics": {
+                  "coordinate_system": "global_cartesian"
+                }
+              }
+            ],
+            "sample_index": {
+              "count": 2,
+              "inline": [
+                {
+                  "id": "start",
+                  "coordinates": {
+                    "time": 0
+                  },
+                  "field_ids": [
+                    "velocity"
+                  ],
+                  "representations": [
+                    {
+                      "format_id": "demo.points",
+                      "format_version": "1.0.0",
+                      "artifact": {
+                        "artifact_id": "frame-particles-1",
+                        "sha256": "074a295e93dcb3b11bbcfa94933bac0ca5172413da6d1c7715028a38cf3b4e81"
+                      },
+                      "semantics": "points",
+                      "lossy": false,
+                      "field_ids": [
+                        "velocity"
+                      ]
+                    }
+                  ],
+                  "topology_revision": "c6b45ebb61316883538838be3e15cd64f6bd68278602b21feedbb0e35251cefe"
+                },
+                {
+                  "id": "last",
+                  "coordinates": {
+                    "time": 0.2
+                  },
+                  "field_ids": [
+                    "velocity"
+                  ],
+                  "representations": [
+                    {
+                      "format_id": "demo.points",
+                      "format_version": "1.0.0",
+                      "artifact": {
+                        "artifact_id": "frame-particles-2",
+                        "sha256": "ca05d56130375cdd0bb4646aa10395711bd38f40ec5cddc0d0a17259f9cab89b"
+                      },
+                      "semantics": "points",
+                      "lossy": false,
+                      "field_ids": [
+                        "velocity"
+                      ]
+                    }
+                  ],
+                  "topology_revision": "c6b45ebb61316883538838be3e15cd64f6bd68278602b21feedbb0e35251cefe"
+                }
+              ]
+            }
+          }
+        ],
+        "artifacts": [
+          {
+            "artifact_id": "effective-particles",
+            "sha256": "77275335f7f4e0dbeccd435a3776717214851b8d05765161073d0f60d1547889",
+            "size_bytes": 128,
+            "media_type": "application/json",
+            "display_name": "effective-particles.dat",
+            "role": "parameters"
+          },
+          {
+            "artifact_id": "frame-particles-1",
+            "sha256": "074a295e93dcb3b11bbcfa94933bac0ca5172413da6d1c7715028a38cf3b4e81",
+            "size_bytes": 128,
+            "media_type": "application/octet-stream",
+            "display_name": "frame-particles-1.dat",
+            "role": "result"
+          },
+          {
+            "artifact_id": "frame-particles-2",
+            "sha256": "ca05d56130375cdd0bb4646aa10395711bd38f40ec5cddc0d0a17259f9cab89b",
+            "size_bytes": 128,
+            "media_type": "application/octet-stream",
+            "display_name": "frame-particles-2.dat",
+            "role": "result"
+          }
+        ],
+        "provenance": {
+          "solver": {
+            "id": "demo.particles",
+            "version": "0.1.0",
+            "build": "contract-example-only",
+            "descriptor_revision": "f00bf53932945f411429721bc1f6fd2bdfcf5297ed423c155e80cfdd35fb0042"
+          },
+          "adapter": {
+            "id": "demo.adapter",
+            "version": "0.1.0"
+          },
+          "profile": {
+            "id": "demo.particles",
+            "version": "1.0.0",
+            "schema_sha256": "671ea46b663beb0e62b2d9a27ce8672985a9839fc9f4667f3a4456a16aae63e2"
+          },
+          "validation_id": "validation-particles",
+          "input_digest": "f45419c3dad17ae84c2a126a05c54702f61b031bdcce84b24a368dace78dbd95",
+          "effective_parameters": {
+            "artifact_id": "effective-particles",
+            "sha256": "77275335f7f4e0dbeccd435a3776717214851b8d05765161073d0f60d1547889"
+          }
+        }
+      },
+      "preview_request": {
+        "dataset_id": "body",
+        "sample_id": "start",
+        "field_ids": [
+          "velocity"
+        ],
+        "accepted_formats": [
+          {
+            "id": "demo.points",
+            "version": "1.0.0"
+          }
+        ],
+        "budget": {
+          "max_entities": 200000,
+          "max_bytes": 8388608
+        },
+        "required_features": []
+      },
+      "preview": {
+        "dataset_id": "body",
+        "sample_id": "start",
+        "representation": {
+          "format_id": "demo.points",
+          "format_version": "1.0.0",
+          "artifact": {
+            "artifact_id": "frame-particles-1",
+            "sha256": "074a295e93dcb3b11bbcfa94933bac0ca5172413da6d1c7715028a38cf3b4e81"
+          },
+          "semantics": "points",
+          "lossy": false,
+          "field_ids": [
+            "velocity"
+          ]
+        },
+        "source_count": 1,
+        "display_count": 1,
+        "size_bytes": 128,
+        "reduction": {
+          "method": "none",
+          "range_scope": "full",
+          "extrema_preserved": true
+        }
+      }
+    },
+    {
+      "name": "mesh",
+      "profile_file": "../profiles/demo-mesh.schema.json",
+      "descriptor": {
+        "protocol_version": "1.0.0",
+        "solver": {
+          "id": "demo.mesh",
+          "version": "0.1.0",
+          "build": "contract-example-only"
+        },
+        "revision": "52fb425626a64b2ed4045ba2d1902e428ef46560bfcb42b35c7ce8fd9c9da72b",
+        "display_name": "协议样例 mesh",
+        "input_profiles": [
+          {
+            "id": "demo.mesh",
+            "version": "1.0.0",
+            "label": "mesh",
+            "schema": {
+              "artifact_id": "schema-mesh",
+              "sha256": "c08268a99f994ea7b376d234a7a939ea3c3a97a54191c832f2cbb0388321bdec"
+            }
+          }
+        ],
+        "operations": [
+          {
+            "id": "solve",
+            "label": "求解",
+            "effect": "solver_job",
+            "input_profiles": [
+              {
+                "id": "demo.mesh",
+                "version": "1.0.0"
+              }
+            ],
+            "required_features": []
+          }
+        ],
+        "representations": [
+          {
+            "id": "demo.mesh",
+            "version": "1.0.0"
+          }
+        ],
+        "features": [],
+        "commands": [
+          "cancel"
+        ],
+        "availability": {
+          "state": "configured"
+        }
+      },
+      "validation_request": {
+        "protocol_version": "1.0.0",
+        "workspace_id": "workspace-example",
+        "solver": {
+          "id": "demo.mesh",
+          "version": "0.1.0",
+          "build": "contract-example-only",
+          "descriptor_revision": "52fb425626a64b2ed4045ba2d1902e428ef46560bfcb42b35c7ce8fd9c9da72b"
+        },
+        "operation_id": "solve",
+        "profile": {
+          "id": "demo.mesh",
+          "version": "1.0.0",
+          "schema_sha256": "c08268a99f994ea7b376d234a7a939ea3c3a97a54191c832f2cbb0388321bdec"
+        },
+        "document": {
+          "parameters": {
+            "analysis": "harmonic",
+            "discretization": "demo.adaptive_high_order",
+            "frequencies": [
+              10,
+              20
+            ]
+          },
+          "assets": [],
+          "assumptions": [
+            "仅为协议测试数据，不代表实际求解能力。"
+          ]
+        },
+        "required_features": []
+      },
+      "validation": {
+        "validation_id": "validation-mesh",
+        "status": "valid",
+        "solver": {
+          "id": "demo.mesh",
+          "version": "0.1.0",
+          "build": "contract-example-only",
+          "descriptor_revision": "52fb425626a64b2ed4045ba2d1902e428ef46560bfcb42b35c7ce8fd9c9da72b"
+        },
+        "profile": {
+          "id": "demo.mesh",
+          "version": "1.0.0",
+          "schema_sha256": "c08268a99f994ea7b376d234a7a939ea3c3a97a54191c832f2cbb0388321bdec"
+        },
+        "operation_id": "solve",
+        "input_digest": "83491c8a63524b9d79e422f673f39a21c59a248d8d3c5348ad676a4b154842d2",
+        "resolved_input": {
+          "artifact_id": "resolved-mesh",
+          "sha256": "83491c8a63524b9d79e422f673f39a21c59a248d8d3c5348ad676a4b154842d2"
+        },
+        "effective_parameters": {
+          "artifact_id": "effective-mesh",
+          "sha256": "a47e6e5f147e1f52454705966d86bda17c8133038d0915d2de71e0629bad4f69"
+        },
+        "expires_at": "2030-01-01T00:00:00Z",
+        "issues": []
+      },
+      "job_request": {
+        "protocol_version": "1.0.0",
+        "workspace_id": "workspace-example",
+        "validation_id": "validation-mesh",
+        "idempotency_key": "example-mesh"
+      },
+      "job": {
+        "job_id": "job-mesh",
+        "workspace_id": "workspace-example",
+        "validation_id": "validation-mesh",
+        "solver": {
+          "id": "demo.mesh",
+          "version": "0.1.0",
+          "build": "contract-example-only",
+          "descriptor_revision": "52fb425626a64b2ed4045ba2d1902e428ef46560bfcb42b35c7ce8fd9c9da72b"
+        },
+        "operation_id": "solve",
+        "status": "succeeded",
+        "progress": {
+          "fraction": 1
+        },
+        "input_digest": "83491c8a63524b9d79e422f673f39a21c59a248d8d3c5348ad676a4b154842d2",
+        "result_revision": "6c689c58380feafb875a0b663d202bc44ce59804b24dc46dca74a67d7092c6c1",
+        "created_at": "2026-10-05T00:00:00Z"
+      },
+      "events": {
+        "events": [
+          {
+            "job_id": "job-mesh",
+            "seq": 1,
+            "timestamp": "2026-10-05T00:00:01Z",
+            "type": "job.status",
+            "severity": "info",
+            "message": "样例事件",
+            "payload": {
+              "status": "succeeded"
+            }
+          }
+        ],
+        "next_seq": 1,
+        "oldest_seq": 1,
+        "has_more": false
+      },
+      "results": {
+        "protocol_version": "1.0.0",
+        "job_id": "job-mesh",
+        "revision": "6c689c58380feafb875a0b663d202bc44ce59804b24dc46dca74a67d7092c6c1",
+        "complete": true,
+        "datasets": [
+          {
+            "id": "body",
+            "label": "样例结果",
+            "axes": [
+              {
+                "id": "frequency",
+                "kind": "frequency",
+                "label": "频率",
+                "unit": "Hz"
+              }
+            ],
+            "fields": [
+              {
+                "id": "displacement",
+                "label": "displacement",
+                "unit": "m",
+                "data_type": "float64",
+                "shape": [
+                  3
+                ],
+                "components": [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "association": {
+                  "kind": "node",
+                  "entity_set": "body",
+                  "spatial": true
+                },
+                "semantics": {
+                  "coordinate_system": "global_cartesian"
+                }
+              }
+            ],
+            "sample_index": {
+              "count": 2,
+              "inline": [
+                {
+                  "id": "10Hz",
+                  "coordinates": {
+                    "frequency": 10
+                  },
+                  "field_ids": [
+                    "displacement"
+                  ],
+                  "representations": [
+                    {
+                      "format_id": "demo.mesh",
+                      "format_version": "1.0.0",
+                      "artifact": {
+                        "artifact_id": "frame-mesh-1",
+                        "sha256": "5f0cb31c99810d938775c5daf2e772498e58086221299b4214543fc49bf29889"
+                      },
+                      "semantics": "mesh",
+                      "lossy": false,
+                      "field_ids": [
+                        "displacement"
+                      ]
+                    }
+                  ],
+                  "topology_revision": "4265468463d4efd534fedc82b783229e2184b6161e2d0a87535abaae05c91b30"
+                },
+                {
+                  "id": "20Hz",
+                  "coordinates": {
+                    "frequency": 20
+                  },
+                  "field_ids": [
+                    "displacement"
+                  ],
+                  "representations": [
+                    {
+                      "format_id": "demo.mesh",
+                      "format_version": "1.0.0",
+                      "artifact": {
+                        "artifact_id": "frame-mesh-2",
+                        "sha256": "b273e2b3eee8460706d89cf30176162c56b0f529dac4455a3df9b785a281aa3a"
+                      },
+                      "semantics": "mesh",
+                      "lossy": false,
+                      "field_ids": [
+                        "displacement"
+                      ]
+                    }
+                  ],
+                  "topology_revision": "f2bd83221822ddbce65c0c734295f34d21f868c93cf7a997c7ded244c563d647"
+                }
+              ]
+            }
+          }
+        ],
+        "artifacts": [
+          {
+            "artifact_id": "effective-mesh",
+            "sha256": "a47e6e5f147e1f52454705966d86bda17c8133038d0915d2de71e0629bad4f69",
+            "size_bytes": 128,
+            "media_type": "application/json",
+            "display_name": "effective-mesh.dat",
+            "role": "parameters"
+          },
+          {
+            "artifact_id": "frame-mesh-1",
+            "sha256": "5f0cb31c99810d938775c5daf2e772498e58086221299b4214543fc49bf29889",
+            "size_bytes": 128,
+            "media_type": "application/octet-stream",
+            "display_name": "frame-mesh-1.dat",
+            "role": "result"
+          },
+          {
+            "artifact_id": "frame-mesh-2",
+            "sha256": "b273e2b3eee8460706d89cf30176162c56b0f529dac4455a3df9b785a281aa3a",
+            "size_bytes": 128,
+            "media_type": "application/octet-stream",
+            "display_name": "frame-mesh-2.dat",
+            "role": "result"
+          }
+        ],
+        "provenance": {
+          "solver": {
+            "id": "demo.mesh",
+            "version": "0.1.0",
+            "build": "contract-example-only",
+            "descriptor_revision": "52fb425626a64b2ed4045ba2d1902e428ef46560bfcb42b35c7ce8fd9c9da72b"
+          },
+          "adapter": {
+            "id": "demo.adapter",
+            "version": "0.1.0"
+          },
+          "profile": {
+            "id": "demo.mesh",
+            "version": "1.0.0",
+            "schema_sha256": "c08268a99f994ea7b376d234a7a939ea3c3a97a54191c832f2cbb0388321bdec"
+          },
+          "validation_id": "validation-mesh",
+          "input_digest": "83491c8a63524b9d79e422f673f39a21c59a248d8d3c5348ad676a4b154842d2",
+          "effective_parameters": {
+            "artifact_id": "effective-mesh",
+            "sha256": "a47e6e5f147e1f52454705966d86bda17c8133038d0915d2de71e0629bad4f69"
+          }
+        }
+      },
+      "preview_request": {
+        "dataset_id": "body",
+        "sample_id": "10Hz",
+        "field_ids": [
+          "displacement"
+        ],
+        "accepted_formats": [
+          {
+            "id": "demo.mesh",
+            "version": "1.0.0"
+          }
+        ],
+        "budget": {
+          "max_entities": 200000,
+          "max_bytes": 8388608
+        },
+        "required_features": []
+      },
+      "preview": {
+        "dataset_id": "body",
+        "sample_id": "10Hz",
+        "representation": {
+          "format_id": "demo.mesh",
+          "format_version": "1.0.0",
+          "artifact": {
+            "artifact_id": "frame-mesh-1",
+            "sha256": "5f0cb31c99810d938775c5daf2e772498e58086221299b4214543fc49bf29889"
+          },
+          "semantics": "mesh",
+          "lossy": false,
+          "field_ids": [
+            "displacement"
+          ]
+        },
+        "source_count": 1,
+        "display_count": 1,
+        "size_bytes": 128,
+        "reduction": {
+          "method": "none",
+          "range_scope": "full",
+          "extrema_preserved": true
+        }
+      }
+    },
+    {
+      "name": "scalar",
+      "profile_file": "../profiles/demo-scalar.schema.json",
+      "descriptor": {
+        "protocol_version": "1.0.0",
+        "solver": {
+          "id": "demo.scalar",
+          "version": "0.1.0",
+          "build": "contract-example-only"
+        },
+        "revision": "223946c106f603b9f48a3aa29910a1e8a5c4b6dda089066375554310b9e160da",
+        "display_name": "协议样例 scalar",
+        "input_profiles": [
+          {
+            "id": "demo.scalar",
+            "version": "1.0.0",
+            "label": "scalar",
+            "schema": {
+              "artifact_id": "schema-scalar",
+              "sha256": "90b6b81580671c02af7dab174026272f186d33abf69ffb895fffa2d18b37df6f"
+            }
+          }
+        ],
+        "operations": [
+          {
+            "id": "solve",
+            "label": "求解",
+            "effect": "solver_job",
+            "input_profiles": [
+              {
+                "id": "demo.scalar",
+                "version": "1.0.0"
+              }
+            ],
+            "required_features": []
+          }
+        ],
+        "representations": [
+          {
+            "id": "demo.table",
+            "version": "1.0.0"
+          }
+        ],
+        "features": [],
+        "commands": [
+          "cancel"
+        ],
+        "availability": {
+          "state": "configured"
+        }
+      },
+      "validation_request": {
+        "protocol_version": "1.0.0",
+        "workspace_id": "workspace-example",
+        "solver": {
+          "id": "demo.scalar",
+          "version": "0.1.0",
+          "build": "contract-example-only",
+          "descriptor_revision": "223946c106f603b9f48a3aa29910a1e8a5c4b6dda089066375554310b9e160da"
+        },
+        "operation_id": "solve",
+        "profile": {
+          "id": "demo.scalar",
+          "version": "1.0.0",
+          "schema_sha256": "90b6b81580671c02af7dab174026272f186d33abf69ffb895fffa2d18b37df6f"
+        },
+        "document": {
+          "parameters": {
+            "operation": "estimate",
+            "tolerance": 0.001
+          },
+          "assets": [],
+          "assumptions": [
+            "仅为协议测试数据，不代表实际求解能力。"
+          ]
+        },
+        "required_features": []
+      },
+      "validation": {
+        "validation_id": "validation-scalar",
+        "status": "valid",
+        "solver": {
+          "id": "demo.scalar",
+          "version": "0.1.0",
+          "build": "contract-example-only",
+          "descriptor_revision": "223946c106f603b9f48a3aa29910a1e8a5c4b6dda089066375554310b9e160da"
+        },
+        "profile": {
+          "id": "demo.scalar",
+          "version": "1.0.0",
+          "schema_sha256": "90b6b81580671c02af7dab174026272f186d33abf69ffb895fffa2d18b37df6f"
+        },
+        "operation_id": "solve",
+        "input_digest": "f3d71b8eb1dd9a5f68708f2467a6062e13373d4911fbb3cdd415870f580d0490",
+        "resolved_input": {
+          "artifact_id": "resolved-scalar",
+          "sha256": "f3d71b8eb1dd9a5f68708f2467a6062e13373d4911fbb3cdd415870f580d0490"
+        },
+        "effective_parameters": {
+          "artifact_id": "effective-scalar",
+          "sha256": "3233ca64c104dfa48bf1c90d4759b9d921165a35a6e1dc4a38771497ab4c70fc"
+        },
+        "expires_at": "2030-01-01T00:00:00Z",
+        "issues": []
+      },
+      "job_request": {
+        "protocol_version": "1.0.0",
+        "workspace_id": "workspace-example",
+        "validation_id": "validation-scalar",
+        "idempotency_key": "example-scalar"
+      },
+      "job": {
+        "job_id": "job-scalar",
+        "workspace_id": "workspace-example",
+        "validation_id": "validation-scalar",
+        "solver": {
+          "id": "demo.scalar",
+          "version": "0.1.0",
+          "build": "contract-example-only",
+          "descriptor_revision": "223946c106f603b9f48a3aa29910a1e8a5c4b6dda089066375554310b9e160da"
+        },
+        "operation_id": "solve",
+        "status": "succeeded",
+        "progress": {
+          "fraction": 1
+        },
+        "input_digest": "f3d71b8eb1dd9a5f68708f2467a6062e13373d4911fbb3cdd415870f580d0490",
+        "result_revision": "9314bf3b3ad7d30a879fbe91ea190e18bf08604dd1b0993ff158e561bb608a75",
+        "created_at": "2026-10-05T00:00:00Z"
+      },
+      "events": {
+        "events": [
+          {
+            "job_id": "job-scalar",
+            "seq": 1,
+            "timestamp": "2026-10-05T00:00:01Z",
+            "type": "job.status",
+            "severity": "info",
+            "message": "样例事件",
+            "payload": {
+              "status": "succeeded"
+            }
+          }
+        ],
+        "next_seq": 1,
+        "oldest_seq": 1,
+        "has_more": false
+      },
+      "results": {
+        "protocol_version": "1.0.0",
+        "job_id": "job-scalar",
+        "revision": "9314bf3b3ad7d30a879fbe91ea190e18bf08604dd1b0993ff158e561bb608a75",
+        "complete": true,
+        "datasets": [
+          {
+            "id": "body",
+            "label": "样例结果",
+            "axes": [],
+            "fields": [
+              {
+                "id": "estimate",
+                "label": "estimate",
+                "unit": "1",
+                "data_type": "float64",
+                "shape": [],
+                "components": [
+                  "value"
+                ],
+                "association": {
+                  "kind": "global",
+                  "entity_set": "whole",
+                  "spatial": false
+                },
+                "semantics": {}
+              }
+            ],
+            "sample_index": {
+              "count": 1,
+              "inline": [
+                {
+                  "id": "static",
+                  "coordinates": {},
+                  "field_ids": [
+                    "estimate"
+                  ],
+                  "representations": [
+                    {
+                      "format_id": "demo.table",
+                      "format_version": "1.0.0",
+                      "artifact": {
+                        "artifact_id": "frame-scalar-1",
+                        "sha256": "ceb026a6360252e31fe7636c1c13b1ac91884d48e9a423bd62c6b9fdb0ac5418"
+                      },
+                      "semantics": "table",
+                      "lossy": false,
+                      "field_ids": [
+                        "estimate"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "artifacts": [
+          {
+            "artifact_id": "effective-scalar",
+            "sha256": "3233ca64c104dfa48bf1c90d4759b9d921165a35a6e1dc4a38771497ab4c70fc",
+            "size_bytes": 128,
+            "media_type": "application/json",
+            "display_name": "effective-scalar.dat",
+            "role": "parameters"
+          },
+          {
+            "artifact_id": "frame-scalar-1",
+            "sha256": "ceb026a6360252e31fe7636c1c13b1ac91884d48e9a423bd62c6b9fdb0ac5418",
+            "size_bytes": 128,
+            "media_type": "application/octet-stream",
+            "display_name": "frame-scalar-1.dat",
+            "role": "result"
+          }
+        ],
+        "provenance": {
+          "solver": {
+            "id": "demo.scalar",
+            "version": "0.1.0",
+            "build": "contract-example-only",
+            "descriptor_revision": "223946c106f603b9f48a3aa29910a1e8a5c4b6dda089066375554310b9e160da"
+          },
+          "adapter": {
+            "id": "demo.adapter",
+            "version": "0.1.0"
+          },
+          "profile": {
+            "id": "demo.scalar",
+            "version": "1.0.0",
+            "schema_sha256": "90b6b81580671c02af7dab174026272f186d33abf69ffb895fffa2d18b37df6f"
+          },
+          "validation_id": "validation-scalar",
+          "input_digest": "f3d71b8eb1dd9a5f68708f2467a6062e13373d4911fbb3cdd415870f580d0490",
+          "effective_parameters": {
+            "artifact_id": "effective-scalar",
+            "sha256": "3233ca64c104dfa48bf1c90d4759b9d921165a35a6e1dc4a38771497ab4c70fc"
+          }
+        }
+      },
+      "preview_request": {
+        "dataset_id": "body",
+        "sample_id": "static",
+        "field_ids": [
+          "estimate"
+        ],
+        "accepted_formats": [
+          {
+            "id": "demo.table",
+            "version": "1.0.0"
+          }
+        ],
+        "budget": {
+          "max_entities": 200000,
+          "max_bytes": 8388608
+        },
+        "required_features": []
+      },
+      "preview": {
+        "dataset_id": "body",
+        "sample_id": "static",
+        "representation": {
+          "format_id": "demo.table",
+          "format_version": "1.0.0",
+          "artifact": {
+            "artifact_id": "frame-scalar-1",
+            "sha256": "ceb026a6360252e31fe7636c1c13b1ac91884d48e9a423bd62c6b9fdb0ac5418"
+          },
+          "semantics": "table",
+          "lossy": false,
+          "field_ids": [
+            "estimate"
+          ]
+        },
+        "source_count": 1,
+        "display_count": 1,
+        "size_bytes": 128,
+        "reduction": {
+          "method": "none",
+          "range_scope": "full",
+          "extrema_preserved": true
+        }
+      }
+    }
+  ]
+}

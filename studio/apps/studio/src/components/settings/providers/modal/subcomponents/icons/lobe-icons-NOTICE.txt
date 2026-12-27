@@ -1,0 +1,4 @@
+anthropic.svg, google.svg, openai.svg, deepseek-color.svg, kimi-color.svg, zhipu-color.svg, codex.svg and grok.svg are from Lobe Icons
+(https://github.com/lobehub/lobe-icons/tree/a177c1e817204f8ddc0c8993610ca674fc6d9767/packages/static-svg/icons).
+See lobe-icons-LICENSE.txt. The logos identify their respective providers.
+

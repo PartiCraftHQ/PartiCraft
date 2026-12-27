@@ -1,0 +1,58 @@
+// cad_diagnostics from cached host previews for synthetic Plate receipts (HUB125).
+export const sampling = {
+  both: {
+    unsampled_solid_count: 2,
+    sampling_basis: 'assigned_before_rigid_exclusion',
+    boundary_only_solid_count: 1,
+    no_strict_interior_solid_count: 3,
+    no_candidate_solid_count: 2,
+    affected_part_count: 1,
+    parts: [
+      {
+        asset_sha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        part_id: 'Plate',
+        receipt: 'inputs/cad-assets-X/receipt.json',
+        unsampled_solid_count: 2,
+        unsampled_solid_indices: [2, 5],
+        no_candidate_solid_count: 2,
+        no_candidate_solid_indices: [2, 5],
+        boundary_only_solid_count: 1,
+        boundary_only_solid_indices: [7],
+        no_strict_interior_solid_count: 3,
+        no_strict_interior_solid_indices: [2, 5, 7],
+      },
+    ],
+    severity: 'warning',
+  },
+  edge: {
+    unsampled_solid_count: 0,
+    sampling_basis: 'assigned_before_rigid_exclusion',
+    boundary_only_solid_count: 1,
+    no_strict_interior_solid_count: 1,
+    no_candidate_solid_count: 0,
+    affected_part_count: 1,
+    parts: [
+      {
+        asset_sha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        part_id: 'Plate',
+        receipt: 'inputs/cad-assets-X/receipt.json',
+        unsampled_solid_count: 0,
+        unsampled_solid_indices: [],
+        no_candidate_solid_count: 0,
+        no_candidate_solid_indices: [],
+        boundary_only_solid_count: 1,
+        boundary_only_solid_indices: [7],
+        no_strict_interior_solid_count: 1,
+        no_strict_interior_solid_indices: [7],
+      },
+    ],
+    severity: 'warning',
+  },
+  zero: {
+    unsampled_solid_count: 0,
+    sampling_basis: 'assigned_before_rigid_exclusion',
+    boundary_only_solid_count: 0,
+    no_strict_interior_solid_count: 0,
+    no_candidate_solid_count: 0,
+  },
+};

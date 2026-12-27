@@ -1,0 +1,528 @@
+openapi: 3.1.0
+info:
+  title: PartiCraft Local Compute API
+  version: 1.0.0
+  description: Independent local compute gateway. MPM /v1 endpoints retain the separate
+    Solver API contract. No Studio, Agent, or LLM is required.
+servers:
+- url: http://127.0.0.1:18788
+security:
+- LocalIdentity: []
+components:
+  securitySchemes:
+    LocalIdentity:
+      type: http
+      scheme: bearer
+  parameters:
+    Workspace:
+      in: header
+      name: X-Workspace-Id
+      required: true
+      schema:
+        type: string
+    Job:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string
+        pattern: ^run-[0-9a-f]+$
+  schemas:
+    Vec3:
+      type: array
+      minItems: 3
+      maxItems: 3
+      items:
+        type: number
+    Model:
+      type: object
+      additionalProperties: false
+      required:
+      - schema_version
+      - units
+      - analysis
+      - mesh
+      - material
+      - constraints
+      - loads
+      properties:
+        schema_version:
+          const: fem-solid/v1
+        units:
+          const: SI
+        analysis:
+          const: linear_static
+        assumptions:
+          type: array
+          items:
+            type: string
+        mesh:
+          oneOf:
+          - type: object
+            additionalProperties: false
+            required:
+            - type
+            - size
+            - divisions
+            properties:
+              type:
+                const: box
+              size:
+                $ref: '#/components/schemas/Vec3'
+              origin:
+                $ref: '#/components/schemas/Vec3'
+              divisions:
+                type: array
+                minItems: 3
+                maxItems: 3
+                items:
+                  type: integer
+                  minimum: 1
+                  maximum: 100
+          - type: object
+            additionalProperties: false
+            required:
+            - type
+            - nodes
+            - elements
+            - cell_type
+            properties:
+              type:
+                const: explicit
+              cell_type:
+                enum:
+                - hex8
+                - tet4
+              nodes:
+                type: array
+                minItems: 4
+                maxItems: 100000
+                items:
+                  $ref: '#/components/schemas/Vec3'
+              elements:
+                type: array
+                minItems: 1
+                maxItems: 150000
+                items:
+                  type: array
+                  minItems: 4
+                  maxItems: 8
+                  items:
+                    type: integer
+                    minimum: 0
+        material:
+          type: object
+          additionalProperties: false
+          required:
+          - E
+          - nu
+          properties:
+            E:
+              type: number
+              exclusiveMinimum: 0
+            nu:
+              type: number
+              exclusiveMinimum: -1
+              exclusiveMaximum: 0.5
+        constraints:
+          type: array
+          minItems: 1
+          items:
+            allOf:
+            - $ref: '#/components/schemas/Region'
+            - type: object
+              required:
+              - components
+              properties:
+                components:
+                  type: array
+                  minItems: 1
+                  items:
+                    enum:
+                    - 0
+                    - 1
+                    - 2
+        loads:
+          type: array
+          minItems: 1
+          description: Total force in N, equally distributed across selected nodes.
+            Not a pressure condition.
+          items:
+            allOf:
+            - $ref: '#/components/schemas/Region'
+            - type: object
+              required:
+              - force
+              properties:
+                force:
+                  $ref: '#/components/schemas/Vec3'
+    AbaqusDeckInput:
+      type: object
+      additionalProperties: false
+      required:
+      - schema_version
+      - deck
+      properties:
+        schema_version:
+          const: abaqus-deck/v1
+        title:
+          type: string
+          maxLength: 160
+        deck:
+          type: string
+          minLength: 1
+          description: Complete Abaqus input text. Keywords and data blocks are preserved in order; semantic support is checked by the installed Abaqus version.
+        assets:
+          type: array
+          description: Auxiliary relative input files copied beside model.inp for INCLUDE and table data.
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - path
+            properties:
+              path:
+                type: string
+              content:
+                type: string
+                description: UTF-8 text content for a small auxiliary file.
+              content_base64:
+                type: string
+                description: Strict RFC 4648 Base64 for binary or non-UTF-8 auxiliary files.
+            oneOf:
+            - required:
+              - content
+            - required:
+              - content_base64
+        assumptions:
+          type: array
+          items:
+            type: string
+      description: Open Abaqus keyword profile for preprocessing. It is not restricted to the legacy fem-solid/v1 fields; unknown keywords are retained and are not silently removed.
+    Region:
+      type: object
+      oneOf:
+      - required:
+        - nodes
+      - required:
+        - axis
+        - value
+      properties:
+        nodes:
+          type: array
+          minItems: 1
+          items:
+            type: integer
+            minimum: 0
+        axis:
+          enum:
+          - 0
+          - 1
+          - 2
+        value:
+          type: number
+  responses:
+    Json:
+      description: JSON response; public object ownership is scoped to the authenticated
+        local workspace.
+      content:
+        application/json:
+          schema:
+            type: object
+paths:
+  /compute/v1/health:
+    get:
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/installations:
+    get:
+      description: Only status=ready installations may be submitted. Capabilities
+        and resource limits are included.
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/discovery:
+    get:
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+    post:
+      description: Background bounded scan and real single-core license/solve/export
+        probe.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                paths:
+                  type: array
+                  maxItems: 8
+                  items:
+                    type: string
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/discovery/cancel:
+    post:
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/workspaces:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - path
+              properties:
+                path:
+                  type: string
+                  description: Absolute local project directory
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/state:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    get:
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/files:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - $ref: '#/components/schemas/Model'
+              - $ref: '#/components/schemas/AbaqusDeckInput'
+      responses:
+        '201':
+          $ref: '#/components/responses/Json'
+  /compute/v1/validations:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - file_id
+              - installation_id
+              properties:
+                file_id:
+                  type: string
+                installation_id:
+                  type: string
+      responses:
+        '201':
+          $ref: '#/components/responses/Json'
+  /compute/v1/validations/{id}/preflight:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: string
+    post:
+      description: Run the selected native solver's input/data check in an isolated copy. This does not submit or solve the analysis.
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/validations/{id}/inspect:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: string
+    get:
+      description: Return the ordered Abaqus keyword structure and line ranges without returning raw input text.
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/validations/{id}/edit:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: string
+    post:
+      description: Apply explicit lossless keyword-block edits and create a new immutable validation revision.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - operations
+              properties:
+                title:
+                  type: string
+                operations:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/validations/{id}/input:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: string
+    get:
+      description: Download the prepared model.inp for the authenticated workspace.
+      responses:
+        '200':
+          description: UTF-8 Abaqus input file
+          content:
+            text/plain:
+              schema:
+                type: string
+  /compute/v1/jobs:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - validation_id
+              - idempotency_key
+              properties:
+                validation_id:
+                  type: string
+                installation_id:
+                  type: string
+                idempotency_key:
+                  type: string
+                  minLength: 1
+                  maxLength: 160
+      responses:
+        '202':
+          $ref: '#/components/responses/Json'
+      parameters:
+      - $ref: '#/components/parameters/Workspace'
+      description: Persist an immutable input and enqueue for one local execution
+        slot. Immediate receipt. Maximum wall time 3600 seconds, excluding queue wait.
+    get:
+      description: 'Lightweight authenticated local task index. Filters: q,status
+        (active/terminal/exact),workspace_id,workspace_prefix,archived (false/true/all),since,until,sort.
+        Pagination offset and limit (1-100). Returns jobs,total,active_count. No result
+        data loaded.'
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/jobs/{id}:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - $ref: '#/components/parameters/Job'
+    get:
+      description: States queued/running/completed/failed/cancelled/interrupted. Unknown
+        numeric progress is null.
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/jobs/{id}/cancel:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - $ref: '#/components/parameters/Job'
+    post:
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/jobs/{id}/results:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - $ref: '#/components/parameters/Job'
+    get:
+      description: Manifest with real fields, frames, and original local artifacts.
+        Does not copy or download native result files.
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/jobs/{id}/frames/{index}:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - $ref: '#/components/parameters/Job'
+    - in: path
+      name: index
+      required: true
+      schema:
+        type: integer
+        minimum: 0
+    get:
+      description: Surface geometry, mesh_fields with node/cell association, and actual
+        ranges.
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/jobs/{id}/artifacts/{filename}:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - $ref: '#/components/parameters/Job'
+    - in: path
+      name: filename
+      required: true
+      schema:
+        type: string
+    get:
+      responses:
+        '200':
+          description: Original result file, streamed on explicit request.
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /compute/v1/jobs/{id}/detail:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - $ref: '#/components/parameters/Job'
+    get:
+      description: Metadata, local paths and immutable input parameters.
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/jobs/{id}/metadata:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - $ref: '#/components/parameters/Job'
+    post:
+      description: Rename title or archive terminal record. Does not delete results.
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'
+  /compute/v1/jobs/{id}/retry:
+    parameters:
+    - $ref: '#/components/parameters/Workspace'
+    - $ref: '#/components/parameters/Job'
+    post:
+      description: Revalidate the immutable input snapshot and create a child task;
+        idempotency_key is required.
+      responses:
+        '200':
+          $ref: '#/components/responses/Json'

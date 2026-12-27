@@ -1,0 +1,12 @@
+[
+  {
+    "id": "computercontroller",
+    "name": "computercontroller",
+    "display_name": "文档工具",
+    "description": "在当前对话目录内创建和编辑 Word、Excel，提取 PDF 文字和图片。",
+    "enabled": true,
+    "type": "builtin",
+    "available_tools": ["docx_tool", "xlsx_tool", "pdf_tool"],
+    "timeout": 360
+  }
+]

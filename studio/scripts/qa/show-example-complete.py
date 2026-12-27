@@ -1,0 +1,9 @@
+"""Developer-only visible result integration, not internal AI acceptance."""
+from pathlib import Path
+import sys,os,json,hashlib,time
+repo=Path(__file__).resolve().parents[2];sys.path[:0]=[str(repo/'packages/solver-mcp/src'),str(repo/'packages/solver-sdk/src')];os.environ['PARTICRAFT_RUNTIME_ROOT']=str(repo/'.local/runtime')
+from tianix_solver_mcp import native_results
+from tianix_solver_sdk.integration import SolverIntegrationClient
+w=json.loads((repo/'artifacts/example-grasp/workspace.json').read_text(encoding='utf8'));root=Path(w['workspace']['path']);state=json.loads((root/'.solver-integration/state.json').read_text(encoding='utf8'));job='job-162c510c044c4cf6b3209d60b0c5acea'
+client=SolverIntegrationClient('http://127.0.0.1:18789',(repo/'.local/data/solver-mpm-2.0.0/service.token').read_text().strip(),state['workspace_id']);model=root/'models/OpenMANIPULATOR-X 机械臂装配.FCStd';before=hashlib.sha256(model.read_bytes()).hexdigest()
+started=time.monotonic();result=native_results.show(root,dict(job_id=job,dataset_id='solid',field_id='solid.displacement',component='magnitude',display_budget=100000,wait_seconds=30),client,job);record=dict(verification='developer-only; internal Agent is blocked by provider credits',seconds=time.monotonic()-started,result=result,source_model_sha256_before=before,source_model_sha256_after=hashlib.sha256(model.read_bytes()).hexdigest());(repo/'artifacts/example-grasp/native-show-qa.json').write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf8');print(json.dumps({'seconds':record['seconds'],'ok':result.get('ok'),'pending':result.get('pending'),'error':result.get('error'),'summary':result.get('summary'),'catalog_path':result.get('catalog_path'),'display_count':result.get('display_count'),'source_count':result.get('source_count'),'source_unchanged':record['source_model_sha256_before']==record['source_model_sha256_after']},ensure_ascii=False),flush=True)

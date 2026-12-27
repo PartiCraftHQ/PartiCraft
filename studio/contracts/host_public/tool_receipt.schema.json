@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://particraft.dev/contracts/host_public/v1/tool_receipt.schema.json",
+  "title": "PartiCraft Host Tool Receipt Contract v1",
+  "description": "Three-way tool output envelope splitting compact model facts, UI display metadata/handles, and retrievable evidence references.",
+  "type": "object",
+  "required": ["schema_version", "model_view", "refs"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "model_view": {
+      "type": "object"
+    },
+    "ui_view": {
+      "type": ["object", "null"]
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "$ref": "resource_handle.schema.json"
+      }
+    },
+    "truncated": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

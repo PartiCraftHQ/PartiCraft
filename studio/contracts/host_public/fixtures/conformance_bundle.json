@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic CI fixtures for contracts/host_public v1. Contains no real user projects, paths, credentials, or conversations.",
+  "operations": [
+    {
+      "op_id": "pytask-synth-001",
+      "kind": "project_python",
+      "status": "running",
+      "seq": 3,
+      "log_offset": 128,
+      "log_delta": "step 2: meshing body\n",
+      "log_bytes": 149,
+      "unchanged": false,
+      "idempotency_key": "mesh-run-rev2",
+      "exit_code": null,
+      "user_action_id": "act-001",
+      "model_turn_id": "turn-001",
+      "attempt_id": null,
+      "generation": null,
+      "artifacts": [
+        {
+          "ref": "artifact://task-log/pytask-synth-001",
+          "kind": "task_log",
+          "relative_path": ".particraft/tasks/pytask-synth-001/output.log",
+          "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "size_bytes": 149
+        }
+      ],
+      "error": null,
+      "continuation": {
+        "continuation_id": "cont-pytask-synth-001",
+        "state": "waiting",
+        "intent_revision": 1,
+        "terminal_seq": null,
+        "claimed_by": null
+      }
+    },
+    {
+      "op_id": "cad-read-synth-002",
+      "kind": "cad_read",
+      "status": "completed",
+      "seq": 1,
+      "log_offset": 0,
+      "log_delta": "",
+      "log_bytes": 0,
+      "unchanged": false,
+      "exit_code": 0,
+      "generation": 4,
+      "artifacts": [],
+      "error": null,
+      "continuation": null
+    }
+  ],
+  "resource_handles": [
+    {
+      "handle": "resource://cad/doc-synth/rev-4/mesh.mpb1",
+      "workspace_scope": "ws-synth-001",
+      "caller_scope": "win-1:cad-viewport",
+      "kind": "cad_mesh",
+      "document_id": "doc-synth",
+      "revision": 4,
+      "format": "mpb1",
+      "unit": "mm",
+      "precision": "float64",
+      "byte_length": 65536,
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expires_at_ms": 1766200000000
+    },
+    {
+      "handle": "artifact://task-log/pytask-synth-001/stdout",
+      "workspace_scope": "ws-synth-001",
+      "kind": "task_log",
+      "revision": 3,
+      "format": "text/plain",
+      "unit": "bytes",
+      "precision": "exact",
+      "byte_length": 149
+    }
+  ],
+  "tool_receipts": [
+    {
+      "schema_version": 1,
+      "model_view": {
+        "document_id": "doc-synth",
+        "revision": 4,
+        "solid_count": 2,
+        "face_count": 12
+      },
+      "ui_view": {
+        "document_id": "doc-synth",
+        "revision": 4,
+        "mesh_handle": "resource://cad/doc-synth/rev-4/mesh.mpb1"
+      },
+      "refs": [
+        {
+          "handle": "resource://cad/doc-synth/rev-4/mesh.mpb1",
+          "workspace_scope": "ws-synth-001",
+          "kind": "cad_mesh",
+          "document_id": "doc-synth",
+          "revision": 4,
+          "format": "mpb1",
+          "unit": "mm",
+          "precision": "float64",
+          "byte_length": 65536
+        }
+      ],
+      "truncated": false
+    }
+  ],
+  "telemetry_records": [
+    {
+      "record_type": "ai_request",
+      "session_id": "sess-synth-001",
+      "user_action_id": "act-001",
+      "model_turn_id": "turn-001",
+      "attempt_id": "att-001",
+      "trigger_reason": "new_turn",
+      "provider": "openai",
+      "model": "gpt-synth",
+      "created_timestamp": 1766190000,
+      "seg1_system_bytes": 4096,
+      "seg2_tools_bytes": 8192,
+      "seg3_folded_bytes": 0,
+      "seg4_snapshot_bytes": 512,
+      "seg5_active_bytes": 1024,
+      "image_count": 0,
+      "est_input_tokens": 3456,
+      "input_tokens": 3500,
+      "cache_read_tokens": 1200,
+      "cache_write_tokens": 0,
+      "output_tokens": 256,
+      "total_tokens": 3756,
+      "cost_source": "provider_reported"
+    },
+    {
+      "record_type": "desktop_trace",
+      "trace_id": "trace-synth-001",
+      "op_id": "cad-read-synth-002",
+      "generation": 4,
+      "category": "cad_open",
+      "cold_or_warm": "warm",
+      "spawn_ms": 0.0,
+      "disk_read_ms": 14.2,
+      "decode_ms": 6.5,
+      "ipc_ms": 9.1,
+      "first_interactive_ms": 48.0,
+      "full_ready_ms": 182.5,
+      "edge_worker_ms": 134.5,
+      "payload_bytes": 65536,
+      "main_rss_mb": 210.5,
+      "renderer_js_mb": 142.3,
+      "python_rss_mb": 95.1,
+      "gpu_bytes": 16777216,
+      "frame_ms_p95": 11.4
+    }
+  ]
+}

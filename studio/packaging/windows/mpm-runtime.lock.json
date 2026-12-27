@@ -1,0 +1,14 @@
+{
+  "format": "particraft.mpm-runtime/1",
+  "directory": "mpm-2.1.0-relaxed-rev08",
+  "delivery_directory": "20261022_mpm_2.1.0_relaxed_admissibility_rev08",
+  "archive_sha256": "095f745b5ea075f77b371a1d18926214292075123ea2740d52fd2cf7ebb2e337",
+  "delivery_manifest_sha256": "08aaa1a83d295fae0cdea69c2a98160abf80e52b5aabf95c926f827c0f34a655",
+  "solver": {
+    "build": "9e43afc61fa41b34cc15ae0baf15a982f36e8765aef2baa4c2ed1c7154447db6",
+    "id": "mpm.partitioned.solid-water",
+    "version": "2.1.0"
+  },
+  "delivery_revision": "integration.relaxed-admissibility.rev08.20261022",
+  "descriptor_revision": "3b791c11569d6efb75e00f0d9d0bf8508cf03d5168c58e67e721e3e127791b7b"
+}

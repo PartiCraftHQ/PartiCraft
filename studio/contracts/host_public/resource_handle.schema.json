@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://particraft.dev/contracts/host_public/v1/resource_handle.schema.json",
+  "title": "PartiCraft Host Resource Handle Contract v1",
+  "description": "Opaque workspace-scoped resource or artifact handle for CAD geometry, result frames, logs, scripts, and images.",
+  "type": "object",
+  "required": [
+    "handle",
+    "workspace_scope",
+    "kind",
+    "revision",
+    "format",
+    "unit",
+    "byte_length"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "handle": {
+      "type": "string",
+      "pattern": "^(?:resource|artifact)://[A-Za-z0-9_.:/-]{8,256}$"
+    },
+    "workspace_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "caller_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "cad_mesh",
+        "cad_summary",
+        "result_frame",
+        "octree_grid",
+        "discretization_layer",
+        "task_log",
+        "script_source",
+        "image"
+      ]
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": ["integer", "string"]
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "mpb1",
+        "json",
+        "text/plain",
+        "image/png",
+        "image/jpeg",
+        "image/webp"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "enum": ["mm", "m", "bytes", "dimensionless"]
+    },
+    "precision": {
+      "type": "string",
+      "enum": ["float64", "float32", "uint32", "exact"]
+    },
+    "byte_length": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "expires_at_ms": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    }
+  }
+}

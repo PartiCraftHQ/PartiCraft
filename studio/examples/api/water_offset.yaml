@@ -1,0 +1,70 @@
+case:
+  name: water-offset-dense
+grid:
+  nx: 20
+  ny: 4
+  nz: 20
+  Lx: 0.2
+  Ly: 0.04
+  Lz: 0.2
+  origin:
+  - -0.2
+  - -0.04
+  - 0
+particles:
+  enabled: false
+water:
+  enabled: true
+  npp_cell:
+  - 3
+  - 3
+  - 3
+  box:
+  - -0.2
+  - -0.04
+  - 0
+  - -0.12
+  - 0.0
+  - 0.08
+  density: 1000.0
+  bulk_modulus: 2000000.0
+material:
+  model: linear_elastic
+  density: 1800.0
+  E: 100000.0
+  nu: 0.3
+solver:
+  backend: gpu
+  dt: 0.0005
+  total_time: 0.05
+  output_stride: 5
+  verbose: false
+boundary:
+  fixed_planes:
+  - plane: xmin
+    axes:
+    - x
+  - plane: xmax
+    axes:
+    - x
+  - plane: ymin
+    axes:
+    - y
+  - plane: ymax
+    axes:
+    - y
+  - plane: zmin
+    axes:
+    - z
+  - plane: zmax
+    axes:
+    - z
+loads:
+  body_acceleration:
+  - 0
+  - 0
+  - -9.81
+output:
+  dir: results
+  write_npz: true
+  write_vtu: false

@@ -1,0 +1,26 @@
+{
+  "format": "particraft.independent-voice/1",
+  "decoder": {
+    "version": "b5454",
+    "filename": "whisper-bin-x64-b5454.zip",
+    "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5454/whisper-bin-x64.zip",
+    "sha256": "6ba69e3482d7826214f90a6a9c84ca07782aec1e1d0c6a7c30c994fd5d816ccb"
+  },
+  "license": {
+    "filename": "LICENSE-whisper.cpp.txt",
+    "url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/b5454/LICENSE",
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  },
+  "vocabulary": {
+    "filename": "multilingual.tiktoken",
+    "url": "https://raw.githubusercontent.com/openai/whisper/v20250625/whisper/assets/multilingual.tiktoken",
+    "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+  },
+  "model": {
+    "source_filename": "whisper-base-q8_0.gguf",
+    "source_sha256": "7073e51db7ab02b38cc4fceeac39adc2d7a19beb98badf66aa708f4f0ac71aa9",
+    "filename": "whisper-base-q8_0.bin",
+    "size_bytes": 81768585,
+    "sha256": "ad69205be35ba486d1c907955b0b373a3388e0033810bb172de248f11b7e4a32"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "parameters",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "material": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "enum": [
+                "elastic",
+                "demo.new_plastic"
+              ],
+              "description": "本构标识，无物理单位；只接受本样例列出的标识，必须显式提供。demo.new_plastic 不代表实际引擎能力。"
+            },
+            "density": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "密度，单位 kg/m^3；必须大于零，显式提供，无默认值。"
+            }
+          },
+          "required": [
+            "model",
+            "density"
+          ],
+          "additionalProperties": false,
+          "description": "结构样例的材料对象；必须显式提供，无默认值。实际引擎须补充本构组合与稳定性校验。"
+        },
+        "integration": {
+          "type": "string",
+          "minLength": 1,
+          "description": "积分方法标识，无物理单位；显式提供，无默认值。此结构样例允许新标识，实际引擎必须拒绝未注册或与所选材料不兼容的方法。"
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "持续时间，单位 s；必须大于零，显式提供，无默认值。仅此时域 profile 需要，核心协议不要求时间轴。"
+        }
+      },
+      "required": [
+        "material",
+        "integration",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "description": "仅用于协议结构检查的 profile，不定义可运行物理模型，不用于替代用户的新任务。"
+}

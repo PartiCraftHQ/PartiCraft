@@ -1,0 +1,13 @@
+PartiCraft Studio
+Copyright 2025-2026 PartiCraft Contributors
+
+1. License Scope
+
+The Apache-2.0 license covers the source code in this repository (see LICENSE).
+Precompiled solver binaries distributed through GitHub Releases are subject
+to LICENSE-SOLVER.md in each standalone solver package and desktop installer.
+
+2. Third-Party Component Notices
+
+  - studio/third_party/precision-cad/
+  - studio/third_party/FFmpeg.md

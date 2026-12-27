@@ -1,0 +1,10 @@
+{
+  "schema_version": "fem-solid/v1",
+  "units": "SI",
+  "analysis": "linear_static",
+  "mesh": {"type": "box", "size": [0.2, 0.03, 0.03], "origin": [0, 0, 0], "divisions": [20, 6, 6]},
+  "material": {"E": 200000000000, "nu": 0.3},
+  "constraints": [{"axis": 0, "value": 0, "components": [0, 1, 2]}],
+  "loads": [{"axis": 0, "value": 0.2, "force": [100, 0, 0]}],
+  "assumptions": ["SI 单位、小变形、各向同性线弹性。", "左端完全固定；右端100 N轴向合力按端面节点均分。", "该模型用于适配器验收，不能替代用户的新任务。"]
+}

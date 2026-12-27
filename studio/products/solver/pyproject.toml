@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+# Compatibility readers and client transport only; never inject a private engine.
+testpaths = ["tests/api"]
+pythonpath = ["api/src", "../../packages/solver-sdk/src", "../../packages/solver-mcp/src"]
+addopts = "--import-mode=importlib"

@@ -1,0 +1,223 @@
+case:
+  name: ma2024_fig9_conventional_pile_quarter
+
+# Ma et al. (2024), Computers and Geotechnics 176, 106720, Fig. 9.
+# The paper used a 20-degree axisymmetric wedge and a moving tetrahedral
+# mesh. This solver uses the mechanically equivalent Cartesian quarter model.
+# Lengths below are the 110g prototype equivalents (scale factor 110):
+# Dp=1.10 m. Use a 38Dp pile so its head remains 2Dp above ground at the
+# deepest plotted penetration z/Dp=36 while retaining the complete curve.
+# The paper's 38Dp soil depth
+# leaves only 2Dp below the tip at the deepest plotted penetration (36Dp),
+# which is too close for this Cartesian quarter-domain reproduction.  Add a
+# 10Dp absorbing/far-field soil extension below the paper datum while keeping
+# the soil surface and all gauge elevations unchanged.
+grid:
+  nx: 1
+  ny: 1
+  nz: 1
+  Lx: 11.0
+  Ly: 11.0
+  Lz: 52.8
+  axes:
+    x:
+      min: 0.0
+      max: 11.0
+      fine_h: 0.385
+      coarse_h: 1.10
+      transition_ratio: 1.50
+      windows: [[0.0, 2.20]]
+    y:
+      min: 0.0
+      max: 11.0
+      fine_h: 0.385
+      coarse_h: 1.10
+      transition_ratio: 1.50
+      windows: [[0.0, 2.20]]
+    z:
+      segments:
+        - {start: -11.0, end: 0.0, h: 0.385}
+        - {start: 0.0, end: 41.8, h: 0.385}
+
+particles:
+  enabled: true
+  npp_cell: [2, 2, 2]
+  box: [0.0, 0.0, -11.0, 11.0, 11.0, 41.8]
+  initial_velocity: [0.0, 0.0, 0.0]
+  # Start from intact soil. The pile tip is initially tangent to the ground
+  # surface and creates its own cavity during continuous penetration.
+
+material:
+  model: modified_cam_clay
+  # Dry skeleton mass per bulk volume chosen so the submerged effective
+  # stress gradient is exactly the paper's 6.325 kPa/m at prototype scale.
+  density: 1059.6911390715016
+  # MCC supplies the actual tangent; E is only a conservative CFL estimate.
+  E: 2.0e7
+  nu: 0.25
+  # e0=1.41 -> n=e/(1+e).
+  porosity: 0.5850622406639004
+  mcc:
+    critical_state_slope: 0.92
+    compression_index: 0.205
+    swelling_index: 0.044
+    ocr: 1.0
+    reference_pressure: 1.0e3
+
+water:
+  enabled: true
+  npp_cell: [2, 2, 2]
+  box: [0.0, 0.0, -11.0, 11.0, 11.0, 41.8]
+  initial_velocity: [0.0, 0.0, 0.0]
+  # The pore-water phase is also complete initially; no pre-drilled water
+  # cavity is permitted.
+  density: 1000.0
+  bulk_modulus: 2.2e9
+  free_surface_z: 41.8
+  top_empty_height: 0.0
+  outlet_planes: [zmax]
+  # Use the same production concentration regularization and material-layer
+  # velocity projection as pure water and the submerged landslide.
+  particle_shifting_strength: 0.005
+  particle_shifting_max_fraction: 0.005
+  particle_shifting_surface_guard_h: 2.0
+  surface_layer_unilateral_ratio: 0.8
+
+coupling:
+  # Table 1 gives hydraulic conductivity 5e-9 m/s. Convert it to intrinsic
+  # permeability using K*mu/(rho_w*g).
+  permeability: 5.096839959225281e-16
+  dynamic_viscosity: 1.0e-3
+  drag_model: darcy
+  drag_integration: implicit
+
+pressure:
+  free_surface_geometry: mapped
+  solid_fraction_geometry: mapped_solid_support
+  tolerance: 1.0e-4
+  absolute_tolerance: 1.0e-10
+  max_iterations: 128
+  convergence_check_interval: 4
+  mg_levels: 5
+  smoothing_steps: 2
+  stabilization_gamma: 0.0
+  temporal_bulk_modulus_pa: null
+  rigid_pressure_volume_coupling: true
+  # Only remove a pressure DOF once the pile owns a true majority of the
+  # MAC cell.  The former 0.25 threshold periodically agglomerated still-open
+  # peripheral cut cells and produced a one-step pressure impulse per layer.
+  rigid_pressure_cut_threshold: 0.50
+  free_water_volume_relaxation: 0.0
+  free_surface_volume_fraction: 0.50
+  free_surface_hysteresis_fraction: 0.0
+  ghost_fluid_min_fraction: 0.05
+  free_surface_incompressible_projection: true
+  free_water_nonnegative_pressure: true
+  saturated_porous_pressure_domain: true
+  porous_nonnegative_pressure: true
+  # The complete z<0 layer is the artificial 10Dp far-field extension, not
+  # part of the Roy test specimen.  Constrain that whole extension to remain
+  # at or above its equilibrated hydrostatic state.  Restricting the floor to
+  # only the bottom two cells allowed a nonphysical negative-EPWP band to form
+  # higher in the extension late in the 36Dp penetration.
+  hydrostatic_pressure_floor_below_z: 0.0
+  free_water_active_set_max_iterations: 32
+  free_surface_phi_mode: volume_fraction
+  biot_alpha: 1.0
+
+solver:
+  backend: gpu
+  dt: null
+  # The reported response is undrained and is plotted against displacement.
+  # 8.25Dp/s keeps the same rate-independent branch while making the explicit
+  # reproduction practical; the paper's physical model rate was 1 mm/s.
+  # Start at z/Dp=0 and continue to z/Dp=36. At 8.25Dp/s this requires
+  # 36/8.25 seconds. Figure 9 only plots the portion from z/Dp=6 onward.
+  total_time: 4.363636363636363
+  cfl: 0.35
+  # Ma et al. used local damping 0.05 and mass scaling 400.
+  damping: 0.05
+  update_volume: true
+  solid_apic_affine_scale: 1.0
+  # Compact mid-plane frames are inexpensive and provide a useful driving
+  # animation without duplicating the full three-dimensional particle field.
+  output_stride: 256
+  verbose: false
+
+boundary:
+  fixed_planes:
+    - {plane: xmin, axes: [x]}
+    - {plane: xmax, axes: [x]}
+    - {plane: ymin, axes: [y]}
+    - {plane: ymax, axes: [y]}
+    # The lower 2Dp of the added 10Dp extension is a normal-velocity far-field
+    # buffer for both phases.  The active soil below the final pile tip is
+    # therefore still 10Dp deep, while the pressure boundary remains closed.
+    - {plane: zmin, axes: [z], tolerance_h: 6.0}
+
+loads:
+  body_acceleration: [0.0, 0.0, -9.81]
+  geostatic:
+    enable: true
+    discrete_balance: false
+    # Jaky K0=1-sin(26 degrees).
+    k0: 0.5616288532108012
+    top_z: 41.8
+    # The pore-pressure reference must not be frozen until the discrete
+    # hydrostatic field has settled.  At 0.05 s the deepest particle row was
+    # still 39 kPa above hydrostatic; at 1.5 s its mean error is 1.35 kPa.
+    rebalance_time: 1.50
+    rebalance_damping: 40.0
+    rebalance_cfl: 0.35
+    rebalance_min_time: 0.10
+    rebalance_check_stride: 20
+    rebalance_mean_velocity_tolerance: 1.0e-5
+    rebalance_consecutive_checks: 2
+    rebalance_reset_reference: true
+
+contacts:
+  rigid:
+    - name: ma2024_piezocone
+      type: conical_pile
+      # The SDF centre is the cone apex. Place it at the intact soil surface,
+      # rather than six diameters below a pre-created shaft cavity.
+      center: [0.0, 0.0, 41.8]
+      normal: [0.0, 0.0, -1.0]
+      radius: 0.55
+      # Full 38Dp shaft participates in contact; this is not render-only.
+      body_length: 41.8
+      cone_length: 0.9526279441628825
+      shoulder_fillet_radius: 1.10
+      velocity: [0.0, 0.0, -9.075]
+      friction: 0.263
+      restitution: 0.0
+      water_impermeable: true
+      particle_penalty_scale: 0.0
+      particle_domain_radius_h: 0.0
+      particle_predictive_contact: true
+      particle_velocity_consistent_penalty: true
+      particle_penetration_guard_fraction: 0.20
+      particle_position_correction: true
+      particle_unilateral_velocity_projection: true
+      project_correction_gradient: true
+      active_radius_h: 0.0
+      gradient_projection: false
+
+output:
+  dir: output/ma2024_fig9_conventional_pile_deep_domain
+  write_vtu: false
+  write_npz: true
+  coupled_frame_mode: section
+  engineering_render_mode: none
+  csv_history: true
+  history_stride: 10
+  pvd: false
+
+diagnostics:
+  reference: none
+  # Figure 2 places sensors at r=1Dp from the symmetry axis (0.5Dp
+  # outside the pile), at normalized depths 13.9, 20.9 and 27.7.
+  pressure_gauges:
+    depth_13p9: [1.10, 0.0, 26.51]
+    depth_20p9: [1.10, 0.0, 18.81]
+    depth_27p7: [1.10, 0.0, 11.33]

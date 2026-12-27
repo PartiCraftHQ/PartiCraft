@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "parameters",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "estimate",
+          "description": "操作标识，无物理单位；本样例仅 estimate，必须显式提供，无默认值。"
+        },
+        "tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "相对容差，无量纲，单位记为 1；必须大于零，显式提供，无默认值。"
+        }
+      },
+      "required": [
+        "operation",
+        "tolerance"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "description": "仅用于协议结构检查的 profile，不定义可运行物理模型，不用于替代用户的新任务。"
+}
