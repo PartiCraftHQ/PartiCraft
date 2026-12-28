@@ -6646,6 +6646,11 @@
                   "required": [],
                   "additionalProperties": true
                 }
+              },
+              "active": {
+                "type": "boolean",
+                "default": true,
+                "description": "设为 false 时该区域在初始时刻处于休眠态，不参与初始地应力覆压与平衡，由后续 stages[].activate_regions 激活。"
               }
             },
             "required": [],
@@ -6688,6 +6693,11 @@
         "split": {
           "type": "object",
           "description": "极大体积变形下的粒子几何分裂选项（仅用于连续介质大变形细分，不等同于受断裂能 G_c 控制的脆性裂纹起裂、扩展与碎裂分离）。"
+        },
+        "quasi_static": {
+          "type": "boolean",
+          "default": false,
+          "description": "设为 true 时启用去惯性准静态平衡求解分支，消除粒子删除或激活时的应力波震荡。"
         }
       },
       "required": [],
@@ -13283,6 +13293,235 @@
           },
           "surface_pressures": {
             "type": "array"
+          },
+          "quasi_static": {
+            "type": "boolean",
+            "default": false,
+            "description": "该施工阶段是否采用去惯性准静态平衡分支；未显式设置时继承 mpm.quasi_static。"
+          },
+          "activate_regions": {
+            "type": "array",
+            "default": [],
+            "description": "在该阶段起始处（位于 excavate_regions 删除粒子之后）同步激活的休眠区域名称或内联区域几何列表。",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "shape": {
+                      "enum": [
+                        "box",
+                        "axis_aligned_box",
+                        "cylinder",
+                        "sphere",
+                        "capsule",
+                        "polygon_prism"
+                      ]
+                    },
+                    "kind": {
+                      "enum": [
+                        "box",
+                        "axis_aligned_box",
+                        "cylinder",
+                        "sphere",
+                        "capsule",
+                        "polygon_prism"
+                      ]
+                    },
+                    "type": {
+                      "enum": [
+                        "box",
+                        "axis_aligned_box",
+                        "cylinder",
+                        "sphere",
+                        "capsule",
+                        "polygon_prism"
+                      ]
+                    },
+                    "bounds_m": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "description": "坐标",
+                        "x-unit": "m"
+                      },
+                      "minItems": 6,
+                      "maxItems": 6,
+                      "description": "[xmin,ymin,zmin,xmax,ymax,zmax]"
+                    },
+                    "bounds": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "description": "坐标",
+                        "x-unit": "m"
+                      },
+                      "minItems": 6,
+                      "maxItems": 6,
+                      "description": "[xmin,ymin,zmin,xmax,ymax,zmax]"
+                    },
+                    "center_m": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "description": "有限实数",
+                        "x-unit": "1"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "description": "x、y、z 分量"
+                    },
+                    "center_a_m": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "description": "有限实数",
+                        "x-unit": "1"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "description": "x、y、z 分量"
+                    },
+                    "center_b_m": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "description": "有限实数",
+                        "x-unit": "1"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "description": "x、y、z 分量"
+                    },
+                    "center_xy_m": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "description": "有限实数",
+                        "x-unit": "1"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": ""
+                    },
+                    "x_range_m": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "description": "有限实数",
+                        "x-unit": "1"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": ""
+                    },
+                    "y_range_m": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "description": "有限实数",
+                        "x-unit": "1"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": ""
+                    },
+                    "z_range_m": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "description": "有限实数",
+                        "x-unit": "1"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": ""
+                    },
+                    "vertices_xy_m": {
+                      "type": "array",
+                      "minItems": 3,
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "description": "有限实数",
+                          "x-unit": "1"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": ""
+                      }
+                    },
+                    "vertices_xz_m": {
+                      "type": "array",
+                      "minItems": 3,
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "description": "有限实数",
+                          "x-unit": "1"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": ""
+                      }
+                    },
+                    "vertices_yz_m": {
+                      "type": "array",
+                      "minItems": 3,
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "description": "有限实数",
+                          "x-unit": "1"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": ""
+                      }
+                    },
+                    "axis": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "description": "有限实数",
+                            "x-unit": "1"
+                          },
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "description": "x、y、z 分量"
+                        }
+                      ]
+                    },
+                    "radius_m": {
+                      "type": "number",
+                      "description": "正实数",
+                      "x-unit": "1",
+                      "exclusiveMinimum": 0
+                    },
+                    "length_m": {
+                      "type": "number",
+                      "description": "正实数",
+                      "x-unit": "1",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": true
+                }
+              ]
+            }
           }
         },
         "required": [

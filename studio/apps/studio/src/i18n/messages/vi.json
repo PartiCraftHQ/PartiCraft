@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "Chia sẻ ẩn danh phiên bản, mẫu GPU và tần suất sử dụng các mô-đun giải. Không bao gồm dự án, đường dẫn hay câu lệnh."
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "Thống kê sử dụng ẩn danh"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "Báo cáo lỗi"
   },

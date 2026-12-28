@@ -15,6 +15,7 @@ import { openUrlHandledLaunch } from './protocol';
 import { projectRepository } from './projects';
 import { getSettings, updateSettings } from './settings';
 import { scheduleStartupStorageCleanup } from './storageCleanup';
+import { telemetryPulse } from './telemetryPulse';
 import { createNewWindow, createTray, registerGlobalShortcuts } from './windows';
 
 declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
@@ -32,6 +33,7 @@ async function appMain() {
 
   const rendererSession = session.fromPartition(RENDERER_PARTITION);
   await configureProxy(session.defaultSession, rendererSession);
+  void telemetryPulse.start();
 
   // Handle microphone permission requests
   session.defaultSession.setPermissionRequestHandler((_webContents, permission, callback) => {

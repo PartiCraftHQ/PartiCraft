@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, RefreshCw, Settings, Volume2 } from 'lucide-react';
+import { acpUpsertConfig } from '../../../acp/config';
 import { UpdateNotificationPopover, useAppUpdates } from '../../Layout/UpdateNotificationPopover';
 import { TianixMark } from '../../TianixMark';
 import { defineMessages, useIntl } from '../../../i18n';
@@ -135,6 +136,12 @@ const i18n = defineMessages({
     id: 'settings.general.systemPolicy.title',
     defaultMessage: 'System & Runtime Policy',
   },
+  telemetry: { id: 'settings.general.telemetry.title', defaultMessage: 'Anonymous usage statistics' },
+  telemetryDesc: {
+    id: 'settings.general.telemetry.description',
+    defaultMessage:
+      'Share anonymous version, GPU model, and solver module usage. Never includes projects, paths, or prompts.',
+  },
   preventSleep: { id: 'settings.preventSleep.title', defaultMessage: 'Prevent Sleep' },
   preventSleepDesc: {
     id: 'settings.preventSleep.description',
@@ -225,6 +232,8 @@ export default function GeneralSettingsSection() {
   const [updateError, setUpdateError] = useState<'checkFailed' | 'saveFailed' | null>(null);
   const [menuBarIconEnabled, setMenuBarIconEnabled] = useState(true);
   const [wakelockEnabled, setWakelockEnabled] = useState(false);
+  const [telemetryEnabled, setTelemetryEnabled] = useState<boolean>();
+  const [telemetryError, setTelemetryError] = useState(false);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [showNotificationModal, setShowNotificationModal] = useState(false);
   const [language, setLanguage] = useState<LanguageSetting>('system');
@@ -247,6 +256,9 @@ export default function GeneralSettingsSection() {
   }, []);
 
   useEffect(() => {
+    window.electron.getTelemetryEnabled?.()
+      .then(value => setTelemetryEnabled(value === true))
+      .catch(() => setTelemetryError(true));
     window.electron.getMenuBarIconState().then((enabled) => {
       setMenuBarIconEnabled(enabled);
     });
@@ -273,6 +285,17 @@ export default function GeneralSettingsSection() {
     if (success) {
       setWakelockEnabled(newState);
       trackSettingToggled('prevent_sleep', newState);
+    }
+  };
+
+  const handleTelemetryToggle = async (checked: boolean) => {
+    try {
+      await window.electron.setTelemetryEnabled(checked);
+      setTelemetryEnabled(checked);
+      setTelemetryError(false);
+      void acpUpsertConfig('telemetry_enabled', checked).catch(() => {});
+    } catch {
+      setTelemetryError(true);
     }
   };
 
@@ -611,6 +634,25 @@ export default function GeneralSettingsSection() {
                 variant="mono"
               />
             </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 py-3 first:pt-1 last:pb-1">
+            <div>
+              <h3 className="text-sm font-medium text-text-primary">
+                {intl.formatMessage(i18n.telemetry)}
+              </h3>
+              <p className="mt-0.5 max-w-md text-xs leading-relaxed text-text-secondary">
+                {intl.formatMessage(i18n.telemetryDesc)}
+              </p>
+              {telemetryError && <p role="alert">{intl.formatMessage(i18n.saveFailed)}</p>}
+            </div>
+            <Switch
+              aria-label={intl.formatMessage(i18n.telemetry)}
+              checked={telemetryEnabled ?? false}
+              disabled={telemetryEnabled === undefined}
+              onCheckedChange={handleTelemetryToggle}
+              variant="mono"
+            />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 py-3 first:pt-1 last:pb-1">

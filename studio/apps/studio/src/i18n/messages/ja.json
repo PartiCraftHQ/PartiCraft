@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "バージョン、GPU モデル、ソルバーモジュールの使用頻度を匿名で共有します。プロジェクト、パス、プロンプトは含みません。"
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "匿名の利用統計"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "バグを報告"
   },

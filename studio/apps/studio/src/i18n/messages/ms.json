@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "Kongsi versi, model GPU dan penggunaan modul penyelesai tanpa nama. Projek, laluan fail dan gesaan tidak disertakan."
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "Statistik penggunaan tanpa nama"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "Laporkan Pepijat"
   },

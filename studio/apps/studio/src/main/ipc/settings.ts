@@ -37,10 +37,12 @@ import {
   updateSettings,
   writeSettingsFile,
 } from '../settings';
+import { telemetryPulse } from '../telemetryPulse';
 import {
   createTray,
   destroyTray,
   registerGlobalShortcuts,
+  requireRegularRendererWindow,
   windowPowerSaveBlockers,
 } from '../windows';
 
@@ -107,6 +109,15 @@ function applyNativeTheme(settings: Pick<Settings, 'theme' | 'useSystemTheme'>) 
 
 export function registerSettingsIpc() {
   applyNativeTheme(getSettings());
+
+  ipcMain.handle('telemetry:get-enabled', async () => {
+    await telemetryPulse.start();
+    return telemetryPulse.getEnabled();
+  });
+  ipcMain.handle('telemetry:set-enabled', (event, enabled: boolean) => {
+    requireRegularRendererWindow(event);
+    return telemetryPulse.setEnabled(enabled);
+  });
 
   ipcMain.handle('get-setting', (_event, key: SettingKey) => {
     const settings = getSettings();

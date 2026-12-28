@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "系統與執行原則"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "匿名分享版本號、顯示卡型號與求解模組使用頻率，不含專案、路徑與對話內容。"
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "匿名使用統計"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "回報錯誤"
   },

@@ -12,12 +12,13 @@ import {
 import type { CudaSetupTask, EnvironmentReport } from '../../compute/types';
 import type { ProviderDetails } from '../../types/providers';
 
-const { navigate, upsert } = vi.hoisted(() => ({
+const { navigate, config, upsert } = vi.hoisted(() => ({
   navigate: vi.fn(),
+  config: {} as { telemetry_enabled?: boolean },
   upsert: vi.fn().mockResolvedValue(undefined),
 }));
 vi.mock('react-router', () => ({ useNavigate: () => navigate }));
-vi.mock('../ConfigContext', () => ({ useConfig: () => ({ upsert }) }));
+vi.mock('../ConfigContext', () => ({ useConfig: () => ({ config, upsert }) }));
 vi.mock('../ModelAndProviderContext', () => ({
   useModelAndProvider: () => ({ refreshCurrentModelAndProvider: vi.fn() }),
 }));
@@ -85,8 +86,11 @@ function renderGuard() {
 
 beforeEach(() => {
   vi.stubGlobal('appConfig', { get: () => undefined });
+  config.telemetry_enabled = false;
   window.electron = {
     ...originalElectron,
+    getTelemetryEnabled: vi.fn().mockResolvedValue(null),
+    setTelemetryEnabled: vi.fn().mockResolvedValue(undefined),
     compute: { ...originalElectron.compute, checkEnvironment, startCudaSetup },
   };
   vi.mocked(acpReadDefaults).mockResolvedValue({ providerId: null, modelId: null });
@@ -104,6 +108,49 @@ afterEach(() => {
   vi.unstubAllGlobals();
   window.electron = originalElectron;
   vi.resetAllMocks();
+});
+
+describe('Telemetry preference migration', () => {
+  it.each([true, false])('migrates the saved choice %s once after setup', async (enabled) => {
+    localStorage.setItem('particraft.onboarding.completed', 'true');
+    config.telemetry_enabled = enabled;
+    renderGuard();
+    await screen.findByText('Workspace ready');
+    expect(window.electron.setTelemetryEnabled).toHaveBeenCalledTimes(1);
+    expect(window.electron.setTelemetryEnabled).toHaveBeenCalledWith(enabled);
+  });
+
+  it.each([true, false])('preserves the current desktop choice %s', async (enabled) => {
+    localStorage.setItem('particraft.onboarding.completed', 'true');
+    config.telemetry_enabled = !enabled;
+    vi.mocked(window.electron.getTelemetryEnabled).mockResolvedValue(enabled);
+    renderGuard();
+    await screen.findByText('Workspace ready');
+    expect(window.electron.getTelemetryEnabled).toHaveBeenCalledTimes(1);
+    expect(window.electron.setTelemetryEnabled).not.toHaveBeenCalled();
+  });
+
+  it('ignores the default false before setup finishes', async () => {
+    renderGuard();
+    await screen.findByRole('button', { name: 'Online provider setup' });
+    expect(window.electron.getTelemetryEnabled).not.toHaveBeenCalled();
+    expect(window.electron.setTelemetryEnabled).not.toHaveBeenCalled();
+  });
+
+  it('waits for the saved choice to load', async () => {
+    localStorage.setItem('particraft.onboarding.completed', 'true');
+    delete config.telemetry_enabled;
+    renderGuard();
+    await screen.findByText('Workspace ready');
+    expect(window.electron.getTelemetryEnabled).not.toHaveBeenCalled();
+  });
+
+  it('skips the pending write after unmount', async () => {
+    localStorage.setItem('particraft.onboarding.completed', 'true');
+    renderGuard().unmount();
+    await Promise.resolve();
+    expect(window.electron.setTelemetryEnabled).not.toHaveBeenCalled();
+  });
 });
 
 describe('PartiCraft first launch', () => {

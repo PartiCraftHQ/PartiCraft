@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "Version, GPU-Modell und Nutzung der Solver-Module anonym teilen. Projekte, Pfade und Eingaben sind ausgeschlossen."
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "Anonyme Nutzungsstatistiken"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "Fehler melden"
   },

@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "Compartilhe de forma anônima a versão, o modelo da GPU e o uso dos módulos do solucionador. Projetos, caminhos e prompts ficam de fora."
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "Estatísticas de uso anônimas"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "Comunicar um Erro"
   },

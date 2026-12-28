@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "버전, GPU 모델, 솔버 모듈 사용 빈도를 익명으로 공유합니다. 프로젝트, 경로, 프롬프트는 포함되지 않습니다."
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "익명 사용 통계"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "버그 신고"
   },

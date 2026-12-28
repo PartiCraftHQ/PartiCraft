@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "Sürümü, GPU modelini ve çözücü modüllerinin kullanım sıklığını anonim olarak paylaşın. Projeler, dosya yolları ve istemler gönderilmez."
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "Anonim kullanım istatistikleri"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "Hata Bildir"
   },

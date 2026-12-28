@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "संस्करण, GPU मॉडल और सॉल्वर मॉड्यूल के उपयोग के आँकड़े गुमनाम रूप से साझा करें। प्रोजेक्ट, पाथ और प्रॉम्प्ट कभी शामिल नहीं होते।"
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "अनाम उपयोग के आँकड़े"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "बग की रिपोर्ट करें"
   },

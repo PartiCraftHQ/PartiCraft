@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "Bagikan versi, model GPU, dan penggunaan modul pemecah secara anonim. Proyek, jalur berkas, dan perintah tidak disertakan."
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "Statistik penggunaan anonim"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "Laporkan Bug"
   },

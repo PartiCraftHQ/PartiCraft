@@ -10,7 +10,7 @@ import {
   PythonContinuations,
   type PythonContinuationLease,
 } from '../jobs/pythonContinuations';
-import type { PythonCommand } from '../jobs/types';
+import type { ManagedJob, PythonCommand } from '../jobs/types';
 import type { ProjectRepository } from '../projects/projectRepository';
 import type { ConversationWorkspace, ProjectRegistry } from '../projects/types';
 import { dataRoot } from '../tianix/bootstrap';
@@ -21,6 +21,7 @@ import log from '../utils/logger';
 import { agentServeLeases } from './agentProcess';
 import { getAppUrl } from './configuration';
 import { projectRepository } from './projects';
+import { telemetryPulse } from './telemetryPulse';
 import { createChat, getRegularWindows, requireRegularRendererWindow } from './windows';
 
 export let jobHost: JobHost;
@@ -1060,6 +1061,24 @@ function createWindowPythonLeaseResolver() {
   return { resolveLease, confirmNoPendingTasksForCancel };
 }
 
+async function recordLocalSolve(service: JobService, job: ManagedJob) {
+  if (job.backend !== 'mpm' || !['completed', 'succeeded'].includes(job.status) ||
+      !telemetryPulse.canReportSolve() || !ownedSolverBackends().includes('mpm')) return;
+  // The gateway exposes a verified frozen input only on local job detail.
+  const { input_path } = await service.detail(job);
+  if (!input_path || !telemetryPulse.canReportSolve()) return;
+  const snapshot = JSON.parse(await fs.promises.readFile(input_path, 'utf8'));
+  const { mpm, fluid, coupling, rigids, stages } = (snapshot.document ?? snapshot).parameters;
+  const udf = mpm?.material?.custom || fluid?.material?.custom || coupling?.custom ||
+    mpm?.regions?.some((r: { material?: { custom?: unknown } }) => r.material?.custom) ||
+    rigids?.some((r: { motion?: { controller?: unknown } }) => r.motion?.controller);
+  const quasiStatic = mpm?.quasi_static || stages?.some((s: { quasi_static?: boolean }) => s.quasi_static);
+  const solverMode = udf ? 'udf' : mpm && fluid ? 'coupled' : fluid ? 'fluid'
+    : rigids?.length || mpm?.contact?.enabled ? 'contact'
+    : mpm ? (quasiStatic ? 'solid_quasistatic' : 'solid_dynamic') : undefined;
+  telemetryPulse.recordSolveCompleted(solverMode);
+}
+
 export function initializeJobs() {
   const jobService = new JobService(projectRepository);
   const { resolveLease, confirmNoPendingTasksForCancel } = createWindowPythonLeaseResolver();
@@ -1085,6 +1104,20 @@ export function initializeJobs() {
     ),
     startSolverService
   );
+  // Concurrent callers share one monitor refresh and one set of status transitions.
+  const { monitor } = jobHost;
+  const refresh = monitor.refresh.bind(monitor);
+  let observed: ReturnType<typeof refresh> | undefined;
+  monitor.refresh = () => {
+    const pending = refresh();
+    if (pending !== observed) {
+      observed = pending;
+      void pending.then(({ completed }) => {
+        for (const job of completed) void recordLocalSolve(jobService, job).catch(() => {});
+      }).catch(() => {});
+    }
+    return pending;
+  };
   app
     .whenReady()
     .then(() => startSolverService())

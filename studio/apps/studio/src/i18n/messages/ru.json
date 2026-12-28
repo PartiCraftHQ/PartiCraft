@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "Анонимно отправлять версию, модель видеокарты и частоту использования модулей решателя. Проекты, пути и запросы не передаются."
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "Анонимная статистика использования"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "Сообщить об ошибке"
   },

@@ -6452,6 +6452,12 @@
   "settings.general.systemPolicy.title": {
     "defaultMessage": "System & Runtime Policy"
   },
+  "settings.general.telemetry.description": {
+    "defaultMessage": "Partagez anonymement la version, le modèle de carte graphique et la fréquence d’utilisation des modules du solveur. Les projets, chemins et requêtes sont exclus."
+  },
+  "settings.general.telemetry.title": {
+    "defaultMessage": "Statistiques d’utilisation anonymes"
+  },
   "settings.help.reportBug": {
     "defaultMessage": "Signaler un bogue"
   },

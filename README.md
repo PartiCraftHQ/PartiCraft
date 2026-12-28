@@ -4,8 +4,8 @@
 
 ## 下载安装
 
-- **Windows 10 / 11（64 位）安装包直接下载（`v0.0.1`）**：[PartiCraft-UnifiedMPM-v0.0.1-Setup.exe](https://github.com/PartiCraftHQ/PartiCraft/releases/download/v0.0.1/PartiCraft-UnifiedMPM-v0.0.1-Setup.exe)
-- **独立 AI / CLI 求解器直接下载（`v0.0.1`，Windows x64）**：[UnifiedMPM-AI-Solver-v0.0.1-win64.zip](https://github.com/PartiCraftHQ/PartiCraft/releases/download/v0.0.1/UnifiedMPM-AI-Solver-v0.0.1-win64.zip)
+- **Windows 10 / 11（64 位）安装包直接下载（`v0.0.2`）**：[PartiCraft-UnifiedMPM-v0.0.2-Setup.exe](https://github.com/PartiCraftHQ/PartiCraft/releases/download/v0.0.2/PartiCraft-UnifiedMPM-v0.0.2-Setup.exe)
+- **独立 AI / CLI 求解器直接下载（`v0.0.2`，Windows x64）**：[UnifiedMPM-AI-Solver-v0.0.2-win64.zip](https://github.com/PartiCraftHQ/PartiCraft/releases/download/v0.0.2/UnifiedMPM-AI-Solver-v0.0.2-win64.zip)
 - **全部发行版本**：[GitHub Releases](https://github.com/PartiCraftHQ/PartiCraft/releases)
 
 ## 许可证

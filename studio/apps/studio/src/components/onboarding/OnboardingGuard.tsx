@@ -108,7 +108,7 @@ async function verifyProvider(
 export default function OnboardingGuard({ children }: { children: React.ReactNode }) {
   const intl = useIntl();
   const navigate = useNavigate();
-  const { upsert } = useConfig();
+  const { config, upsert } = useConfig();
   const { refreshCurrentModelAndProvider } = useModelAndProvider();
   const [state, setState] = useState<SetupState>(() => {
     try {
@@ -121,6 +121,21 @@ export default function OnboardingGuard({ children }: { children: React.ReactNod
   const [hasSelection, setHasSelection] = useState(false);
   const checking = state.stage === 'checking';
   const localAvailable = window.appConfig?.get('PARTICRAFT_INDEPENDENT_AGENT') === true;
+
+  useEffect(() => {
+    const enabled = config.telemetry_enabled;
+    if (state.stage !== 'complete' || typeof enabled !== 'boolean') return;
+    let cancelled = false;
+    window.electron.getTelemetryEnabled?.()
+      .then((current) => {
+        if (cancelled || current !== null) return;
+        return window.electron.setTelemetryEnabled?.(enabled);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [state.stage, config.telemetry_enabled]);
 
   useEffect(() => {
     if (!checking) return;
@@ -214,7 +229,10 @@ export default function OnboardingGuard({ children }: { children: React.ReactNod
   const finishOnboarding = async (telemetryEnabled: boolean) => {
     if (state.stage !== 'environment') return;
     try {
-      await upsert(TELEMETRY_CONFIG_KEY, telemetryEnabled, false);
+      await Promise.all([
+        upsert(TELEMETRY_CONFIG_KEY, telemetryEnabled, false),
+        window.electron.setTelemetryEnabled?.(telemetryEnabled),
+      ]);
     } catch (error) {
       console.error('Failed to save telemetry preference:', error);
     }
